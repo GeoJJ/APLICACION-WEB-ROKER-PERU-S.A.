@@ -26,6 +26,7 @@ import Management from '@/pages/backoffice/admin/ManagementPage';
 import AdminInventoryPage from '@/pages/backoffice/admin/AdminInventoryPage';
 import Entries from '@/pages/backoffice/warehouse/StockEntriesPage';
 import Reports from '@/pages/backoffice/gerente/Reportes';
+import MonitoreoPage from '@/pages/backoffice/gerente/MonitoreoPage';   
 import StaffPage from '@/pages/backoffice/staff/StaffPage';
 export default function AppRouter() {
     return <Routes>
@@ -48,10 +49,13 @@ export default function AppRouter() {
         <Route element={<RequireRole role="manager" />}>
             <Route element={<BackOfficeLayout role="manager" />}>
                 <Route path="/manager" element={<Dashboard />} />
-                <Route path="/manager/inventario" element={<MovementsPage />} /><Route path="/manager/reportes" element={<Reports />} />        </Route></Route>
+                <Route path="/manager/inventario" element={<MovementsPage />} />
+                <Route path="/manager/reportes" element={<Reports />} />
+                <Route path="/manager/monitoreo" element={<MonitoreoPage />} />
+            </Route></Route>
         <Route element={<RequireRole role="admin" />}><Route element={<BackOfficeLayout role="admin" />}>
             <Route path="/admin" element={<AdministrationDashboardPage />} />
-            <Route path="/admin/trabajadores" element={<Management key="workers" kind="workers" />} />
+            <Route path="/admin/usuarios" element={<Management key="workers" kind="workers" />} />
             <Route path="/admin/productos" element={<Management key="products" kind="products" />} />
             <Route path="/admin/servicios" element={<Management key="services" kind="services" />} />
             <Route path="/admin/proveedores" element={<Management key="providers" kind="providers" />} />

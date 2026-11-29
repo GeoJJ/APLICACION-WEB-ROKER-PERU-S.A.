@@ -1,17 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import {
-    BarChart3,
-    Users,
-    Package,
-    ShoppingCart,
-    FileText,
-    ClipboardList,
-    LogOut,
-    UserCog,
-    ShieldCheck,
-    Boxes,
-    Store,
-} from "lucide-react";
+import { BarChart3, Users, Package, ShoppingCart, FileText, ClipboardList, LogOut, UserCog, ShieldCheck, Boxes, Store, Activity } from "lucide-react";
 
 const menuConfig = {
     staff: [{ to: "/staff", icon: ClipboardList, label: "Mis servicios" }],
@@ -19,10 +7,11 @@ const menuConfig = {
         { to: "/manager", icon: BarChart3, label: "Resumen gerencial" },
         { to: "/manager/inventario", icon: Package, label: "Inventario" },
         { to: "/manager/reportes", icon: FileText, label: "Reportes" },
+        { to: "/manager/monitoreo", icon: Activity, label: "Monitoreo" },
     ],
     admin: [
         { to: "/admin", icon: BarChart3, label: "Resumen administrativo" },
-        { to: "/admin/trabajadores", icon: Users, label: "Trabajadores" },
+        { to: "/admin/usuarios", icon: Users, label: "Usuarios" },
         { to: "/admin/productos", icon: Package, label: "Productos" },
         { to: "/admin/servicios", icon: ShoppingCart, label: "Servicios" },
         { to: "/admin/proveedores", icon: Package, label: "Proveedores" },
