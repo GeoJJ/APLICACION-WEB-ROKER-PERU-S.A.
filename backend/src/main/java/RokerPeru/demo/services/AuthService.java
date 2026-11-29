@@ -52,7 +52,12 @@ public class AuthService {
                         "idUsuario", usuario.getIdUsuario(),
                         "ver", usuario.getVersionSesion()),
                 usuario);
-        RegistroOperacion.infoConfirmada(log, "Inicio de sesión exitoso: idUsuario={}, rol={}", usuario.getIdUsuario(), usuario.getRol().getNombreRol());
+        RegistroOperacion.infoConfirmada(
+                log,
+                "Inicio de sesión exitoso: correo={}, rol={}",
+                usuario.getCorreoUsuario(),
+                usuario.getRol().getNombreRol()
+        );
         // 4. Devolvemos el token envuelto en el DTO
         return new AuthDTO.Response(token);
     }

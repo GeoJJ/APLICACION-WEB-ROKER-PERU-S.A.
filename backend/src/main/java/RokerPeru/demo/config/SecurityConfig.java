@@ -42,6 +42,8 @@ public class SecurityConfig {
                                 "/swagger-ui/**",
                                 "/swagger-ui.html"
                         ).permitAll()
+                        .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
+                        .requestMatchers("/actuator/**").hasRole("GERENTE_GENERAL")
                         .anyRequest().authenticated() // CUALQUIER otra ruta EXIGE el Token
                 )
                 // Le decimos a Spring que no guarde sesiones, usamos JWT
