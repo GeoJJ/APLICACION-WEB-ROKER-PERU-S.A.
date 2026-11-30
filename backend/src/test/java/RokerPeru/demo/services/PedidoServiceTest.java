@@ -291,6 +291,7 @@ class PedidoServiceTest {
         when(pedidosRepository.findById(1L)).thenReturn(Optional.of(pedido));
 
         when(pedido.getEstadoPedido()).thenReturn("PENDIENTE");
+        when(pedido.getCodigoEntregaPedido()).thenReturn("123456");
 
         when(dto.idDelivery()).thenReturn(3L);
 

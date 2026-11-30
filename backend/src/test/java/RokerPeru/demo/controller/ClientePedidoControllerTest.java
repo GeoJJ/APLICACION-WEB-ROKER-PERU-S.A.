@@ -62,7 +62,7 @@ class ClientePedidoControllerTest {
             """;
 
     private PedidoDTO.ResponseCliente respuestaCliente() {
-        return new PedidoDTO.ResponseCliente(1L, null, null, "B001", "B001-00000001", null, null, null, null, "PENDIENTE", 30.0, "EFECTIVO", "Por asignar", "Por asignar", List.of());
+        return new PedidoDTO.ResponseCliente(1L, null, null, "B001", "B001-00000001", null, null, null, null, null, "PENDIENTE", 30.0, "EFECTIVO", "Por asignar", "Por asignar", List.of());
     }
 
     // ---------- POST /cliente/pedidos ----------
