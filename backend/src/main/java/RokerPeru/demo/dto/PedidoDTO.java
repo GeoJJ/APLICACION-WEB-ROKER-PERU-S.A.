@@ -83,14 +83,20 @@ public final class PedidoDTO {
     public record RequestActualizacionRepartidor(
             @NotBlank(message = "El nuevo estado del pedido es obligatorio")
             String nuevoEstado,
-
-            String incidentePedido
+            String incidentePedido,
+            String codigoEntrega
     ) {
         public RequestActualizacionRepartidor {
-            nuevoEstado = nuevoEstado != null ? nuevoEstado.trim().toUpperCase() : null;
-            incidentePedido = incidentePedido != null ? incidentePedido.trim() : null;
+            nuevoEstado = nuevoEstado != null
+                    ? nuevoEstado.trim().toUpperCase()
+                    : null;
+            incidentePedido = incidentePedido != null
+                    ? incidentePedido.trim()
+                    : null;
+            codigoEntrega = codigoEntrega != null
+                    ? codigoEntrega.trim()
+                    : null;
         }
-
         // Solo actualiza estado e incidentes
         public void applyTo(Pedidos pedido) {
             pedido.setEstadoPedido(this.nuevoEstado);
@@ -111,6 +117,7 @@ public final class PedidoDTO {
             LocalDateTime fechaSalidaPedido,
             LocalDateTime fechaEntregaPedido,
             String incidentePedido,
+            String codigoEntregaPedido,
             String estadoPedido,
             double montoTotalPedido,
             String metodoPagoPedido,
@@ -129,6 +136,9 @@ public final class PedidoDTO {
                     p.getFechaSalidaPedido(),
                     p.getFechaEntregaPedido(),
                     p.getIncidentePedido(),
+                    "EN_RUTA".equals(p.getEstadoPedido())
+                            ? p.getCodigoEntregaPedido()
+                            : null,
                     p.getEstadoPedido(),
                     p.getMontoTotalPedido(),
                     p.getMetodoPagoPedido(),
@@ -187,7 +197,8 @@ public final class PedidoDTO {
     // Textos del cliente para el listado del vendedor. En presencial solo existe el DNI.
     private static String textoNombreCliente(Pedidos p) {
         if (p.getCliente() != null) return p.getCliente().getNombreUsuario();
-        if (p.getClientePresencial() != null) return "Mostrador - DNI " + p.getClientePresencial().getDniClientePresencial();
+        if (p.getClientePresencial() != null)
+            return "Mostrador - DNI " + p.getClientePresencial().getDniClientePresencial();
         return null;
     }
 

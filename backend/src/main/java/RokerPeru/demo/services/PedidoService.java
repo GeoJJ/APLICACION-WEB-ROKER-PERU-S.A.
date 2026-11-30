@@ -23,6 +23,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.security.SecureRandom;
+
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -121,6 +123,14 @@ public class PedidoService {
             throw new ReglaNegocioException("La fecha de entrega no puede ser anterior a la fecha de salida");
         }        // Actualizar el estado a "EN_RUTA" (o "CONFIRMADO", según tu flujo de negocio)
         pedido.setEstadoPedido("EN_RUTA");
+        pedido.setCodigoEntregaPedido(generarCodigoEntrega());
+
+// Registrar la generación sin exponer el código de seguridad.
+        log.info(
+                "[ENTREGA] Código generado para pedido {}. Longitud: {}",
+                pedido.getIdPedido(),
+                pedido.getCodigoEntregaPedido().length()
+        );
         emitirComprobante(pedido);
         // Guardar y retornar la vista COMPLETA para el vendedor
         Pedidos pedidoActualizado = pedidosRepository.save(pedido);
@@ -134,8 +144,14 @@ public class PedidoService {
                     cliente.getCorreoUsuario(),
                     cliente.getNombreUsuario(),
                     "pedido",
-                    pedidoActualizado.getSerieComprobantePedido() + "-" + pedidoActualizado.getNumeroComprobantePedido(),
-                    comprobantePdfService.generarDePedido(pedidoActualizado.getIdPedido()));
+                    pedidoActualizado.getSerieComprobantePedido()
+                            + "-"
+                            + pedidoActualizado.getNumeroComprobantePedido(),
+                    comprobantePdfService.generarDePedido(
+                            pedidoActualizado.getIdPedido()
+                    ),
+                    pedidoActualizado.getCodigoEntregaPedido()
+            );
         }
 
         return PedidoDTO.ResponseVendedor.fromEntity(pedidoActualizado);
@@ -160,6 +176,54 @@ public class PedidoService {
         if (!List.of("ENTREGADO", "EN_RUTA").contains(dto.nuevoEstado())) {
             throw new ReglaNegocioException("Estado no permitido para el repartidor: " + dto.nuevoEstado());
         }
+        if ("ENTREGADO".equals(dto.nuevoEstado())) {
+            String esperado = pedido.getCodigoEntregaPedido();
+            String recibido = dto.codigoEntrega();
+
+            if (esperado == null || recibido == null || !esperado.equals(recibido)) {
+                throw new ReglaNegocioException("Código de verificación incorrecto");
+            }
+        }
+
+        if ("ENTREGADO".equals(dto.nuevoEstado())) {
+            String esperado = pedido.getCodigoEntregaPedido();
+            String recibido = dto.codigoEntrega();
+            // Registrar qué datos llegaron desde el frontend, sin mostrar los códigos.
+            log.info(
+                    "[ENTREGA] Validando código. Pedido: {}, Repartidor: {}, " +
+                            "Código almacenado presente: {}, Código recibido presente: {}, " +
+                            "Longitud recibida: {}",
+                    idPedido,
+                    idRepartidorLogueado,
+                    esperado != null,
+                    recibido != null,
+                    recibido != null ? recibido.length() : 0
+            );
+            boolean coincide = esperado != null
+                    && recibido != null
+                    && esperado.equals(recibido);
+            // Registrar el resultado de la comparación.
+            log.debug(
+                    "[ENTREGA] Resultado de validación. Pedido: {}, Coincide: {}",
+                    idPedido,
+                    coincide
+            );
+            if (!coincide) {
+                log.warn(
+                        "[ENTREGA] Código rechazado para el pedido {}. " +
+                                "Verificar recepción del DTO y código almacenado.",
+                        idPedido
+                );
+                throw new ReglaNegocioException(
+                        "Código de verificación incorrecto"
+                );
+            }
+            log.info(
+                    "[ENTREGA] Código validado correctamente para el pedido {}",
+                    idPedido
+            );
+        }
+
         // Delegar la actualización de estado e incidentes al DTO
         dto.applyTo(pedido);
 
@@ -183,6 +247,7 @@ public class PedidoService {
                 .map(PedidoDTO.ResponseCliente::fromEntity)
                 .toList();
     }
+
     @Transactional(readOnly = true)
     public List<PedidoDTO.ResponseRepartidor> listarHistorialRepartidor(Long idRepartidor) {
         List<String> estadosFinales = List.of("ENTREGADO", "CANCELADO");
@@ -359,5 +424,12 @@ public class PedidoService {
         pedido.setSerieComprobantePedido(numero.serie());
         pedido.setNumeroComprobantePedido(numero.numero());
         pedido.setFechaEmisionComprobante(LocalDateTime.now());
+    }
+
+    //Genera un codigo para veirficar que el cliente recibio su pedido.
+    private static final SecureRandom RANDOM = new SecureRandom();
+
+    private static String generarCodigoEntrega() {
+        return String.format("%06d", RANDOM.nextInt(1_000_000));
     }
 }

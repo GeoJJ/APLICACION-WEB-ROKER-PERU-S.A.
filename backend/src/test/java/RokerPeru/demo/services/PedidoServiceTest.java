@@ -24,6 +24,7 @@ import RokerPeru.demo.exception.ReglaNegocioException;
 
 import RokerPeru.demo.exception.StockInsuficienteException;
 
+import RokerPeru.demo.repository.ClientePresencialRepository;
 import RokerPeru.demo.repository.PedidosRepository;
 
 import RokerPeru.demo.repository.ProductoRepository;
@@ -313,6 +314,8 @@ class PedidoServiceTest {
         verify(dto).applyTo(pedido, delivery);
 
         verify(pedido).setEstadoPedido("EN_RUTA");
+        verify(pedido).setCodigoEntregaPedido(argThat(codigo ->
+                codigo != null && codigo.matches("\\d{6}")));
 
         verify(pedidosRepository).save(pedido);
 
@@ -357,71 +360,40 @@ class PedidoServiceTest {
     }
 
     @Test
-
     void confirmarYAsignarPedido_conUsuarioSinRol_lanzaReglaNegocio() {
-
         PedidoDTO.RequestAsignacionVendedor dto = mock(PedidoDTO.RequestAsignacionVendedor.class);
-
         Pedidos pedido = pedidoMock();
-
         Usuario vendedor = mock(Usuario.class);
-
         Usuario delivery = mock(Usuario.class);
-
         when(pedidosRepository.findById(1L)).thenReturn(Optional.of(pedido));
-
         when(pedido.getEstadoPedido()).thenReturn("PENDIENTE");
-
         when(dto.idDelivery()).thenReturn(3L);
-
         when(usuarioRepository.findById(2L)).thenReturn(Optional.of(vendedor));
-
         when(usuarioRepository.findById(3L)).thenReturn(Optional.of(delivery));
-
         when(delivery.getRol()).thenReturn(null);
-
         assertThatThrownBy(() -> pedidoService.confirmarYAsignarPedido(1L, dto, 2L))
-
                 .isInstanceOf(ReglaNegocioException.class);
-
         verify(pedidosRepository, never()).save(any());
 
     }
 
     @Test
-
     void confirmarYAsignarPedido_conUsuarioQueNoEsRepartidor_lanzaReglaNegocio() {
-
         PedidoDTO.RequestAsignacionVendedor dto = mock(PedidoDTO.RequestAsignacionVendedor.class);
-
         Pedidos pedido = pedidoMock();
-
         Usuario vendedor = mock(Usuario.class);
-
         Usuario delivery = mock(Usuario.class);
-
         Rol rol = mock(Rol.class);
-
         when(pedidosRepository.findById(1L)).thenReturn(Optional.of(pedido));
-
         when(pedido.getEstadoPedido()).thenReturn("PENDIENTE");
-
         when(dto.idDelivery()).thenReturn(3L);
-
         when(usuarioRepository.findById(2L)).thenReturn(Optional.of(vendedor));
-
         when(usuarioRepository.findById(3L)).thenReturn(Optional.of(delivery));
-
         when(delivery.getRol()).thenReturn(rol);
-
         when(rol.getNombreRol()).thenReturn("CLIENTE");
-
         assertThatThrownBy(() -> pedidoService.confirmarYAsignarPedido(1L, dto, 2L))
-
                 .isInstanceOf(ReglaNegocioException.class)
-
                 .hasMessageContaining("REPARTIDOR");
-
         verify(pedidosRepository, never()).save(any());
 
     }
@@ -451,36 +423,45 @@ class PedidoServiceTest {
     // ---------- actualizarEstadoRepartidor ----------
 
     @Test
-
     void actualizarEstadoRepartidor_alMarcarEntregado_registraFechaDeEntrega() {
-
         PedidoDTO.RequestActualizacionRepartidor dto = mock(PedidoDTO.RequestActualizacionRepartidor.class);
-
         Pedidos pedido = pedidoMock();
-
         when(pedidosRepository.existsByIdPedidoAndDelivery_IdUsuario(1L, 5L)).thenReturn(true);
-
         when(pedidosRepository.findById(1L)).thenReturn(Optional.of(pedido));
-
         when(pedido.getEstadoPedido()).thenReturn("EN_RUTA");
+        when(pedido.getCodigoEntregaPedido()).thenReturn("482915");
         when(dto.nuevoEstado()).thenReturn("ENTREGADO");
-
+        when(dto.codigoEntrega()).thenReturn("482915");
         when(pedidosRepository.save(pedido)).thenReturn(pedido);
-
         PedidoDTO.ResponseRepartidor response = pedidoService.actualizarEstadoRepartidor(1L, 5L, dto);
-
         assertThat(response).isNotNull();
-
         verify(dto).applyTo(pedido);
-
         verify(pedido).setFechaEntregaPedido(any(LocalDateTime.class));
-
         verify(pedidosRepository).save(pedido);
 
     }
 
     @Test
+    void actualizarEstadoRepartidor_conCodigoIncorrecto_lanzaExcepcionYNoGuarda() {
+        PedidoDTO.RequestActualizacionRepartidor dto = mock(PedidoDTO.RequestActualizacionRepartidor.class);
+        Pedidos pedido = pedidoMock();
 
+        when(pedidosRepository.existsByIdPedidoAndDelivery_IdUsuario(1L, 5L)).thenReturn(true);
+        when(pedidosRepository.findById(1L)).thenReturn(Optional.of(pedido));
+        when(pedido.getEstadoPedido()).thenReturn("EN_RUTA");
+        when(pedido.getCodigoEntregaPedido()).thenReturn("482915");
+        when(dto.nuevoEstado()).thenReturn("ENTREGADO");
+        when(dto.codigoEntrega()).thenReturn("111111");
+
+        assertThatThrownBy(() -> pedidoService.actualizarEstadoRepartidor(1L, 5L, dto))
+                .isInstanceOf(ReglaNegocioException.class)
+                .hasMessageContaining("Código de verificación incorrecto");
+        verify(dto, never()).applyTo(any());
+        verify(pedido, never()).setFechaEntregaPedido(any());
+        verify(pedidosRepository, never()).save(any());
+    }
+
+    @Test
     void actualizarEstadoRepartidor_alCancelar_rechazaElEstadoYNoGuarda() {
         PedidoDTO.RequestActualizacionRepartidor dto = mock(PedidoDTO.RequestActualizacionRepartidor.class);
         Pedidos pedido = pedidoMock();
@@ -496,87 +477,52 @@ class PedidoServiceTest {
     }
 
     @Test
-
     void actualizarEstadoRepartidor_cuandoPedidoNoEsSuyo_lanzaOperacionNoPermitida() {
-
         PedidoDTO.RequestActualizacionRepartidor dto = mock(PedidoDTO.RequestActualizacionRepartidor.class);
-
         when(pedidosRepository.existsByIdPedidoAndDelivery_IdUsuario(1L, 5L)).thenReturn(false);
-
         assertThatThrownBy(() -> pedidoService.actualizarEstadoRepartidor(1L, 5L, dto))
-
                 .isInstanceOf(OperacionNoPermitidaException.class);
-
         verify(pedidosRepository, never()).findById(any());
-
         verify(pedidosRepository, never()).save(any());
-
     }
 
     @Test
-
     void actualizarEstadoRepartidor_cuandoPedidoNoExiste_lanzaExcepcion() {
-
         PedidoDTO.RequestActualizacionRepartidor dto = mock(PedidoDTO.RequestActualizacionRepartidor.class);
-
         when(pedidosRepository.existsByIdPedidoAndDelivery_IdUsuario(1L, 5L)).thenReturn(true);
-
         when(pedidosRepository.findById(1L)).thenReturn(Optional.empty());
-
         assertThatThrownBy(() -> pedidoService.actualizarEstadoRepartidor(1L, 5L, dto))
-
                 .isInstanceOf(RuntimeException.class);
-
         verify(pedidosRepository, never()).save(any());
-
     }
 
     // ---------- consultas ----------
 
     @Test
-
     void listarMisPedidos_retornaLosPedidosDelCliente() {
-
         when(pedidosRepository.findByCliente_IdUsuarioOrderByFechaPedidoDesc(1L))
-
                 .thenReturn(List.of(pedidoMock(), pedidoMock()));
-
         List<PedidoDTO.ResponseCliente> resultado = pedidoService.listarMisPedidos(1L);
-
         assertThat(resultado).hasSize(2);
-
     }
 
     @Test
-
     void listarPedidosParaGestionar_consultaSoloPendientes() {
-
         when(pedidosRepository.findByEstadoPedidoOrderByFechaPedidoDesc("PENDIENTE"))
-
                 .thenReturn(List.of(pedidoMock()));
-
         List<PedidoDTO.ResponseVendedor> resultado = pedidoService.listarPedidosParaGestionar();
-
         assertThat(resultado).hasSize(1);
 
         verify(pedidosRepository).findByEstadoPedidoOrderByFechaPedidoDesc("PENDIENTE");
-
     }
 
     @Test
 
     void listarPedidosAsignados_consultaSoloEstadosActivos() {
-
         List<String> estadosActivos = List.of("EN_RUTA", "PENDIENTE_ENTREGA");
-
         when(pedidosRepository.findByDelivery_IdUsuarioAndEstadoPedidoInOrderByFechaPedidoDesc(5L, estadosActivos))
-
                 .thenReturn(List.of(pedidoMock()));
-
         List<PedidoDTO.ResponseRepartidor> resultado = pedidoService.listarPedidosAsignados(5L);
-
         assertThat(resultado).hasSize(1);
-
     }
-
 }

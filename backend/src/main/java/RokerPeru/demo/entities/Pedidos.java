@@ -47,6 +47,9 @@ public class Pedidos {
     @Column(name = "incidente_pedido", columnDefinition = "TEXT")
     private String incidentePedido;
 
+    @Column(name = "codigo_entrega_pedido", length = 6)
+    private String codigoEntregaPedido;
+
     @Column(name = "estado_pedido", nullable = false, length = 30)
     private String estadoPedido;
 

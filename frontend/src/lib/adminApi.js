@@ -95,15 +95,20 @@ export function postMovement(type, { productId, cantidad }, role = 'admin') {
         body: JSON.stringify({ productoId: Number(productId), cantidad: Number(cantidad) }),
     });
 }
-export function putDeliveryState(idPedido, { estado, observaciones }) {
+
+export function putDeliveryState(idPedido, { estado, observaciones, codigoEntrega }) {
     return request(`/repartidor/pedidos/${idPedido}/estado`, {
         method: 'PUT',
-        body: JSON.stringify({
+        body: {
             nuevoEstado: estado === 'Entregado' ? 'ENTREGADO' : 'EN_RUTA',
             incidentePedido: observaciones?.trim() || null,
-        }),
+            codigoEntrega: estado === 'Entregado'
+                ? codigoEntrega?.trim() || null
+                : null,
+        },
     });
 }
+
 // Consultar historial completo de movimientos
 export function fetchMovements() {
     return request('/admin/inventario/movimientos');
