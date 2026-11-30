@@ -1,22 +1,22 @@
 {
-	"id": "d0d7c882-db74-42d3-ae4b-a6d84c93f197",
+	"id": "eb767bda-5c37-484e-a3e3-7d8a8ae02aa5",
 	"name": "ROKER PERU - Pruebas API",
-	"timestamp": "2026-11-29T06:03:00.246Z",
-	"collection_id": "58416473-91e11a7b-7f2d-4d4c-9928-f5c573f017ec",
+	"timestamp": "2026-11-29T23:48:52.459Z",
+	"collection_id": "58416473-25078229-053b-40c1-a601-586ed73b8a5a",
 	"folder_id": 0,
 	"environment_id": "58416473-ddc3c14c-b1c7-4cc7-915c-24621dbb8050",
-	"totalPass": 449,
+	"totalPass": 285,
 	"delay": 0,
 	"persist": true,
 	"status": "finished",
-	"startedAt": "2026-11-29T06:02:00.785Z",
+	"startedAt": "2026-11-29T23:47:01.499Z",
 	"totalFail": 0,
 	"results": [
 		{
-			"id": "efe6bf90-c799-4944-8f1a-8f20fed73c7c",
+			"id": "1eab24bb-776b-4018-ab8f-7c4c77af18e6",
 			"name": "Servidor responde y genera datos unicos de la corrida",
 			"url": "http://localhost:8080/roker-backend/cliente/productos",
-			"time": 15,
+			"time": 304,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -36,7 +36,7 @@
 				}
 			},
 			"times": [
-				15
+				304
 			],
 			"allTests": [
 				{
@@ -46,10 +46,10 @@
 			]
 		},
 		{
-			"id": "0fe90063-8ab0-41cb-96c0-6ae18cac65a8",
+			"id": "d37836b1-6a03-41ce-923e-39a3fb333fef",
 			"name": "Login del administrador",
 			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 118,
+			"time": 497,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -69,7 +69,7 @@
 				}
 			},
 			"times": [
-				118
+				497
 			],
 			"allTests": [
 				{
@@ -79,76 +79,37 @@
 			]
 		},
 		{
-			"id": "e862cc00-b07a-40fe-9778-73d6644f4f90",
+			"id": "00f7c643-50b1-4fdb-ba62-b1f719899448",
 			"name": "Login con contrasena incorrecta",
 			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 171,
+			"time": 159,
 			"responseCode": {
 				"code": 401,
 				"name": "Unauthorized"
 			},
 			"tests": {
-				"Responde 401": true,
-				"Cuerpo de error con status 401": true
+				"Responde 401": true
 			},
 			"testPassFailCounts": {
 				"Responde 401": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 401": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				171
+				159
 			],
 			"allTests": [
 				{
-					"Responde 401": true,
-					"Cuerpo de error con status 401": true
+					"Responde 401": true
 				}
 			]
 		},
 		{
-			"id": "89df4601-eac8-4c17-8777-c1f92d58135c",
-			"name": "Login con campos vacios",
-			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 6,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {
-				"Responde 400": true,
-				"Cuerpo de error con status 400": true
-			},
-			"testPassFailCounts": {
-				"Responde 400": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 400": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				6
-			],
-			"allTests": [
-				{
-					"Responde 400": true,
-					"Cuerpo de error con status 400": true
-				}
-			]
-		},
-		{
-			"id": "202624ce-cec1-4452-b381-fc7c66bd2223",
+			"id": "bb0b59ed-22ed-4797-b01c-c64a9d8ba5d3",
 			"name": "Ruta protegida sin token",
 			"url": "http://localhost:8080/roker-backend/admin/usuarios",
-			"time": 5,
+			"time": 27,
 			"responseCode": {
 				"code": 403,
 				"name": "Forbidden"
@@ -163,7 +124,7 @@
 				}
 			},
 			"times": [
-				5
+				27
 			],
 			"allTests": [
 				{
@@ -172,10 +133,10 @@
 			]
 		},
 		{
-			"id": "7fd664df-10f4-45e2-91fc-1f1a3215a7ee",
+			"id": "4b62605a-4da6-4d6e-96a4-b01f7579b6f0",
 			"name": "Crear rol VENDEDOR (si no existe)",
 			"url": "http://localhost:8080/roker-backend/admin/roles",
-			"time": 21,
+			"time": 172,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
@@ -190,7 +151,7 @@
 				}
 			},
 			"times": [
-				21
+				172
 			],
 			"allTests": [
 				{
@@ -199,10 +160,10 @@
 			]
 		},
 		{
-			"id": "57111a14-747e-4fb8-aca5-051b125e223c",
+			"id": "fad6f3eb-55a0-41be-8625-daf0aabe87c1",
 			"name": "Crear rol REPARTIDOR (si no existe)",
 			"url": "http://localhost:8080/roker-backend/admin/roles",
-			"time": 18,
+			"time": 53,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
@@ -217,7 +178,7 @@
 				}
 			},
 			"times": [
-				18
+				53
 			],
 			"allTests": [
 				{
@@ -226,10 +187,10 @@
 			]
 		},
 		{
-			"id": "84886fc4-ba8b-411d-87ef-3e97086d28d0",
+			"id": "3fabe901-052d-49af-aa76-ed01612c9f15",
 			"name": "Crear rol CLIENTE (si no existe)",
 			"url": "http://localhost:8080/roker-backend/admin/roles",
-			"time": 19,
+			"time": 31,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
@@ -244,7 +205,7 @@
 				}
 			},
 			"times": [
-				19
+				31
 			],
 			"allTests": [
 				{
@@ -253,10 +214,10 @@
 			]
 		},
 		{
-			"id": "7f8edc82-9c9c-4f04-bd3a-974543c23795",
+			"id": "4d87e464-f5de-4522-b03a-3e9aa1c086ad",
 			"name": "Crear rol GERENTE_GENERAL (si no existe)",
 			"url": "http://localhost:8080/roker-backend/admin/roles",
-			"time": 14,
+			"time": 49,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
@@ -271,7 +232,7 @@
 				}
 			},
 			"times": [
-				14
+				49
 			],
 			"allTests": [
 				{
@@ -280,10 +241,10 @@
 			]
 		},
 		{
-			"id": "98c18321-4841-4a41-9fe7-da1a4e2ef1db",
+			"id": "bc59cb20-4082-4960-adbb-3631de0cdfa9",
 			"name": "Crear rol ALMACENISTA (si no existe)",
 			"url": "http://localhost:8080/roker-backend/admin/roles",
-			"time": 15,
+			"time": 42,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
@@ -298,7 +259,7 @@
 				}
 			},
 			"times": [
-				15
+				42
 			],
 			"allTests": [
 				{
@@ -307,10 +268,10 @@
 			]
 		},
 		{
-			"id": "658d3b06-0450-4cbd-804c-f5c9621a8a5e",
+			"id": "3302b008-9cf7-4d9c-a5bf-75f4e4da01f2",
 			"name": "Listar roles y capturar ids",
 			"url": "http://localhost:8080/roker-backend/admin/roles",
-			"time": 16,
+			"time": 36,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -330,7 +291,7 @@
 				}
 			},
 			"times": [
-				16
+				36
 			],
 			"allTests": [
 				{
@@ -340,10 +301,10 @@
 			]
 		},
 		{
-			"id": "e6fd5858-fa0c-401a-8685-3155f9a5c207",
+			"id": "7778932c-7dd9-4ba2-b3ad-c789402f86c4",
 			"name": "Crear rol temporal",
 			"url": "http://localhost:8080/roker-backend/admin/roles",
-			"time": 21,
+			"time": 111,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -358,7 +319,7 @@
 				}
 			},
 			"times": [
-				21
+				111
 			],
 			"allTests": [
 				{
@@ -367,10 +328,10 @@
 			]
 		},
 		{
-			"id": "a2e83c56-9142-4ad2-ba9c-ea385ce2724f",
+			"id": "6ef13b4c-1333-4c1e-8319-e2bdd26b7c41",
 			"name": "Actualizar el rol temporal",
-			"url": "http://localhost:8080/roker-backend/admin/roles/8",
-			"time": 19,
+			"url": "http://localhost:8080/roker-backend/admin/roles/9",
+			"time": 162,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -390,7 +351,7 @@
 				}
 			},
 			"times": [
-				19
+				162
 			],
 			"allTests": [
 				{
@@ -400,51 +361,44 @@
 			]
 		},
 		{
-			"id": "f057e60f-7bd2-4772-9009-f3ce7413d895",
+			"id": "f52bcd54-5ed7-46a0-a0e2-2a799fe5cfa0",
 			"name": "Crear rol duplicado",
 			"url": "http://localhost:8080/roker-backend/admin/roles",
-			"time": 17,
+			"time": 32,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
 			},
 			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
+				"Responde 409": true
 			},
 			"testPassFailCounts": {
 				"Responde 409": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				17
+				32
 			],
 			"allTests": [
 				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
+					"Responde 409": true
 				}
 			]
 		},
 		{
-			"id": "c666a896-0565-41d4-9ec8-247a2d37ca7f",
+			"id": "45ab5a8b-e3f1-4fd3-a9de-e6ae102c2383",
 			"name": "Crear usuario vendedor (VENDEDOR)",
 			"url": "http://localhost:8080/roker-backend/admin/usuarios",
-			"time": 156,
+			"time": 342,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Rol VENDEDOR y activo": true,
-				"No devuelve la contrasena": true
+				"Rol VENDEDOR y activo": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -454,36 +408,30 @@
 				"Rol VENDEDOR y activo": {
 					"pass": 1,
 					"fail": 0
-				},
-				"No devuelve la contrasena": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				156
+				342
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Rol VENDEDOR y activo": true,
-					"No devuelve la contrasena": true
+					"Rol VENDEDOR y activo": true
 				}
 			]
 		},
 		{
-			"id": "042d283a-54b5-4383-9bb2-86aa4f9b4800",
+			"id": "b281d886-63e1-47fe-87e8-727c19711bb5",
 			"name": "Crear usuario vendedor2 (VENDEDOR)",
 			"url": "http://localhost:8080/roker-backend/admin/usuarios",
-			"time": 155,
+			"time": 184,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Rol VENDEDOR y activo": true,
-				"No devuelve la contrasena": true
+				"Rol VENDEDOR y activo": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -493,36 +441,30 @@
 				"Rol VENDEDOR y activo": {
 					"pass": 1,
 					"fail": 0
-				},
-				"No devuelve la contrasena": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				155
+				184
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Rol VENDEDOR y activo": true,
-					"No devuelve la contrasena": true
+					"Rol VENDEDOR y activo": true
 				}
 			]
 		},
 		{
-			"id": "051d29aa-9313-4825-8713-7b2d3e13c4dc",
+			"id": "3190f87e-dc64-4af5-9d5c-9e9d60253c3b",
 			"name": "Crear usuario repartidor (REPARTIDOR)",
 			"url": "http://localhost:8080/roker-backend/admin/usuarios",
-			"time": 190,
+			"time": 161,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Rol REPARTIDOR y activo": true,
-				"No devuelve la contrasena": true
+				"Rol REPARTIDOR y activo": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -532,36 +474,30 @@
 				"Rol REPARTIDOR y activo": {
 					"pass": 1,
 					"fail": 0
-				},
-				"No devuelve la contrasena": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				190
+				161
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Rol REPARTIDOR y activo": true,
-					"No devuelve la contrasena": true
+					"Rol REPARTIDOR y activo": true
 				}
 			]
 		},
 		{
-			"id": "abbcfc73-0d85-4c0b-8c30-ef0c2ca12861",
+			"id": "474311b8-416c-4407-a4c5-c9ece0f5c58a",
 			"name": "Crear usuario repartidor2 (REPARTIDOR)",
 			"url": "http://localhost:8080/roker-backend/admin/usuarios",
-			"time": 181,
+			"time": 209,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Rol REPARTIDOR y activo": true,
-				"No devuelve la contrasena": true
+				"Rol REPARTIDOR y activo": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -571,36 +507,30 @@
 				"Rol REPARTIDOR y activo": {
 					"pass": 1,
 					"fail": 0
-				},
-				"No devuelve la contrasena": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				181
+				209
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Rol REPARTIDOR y activo": true,
-					"No devuelve la contrasena": true
+					"Rol REPARTIDOR y activo": true
 				}
 			]
 		},
 		{
-			"id": "68faa920-e053-4ca1-8175-71b32bcb51c7",
+			"id": "5fd75948-df5b-4ddb-bbc0-c27a5affbecf",
 			"name": "Crear usuario almacenista (ALMACENISTA)",
 			"url": "http://localhost:8080/roker-backend/admin/usuarios",
-			"time": 165,
+			"time": 412,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Rol ALMACENISTA y activo": true,
-				"No devuelve la contrasena": true
+				"Rol ALMACENISTA y activo": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -610,36 +540,30 @@
 				"Rol ALMACENISTA y activo": {
 					"pass": 1,
 					"fail": 0
-				},
-				"No devuelve la contrasena": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				165
+				412
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Rol ALMACENISTA y activo": true,
-					"No devuelve la contrasena": true
+					"Rol ALMACENISTA y activo": true
 				}
 			]
 		},
 		{
-			"id": "883f3102-0b60-4095-836d-ade373d2d272",
+			"id": "4d0427f8-48db-4034-b045-1c100dc5e52d",
 			"name": "Crear usuario gerente (GERENTE_GENERAL)",
 			"url": "http://localhost:8080/roker-backend/admin/usuarios",
-			"time": 166,
+			"time": 539,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Rol GERENTE_GENERAL y activo": true,
-				"No devuelve la contrasena": true
+				"Rol GERENTE_GENERAL y activo": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -649,36 +573,30 @@
 				"Rol GERENTE_GENERAL y activo": {
 					"pass": 1,
 					"fail": 0
-				},
-				"No devuelve la contrasena": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				166
+				539
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Rol GERENTE_GENERAL y activo": true,
-					"No devuelve la contrasena": true
+					"Rol GERENTE_GENERAL y activo": true
 				}
 			]
 		},
 		{
-			"id": "3462a0e6-46c7-4de5-882d-1edb06dc36c7",
+			"id": "1f2bab58-bb43-4f72-a970-0f67b9de6fad",
 			"name": "Crear usuario cliente (CLIENTE)",
 			"url": "http://localhost:8080/roker-backend/admin/usuarios",
-			"time": 284,
+			"time": 271,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Rol CLIENTE y activo": true,
-				"No devuelve la contrasena": true
+				"Rol CLIENTE y activo": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -688,36 +606,30 @@
 				"Rol CLIENTE y activo": {
 					"pass": 1,
 					"fail": 0
-				},
-				"No devuelve la contrasena": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				284
+				271
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Rol CLIENTE y activo": true,
-					"No devuelve la contrasena": true
+					"Rol CLIENTE y activo": true
 				}
 			]
 		},
 		{
-			"id": "c82d5ff1-12e0-49d3-8d43-4fac8b288a9a",
+			"id": "abd76b62-63df-4d23-826a-cc942cf7cf1c",
 			"name": "Crear usuario empresa (CLIENTE)",
 			"url": "http://localhost:8080/roker-backend/admin/usuarios",
-			"time": 203,
+			"time": 347,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Rol CLIENTE y activo": true,
-				"No devuelve la contrasena": true
+				"Rol CLIENTE y activo": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -727,28 +639,23 @@
 				"Rol CLIENTE y activo": {
 					"pass": 1,
 					"fail": 0
-				},
-				"No devuelve la contrasena": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				203
+				347
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Rol CLIENTE y activo": true,
-					"No devuelve la contrasena": true
+					"Rol CLIENTE y activo": true
 				}
 			]
 		},
 		{
-			"id": "c4daf8a5-431c-4af6-8ddf-c630a3963e21",
+			"id": "aec88601-3f52-4854-9e9c-f3fe199bcc24",
 			"name": "Listar usuarios",
 			"url": "http://localhost:8080/roker-backend/admin/usuarios",
-			"time": 18,
+			"time": 79,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -768,7 +675,7 @@
 				}
 			},
 			"times": [
-				18
+				79
 			],
 			"allTests": [
 				{
@@ -778,43 +685,10 @@
 			]
 		},
 		{
-			"id": "509d2292-431b-4f85-b4ba-776ae0989d3a",
-			"name": "Buscar usuarios por el sufijo de la corrida",
-			"url": "http://localhost:8080/roker-backend/admin/usuarios/buscar?texto=32121555",
-			"time": 15,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {
-				"Responde 200": true,
-				"Devuelve los 8 usuarios de la corrida": true
-			},
-			"testPassFailCounts": {
-				"Responde 200": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Devuelve los 8 usuarios de la corrida": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				15
-			],
-			"allTests": [
-				{
-					"Responde 200": true,
-					"Devuelve los 8 usuarios de la corrida": true
-				}
-			]
-		},
-		{
-			"id": "f72980c6-6624-407d-8b68-bc7a6aef261d",
+			"id": "beb4ba12-4c06-4430-80d0-992eb7be741e",
 			"name": "Crear usuario temporal",
 			"url": "http://localhost:8080/roker-backend/admin/usuarios",
-			"time": 154,
+			"time": 368,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -829,7 +703,7 @@
 				}
 			},
 			"times": [
-				154
+				368
 			],
 			"allTests": [
 				{
@@ -838,10 +712,10 @@
 			]
 		},
 		{
-			"id": "2c205df4-6212-4ea7-aa5d-d9e21dcfae3a",
+			"id": "202ba65e-8e95-4b30-a475-c94959987780",
 			"name": "Actualizar usuario temporal sin cambiar la contrasena",
-			"url": "http://localhost:8080/roker-backend/admin/usuarios/38",
-			"time": 23,
+			"url": "http://localhost:8080/roker-backend/admin/usuarios/48",
+			"time": 90,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -861,7 +735,7 @@
 				}
 			},
 			"times": [
-				23
+				90
 			],
 			"allTests": [
 				{
@@ -871,10 +745,10 @@
 			]
 		},
 		{
-			"id": "63024716-9f4a-4243-8113-94af4d0bc172",
+			"id": "f0933c02-8075-4935-aeb5-c2690d8c1c6f",
 			"name": "Desactivar usuario temporal",
-			"url": "http://localhost:8080/roker-backend/admin/usuarios/38",
-			"time": 14,
+			"url": "http://localhost:8080/roker-backend/admin/usuarios/48",
+			"time": 46,
 			"responseCode": {
 				"code": 204,
 				"name": "No Content"
@@ -889,7 +763,7 @@
 				}
 			},
 			"times": [
-				14
+				46
 			],
 			"allTests": [
 				{
@@ -898,10 +772,10 @@
 			]
 		},
 		{
-			"id": "fbd598b3-01b9-4a8b-952b-6e1705605a8b",
+			"id": "3a19a022-d9bf-4816-949c-98d58c4024dd",
 			"name": "Un usuario desactivado no puede iniciar sesion",
 			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 152,
+			"time": 438,
 			"responseCode": {
 				"code": 401,
 				"name": "Unauthorized"
@@ -916,7 +790,7 @@
 				}
 			},
 			"times": [
-				152
+				438
 			],
 			"allTests": [
 				{
@@ -925,10 +799,10 @@
 			]
 		},
 		{
-			"id": "e469677c-ce18-4d53-ab15-82c90ba9f487",
+			"id": "c892a89d-5bb3-494e-9da8-239ec4d870fc",
 			"name": "Reactivar usuario temporal",
-			"url": "http://localhost:8080/roker-backend/admin/usuarios/38/reactivar",
-			"time": 17,
+			"url": "http://localhost:8080/roker-backend/admin/usuarios/48/reactivar",
+			"time": 47,
 			"responseCode": {
 				"code": 204,
 				"name": "No Content"
@@ -943,7 +817,7 @@
 				}
 			},
 			"times": [
-				17
+				47
 			],
 			"allTests": [
 				{
@@ -952,10 +826,10 @@
 			]
 		},
 		{
-			"id": "16e5c62c-02f0-4b61-b298-35a4f504a649",
+			"id": "723ac6fc-3fed-4563-9b2b-26d42b4df739",
 			"name": "El usuario reactivado vuelve a iniciar sesion",
 			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 151,
+			"time": 434,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -970,7 +844,7 @@
 				}
 			},
 			"times": [
-				151
+				434
 			],
 			"allTests": [
 				{
@@ -979,43 +853,37 @@
 			]
 		},
 		{
-			"id": "c2889d1d-240f-4237-afd8-28a353b73264",
+			"id": "83ed95b2-d521-4d4f-8a78-dbb544583191",
 			"name": "Crear usuario con correo repetido",
 			"url": "http://localhost:8080/roker-backend/admin/usuarios",
-			"time": 22,
+			"time": 30,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
 			},
 			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
+				"Responde 409": true
 			},
 			"testPassFailCounts": {
 				"Responde 409": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				22
+				30
 			],
 			"allTests": [
 				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
+					"Responde 409": true
 				}
 			]
 		},
 		{
-			"id": "ffb6b4c7-14b6-4428-a3af-59347dee98ad",
+			"id": "991f5334-44e1-4c39-81d8-a6fa71683701",
 			"name": "Persona NATURAL con RUC de 11 digitos",
 			"url": "http://localhost:8080/roker-backend/admin/usuarios",
-			"time": 12,
+			"time": 32,
 			"responseCode": {
 				"code": 400,
 				"name": "Bad Request"
@@ -1030,7 +898,7 @@
 				}
 			},
 			"times": [
-				12
+				32
 			],
 			"allTests": [
 				{
@@ -1039,10 +907,10 @@
 			]
 		},
 		{
-			"id": "309740ad-afb7-465d-bf38-d4498d3878c5",
+			"id": "787d4509-57ef-4696-b5c0-139660611e02",
 			"name": "Registro publico de un cliente (sin token)",
 			"url": "http://localhost:8080/roker-backend/auth/register",
-			"time": 151,
+			"time": 376,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -1057,7 +925,7 @@
 				}
 			},
 			"times": [
-				151
+				376
 			],
 			"allTests": [
 				{
@@ -1066,76 +934,37 @@
 			]
 		},
 		{
-			"id": "7c169ad2-2d7e-4654-9293-bc44c4802bbc",
+			"id": "229ad7e6-79b8-4939-bd0e-9d6700110a4b",
 			"name": "Registro con correo repetido",
 			"url": "http://localhost:8080/roker-backend/auth/register",
-			"time": 10,
+			"time": 16,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
 			},
 			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
+				"Responde 409": true
 			},
 			"testPassFailCounts": {
 				"Responde 409": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				10
+				16
 			],
 			"allTests": [
 				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
+					"Responde 409": true
 				}
 			]
 		},
 		{
-			"id": "de3eafce-f033-4b0d-95a8-a9aa7e05775d",
-			"name": "Registro con DNI en una persona juridica",
-			"url": "http://localhost:8080/roker-backend/auth/register",
-			"time": 69,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {
-				"Responde 400": true,
-				"Cuerpo de error con status 400": true
-			},
-			"testPassFailCounts": {
-				"Responde 400": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 400": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				69
-			],
-			"allTests": [
-				{
-					"Responde 400": true,
-					"Cuerpo de error con status 400": true
-				}
-			]
-		},
-		{
-			"id": "de7977f8-9720-4958-9328-c7b9a48e938e",
+			"id": "f7dc72ed-6b12-4567-b3d4-ccef36650437",
 			"name": "Login vendedor (VENDEDOR)",
 			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 253,
+			"time": 245,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -1155,7 +984,7 @@
 				}
 			},
 			"times": [
-				253
+				245
 			],
 			"allTests": [
 				{
@@ -1165,10 +994,10 @@
 			]
 		},
 		{
-			"id": "6ea501e5-4c9d-41ba-b7f2-c49630429f8b",
+			"id": "075dfbc3-5141-4fa6-8231-0e425d7be70c",
 			"name": "Login vendedor2 (VENDEDOR)",
 			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 400,
+			"time": 428,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -1188,7 +1017,7 @@
 				}
 			},
 			"times": [
-				400
+				428
 			],
 			"allTests": [
 				{
@@ -1198,10 +1027,10 @@
 			]
 		},
 		{
-			"id": "719f26a6-351b-463e-b5a5-5c5aeda1d6b9",
+			"id": "41ba6937-eaa3-4bcd-8d54-2f148d569b9a",
 			"name": "Login repartidor (REPARTIDOR)",
 			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 198,
+			"time": 191,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -1221,7 +1050,7 @@
 				}
 			},
 			"times": [
-				198
+				191
 			],
 			"allTests": [
 				{
@@ -1231,10 +1060,10 @@
 			]
 		},
 		{
-			"id": "b20ae3ba-e474-4c5c-964c-62efbe3ca534",
+			"id": "2893b8c4-6255-49ae-b992-c0230083af52",
 			"name": "Login repartidor2 (REPARTIDOR)",
 			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 285,
+			"time": 193,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -1254,7 +1083,7 @@
 				}
 			},
 			"times": [
-				285
+				193
 			],
 			"allTests": [
 				{
@@ -1264,10 +1093,10 @@
 			]
 		},
 		{
-			"id": "cb253c7b-981b-4760-b689-7c26ef02be87",
+			"id": "2acbd7c3-a727-416b-8b0a-82ed5c161f6c",
 			"name": "Login almacenista (ALMACENISTA)",
 			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 223,
+			"time": 220,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -1287,7 +1116,7 @@
 				}
 			},
 			"times": [
-				223
+				220
 			],
 			"allTests": [
 				{
@@ -1297,10 +1126,10 @@
 			]
 		},
 		{
-			"id": "57ed5308-b67a-4efb-a190-22494d2c8e87",
+			"id": "3df582d2-c034-44ec-9fbb-7d29bf52546f",
 			"name": "Login gerente (GERENTE_GENERAL)",
 			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 141,
+			"time": 198,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -1320,7 +1149,7 @@
 				}
 			},
 			"times": [
-				141
+				198
 			],
 			"allTests": [
 				{
@@ -1330,10 +1159,10 @@
 			]
 		},
 		{
-			"id": "98126fb0-228a-4e38-bb8e-3858e9f0c76c",
+			"id": "d15165e2-2349-43e2-b2b9-09f20dfeff3a",
 			"name": "Login cliente (CLIENTE)",
 			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 130,
+			"time": 200,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -1353,7 +1182,7 @@
 				}
 			},
 			"times": [
-				130
+				200
 			],
 			"allTests": [
 				{
@@ -1363,8 +1192,41 @@
 			]
 		},
 		{
-			"id": "bb4d750c-d10b-4ef5-9003-8cca3d40fe5c",
+			"id": "1015d74f-20a2-47cc-af19-b710143a9bed",
 			"name": "Login empresa (CLIENTE)",
+			"url": "http://localhost:8080/roker-backend/auth/login",
+			"time": 164,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Responde 200": true,
+				"El token trae el rol CLIENTE": true
+			},
+			"testPassFailCounts": {
+				"Responde 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"El token trae el rol CLIENTE": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				164
+			],
+			"allTests": [
+				{
+					"Responde 200": true,
+					"El token trae el rol CLIENTE": true
+				}
+			]
+		},
+		{
+			"id": "1bd4a360-9702-4a56-a2a0-24a060c8fa95",
+			"name": "Login cliente2 (CLIENTE)",
 			"url": "http://localhost:8080/roker-backend/auth/login",
 			"time": 194,
 			"responseCode": {
@@ -1396,43 +1258,10 @@
 			]
 		},
 		{
-			"id": "ac47a60c-47fb-4d34-af28-9c387ca1efb3",
-			"name": "Login cliente2 (CLIENTE)",
-			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 214,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {
-				"Responde 200": true,
-				"El token trae el rol CLIENTE": true
-			},
-			"testPassFailCounts": {
-				"Responde 200": {
-					"pass": 1,
-					"fail": 0
-				},
-				"El token trae el rol CLIENTE": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				214
-			],
-			"allTests": [
-				{
-					"Responde 200": true,
-					"El token trae el rol CLIENTE": true
-				}
-			]
-		},
-		{
-			"id": "a4823075-dea9-4742-96f1-b565bd2bc057",
+			"id": "56d8089c-547b-4031-9e22-1944222e2116",
 			"name": "Crear proveedor 1",
 			"url": "http://localhost:8080/roker-backend/admin/proveedores",
-			"time": 20,
+			"time": 56,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -1452,7 +1281,7 @@
 				}
 			},
 			"times": [
-				20
+				56
 			],
 			"allTests": [
 				{
@@ -1462,10 +1291,10 @@
 			]
 		},
 		{
-			"id": "acdb6fa4-5f9a-4f3e-a7b3-bf986f663e6b",
+			"id": "8fa4d267-02c7-4771-9d0f-3a296c1545a4",
 			"name": "Crear proveedor 2",
 			"url": "http://localhost:8080/roker-backend/admin/proveedores",
-			"time": 15,
+			"time": 97,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -1480,7 +1309,7 @@
 				}
 			},
 			"times": [
-				15
+				97
 			],
 			"allTests": [
 				{
@@ -1489,43 +1318,10 @@
 			]
 		},
 		{
-			"id": "5ff6b843-2759-467a-9f05-44f4e1d81593",
-			"name": "Listar proveedores",
-			"url": "http://localhost:8080/roker-backend/admin/proveedores",
-			"time": 28,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {
-				"Responde 200": true,
-				"Incluye los nuevos": true
-			},
-			"testPassFailCounts": {
-				"Responde 200": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Incluye los nuevos": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				28
-			],
-			"allTests": [
-				{
-					"Responde 200": true,
-					"Incluye los nuevos": true
-				}
-			]
-		},
-		{
-			"id": "9acd2886-c179-480f-b20d-21d0165aabd8",
+			"id": "57c2cb9b-ff93-4923-9956-15b457361748",
 			"name": "Buscar proveedor por RUC",
-			"url": "http://localhost:8080/roker-backend/admin/proveedores/buscar?texto=20932137393",
-			"time": 24,
+			"url": "http://localhost:8080/roker-backend/admin/proveedores/buscar?texto=20996039351",
+			"time": 61,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -1545,7 +1341,7 @@
 				}
 			},
 			"times": [
-				24
+				61
 			],
 			"allTests": [
 				{
@@ -1555,10 +1351,10 @@
 			]
 		},
 		{
-			"id": "31f88d02-7853-469e-9b55-284558635a95",
+			"id": "73912241-72bb-4ff5-9e40-48d761017807",
 			"name": "Actualizar telefono del proveedor 2",
-			"url": "http://localhost:8080/roker-backend/admin/proveedores/10",
-			"time": 28,
+			"url": "http://localhost:8080/roker-backend/admin/proveedores/12",
+			"time": 58,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -1578,7 +1374,7 @@
 				}
 			},
 			"times": [
-				28
+				58
 			],
 			"allTests": [
 				{
@@ -1588,10 +1384,10 @@
 			]
 		},
 		{
-			"id": "ff05daee-ffca-4b8b-9ce6-0c1395b739b9",
+			"id": "0ce1548c-7acd-4aa3-9483-02852ab45648",
 			"name": "Crear proveedor temporal",
 			"url": "http://localhost:8080/roker-backend/admin/proveedores",
-			"time": 20,
+			"time": 41,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -1606,7 +1402,7 @@
 				}
 			},
 			"times": [
-				20
+				41
 			],
 			"allTests": [
 				{
@@ -1615,10 +1411,10 @@
 			]
 		},
 		{
-			"id": "6a3969b8-a002-4000-ada5-44332338af23",
+			"id": "3a507d2a-f023-4e66-aaa5-680da8fe2896",
 			"name": "Eliminar proveedor temporal",
-			"url": "http://localhost:8080/roker-backend/admin/proveedores/11",
-			"time": 19,
+			"url": "http://localhost:8080/roker-backend/admin/proveedores/13",
+			"time": 49,
 			"responseCode": {
 				"code": 204,
 				"name": "No Content"
@@ -1633,7 +1429,7 @@
 				}
 			},
 			"times": [
-				19
+				49
 			],
 			"allTests": [
 				{
@@ -1642,76 +1438,37 @@
 			]
 		},
 		{
-			"id": "c82acab3-3133-45f1-9de9-ba9a59c119fd",
-			"name": "Proveedor con RUC de 10 digitos",
-			"url": "http://localhost:8080/roker-backend/admin/proveedores",
-			"time": 16,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {
-				"Responde 400": true,
-				"Cuerpo de error con status 400": true
-			},
-			"testPassFailCounts": {
-				"Responde 400": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 400": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				16
-			],
-			"allTests": [
-				{
-					"Responde 400": true,
-					"Cuerpo de error con status 400": true
-				}
-			]
-		},
-		{
-			"id": "0b13a4b6-56d6-405f-accc-64eddc6edf21",
+			"id": "7d355eaf-7a0f-49ce-9836-946caee9c32c",
 			"name": "Proveedor con RUC repetido",
 			"url": "http://localhost:8080/roker-backend/admin/proveedores",
-			"time": 18,
+			"time": 30,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
 			},
 			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
+				"Responde 409": true
 			},
 			"testPassFailCounts": {
 				"Responde 409": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				18
+				30
 			],
 			"allTests": [
 				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
+					"Responde 409": true
 				}
 			]
 		},
 		{
-			"id": "97fe7519-364d-4fb2-8eee-78de96a7ead4",
+			"id": "e5ff76e4-a410-442a-abd7-f3189f902a11",
 			"name": "Crear empleado 1: Miguel Angel Quispe Ccama",
 			"url": "http://localhost:8080/roker-backend/admin/empleados-servicio",
-			"time": 18,
+			"time": 44,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -1731,7 +1488,7 @@
 				}
 			},
 			"times": [
-				18
+				44
 			],
 			"allTests": [
 				{
@@ -1741,10 +1498,10 @@
 			]
 		},
 		{
-			"id": "58ef4ab4-a808-4be4-949f-fce63c3d4d49",
+			"id": "cb1fb087-59fd-4713-a4f7-b32064ff5566",
 			"name": "Crear empleado 2: Rosa Mamani Apaza",
 			"url": "http://localhost:8080/roker-backend/admin/empleados-servicio",
-			"time": 17,
+			"time": 30,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -1764,7 +1521,7 @@
 				}
 			},
 			"times": [
-				17
+				30
 			],
 			"allTests": [
 				{
@@ -1774,10 +1531,10 @@
 			]
 		},
 		{
-			"id": "301a9b1a-f4ca-4ae9-8892-0f76982c3e83",
+			"id": "938d12fc-1661-43b3-b245-84718650721f",
 			"name": "Crear empleado 3: Pedro Condori Huaman",
 			"url": "http://localhost:8080/roker-backend/admin/empleados-servicio",
-			"time": 17,
+			"time": 28,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -1797,7 +1554,7 @@
 				}
 			},
 			"times": [
-				17
+				28
 			],
 			"allTests": [
 				{
@@ -1807,10 +1564,10 @@
 			]
 		},
 		{
-			"id": "3388cbf9-65b5-4e89-978b-46f5855d6902",
+			"id": "a34a911f-c02e-4cd6-84bd-be5d03b7aa91",
 			"name": "Listar empleados",
 			"url": "http://localhost:8080/roker-backend/admin/empleados-servicio",
-			"time": 45,
+			"time": 60,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -1830,7 +1587,7 @@
 				}
 			},
 			"times": [
-				45
+				60
 			],
 			"allTests": [
 				{
@@ -1840,10 +1597,10 @@
 			]
 		},
 		{
-			"id": "6853c75b-36d9-4db1-91bb-6896f2a8c204",
+			"id": "252e8660-6fcf-48a5-a11d-cab5ce520a61",
 			"name": "Actualizar telefono del empleado 3",
-			"url": "http://localhost:8080/roker-backend/admin/empleados-servicio/23",
-			"time": 25,
+			"url": "http://localhost:8080/roker-backend/admin/empleados-servicio/26",
+			"time": 36,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -1863,7 +1620,7 @@
 				}
 			},
 			"times": [
-				25
+				36
 			],
 			"allTests": [
 				{
@@ -1873,10 +1630,10 @@
 			]
 		},
 		{
-			"id": "3a77b723-27d3-42c1-8318-b9a4a59efdca",
+			"id": "e99771e5-50d1-4e14-aa92-05d6a5fd3a87",
 			"name": "Crear empleado temporal",
 			"url": "http://localhost:8080/roker-backend/admin/empleados-servicio",
-			"time": 20,
+			"time": 40,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -1891,7 +1648,7 @@
 				}
 			},
 			"times": [
-				20
+				40
 			],
 			"allTests": [
 				{
@@ -1900,10 +1657,10 @@
 			]
 		},
 		{
-			"id": "efa15de2-e629-4034-8ada-0a00f573cf56",
+			"id": "fe686dd8-daa4-44b5-92af-16c58af71f82",
 			"name": "Eliminar empleado temporal",
-			"url": "http://localhost:8080/roker-backend/admin/empleados-servicio/24",
-			"time": 20,
+			"url": "http://localhost:8080/roker-backend/admin/empleados-servicio/27",
+			"time": 38,
 			"responseCode": {
 				"code": 204,
 				"name": "No Content"
@@ -1918,7 +1675,7 @@
 				}
 			},
 			"times": [
-				20
+				38
 			],
 			"allTests": [
 				{
@@ -1927,51 +1684,17 @@
 			]
 		},
 		{
-			"id": "2a334622-f96a-4189-949e-80e4045343f6",
-			"name": "Empleado sin apellido",
-			"url": "http://localhost:8080/roker-backend/admin/empleados-servicio",
-			"time": 13,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {
-				"Responde 400": true,
-				"Cuerpo de error con status 400": true
-			},
-			"testPassFailCounts": {
-				"Responde 400": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 400": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				13
-			],
-			"allTests": [
-				{
-					"Responde 400": true,
-					"Cuerpo de error con status 400": true
-				}
-			]
-		},
-		{
-			"id": "ac1b50db-7572-4841-b091-a49aef4a1cf8",
+			"id": "f6619d5d-13f3-4781-92fb-88adf2ccc480",
 			"name": "Crear servicio 1 (requiere 1 persona, S/ 150)",
 			"url": "http://localhost:8080/roker-backend/admin/servicios",
-			"time": 53,
+			"time": 186,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Codigo SRV-0000": true,
-				"Categoria en mayusculas": true
+				"Codigo SRV-0000": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -1981,28 +1704,23 @@
 				"Codigo SRV-0000": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Categoria en mayusculas": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				53
+				186
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Codigo SRV-0000": true,
-					"Categoria en mayusculas": true
+					"Codigo SRV-0000": true
 				}
 			]
 		},
 		{
-			"id": "18f3344c-36ba-4b09-8ce1-8e4c1f43c6d2",
+			"id": "fd97133d-a315-4438-a7f7-182257d7e698",
 			"name": "Crear servicio 2 (requiere 2 personas, S/ 400)",
 			"url": "http://localhost:8080/roker-backend/admin/servicios",
-			"time": 22,
+			"time": 48,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -2017,7 +1735,7 @@
 				}
 			},
 			"times": [
-				22
+				48
 			],
 			"allTests": [
 				{
@@ -2026,10 +1744,10 @@
 			]
 		},
 		{
-			"id": "7799908b-727d-4f56-b198-ed8a7e09a303",
+			"id": "877666c7-5729-44de-a6f7-a4f76b7db1ec",
 			"name": "Crear servicio temporal",
 			"url": "http://localhost:8080/roker-backend/admin/servicios",
-			"time": 26,
+			"time": 28,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -2044,7 +1762,7 @@
 				}
 			},
 			"times": [
-				26
+				28
 			],
 			"allTests": [
 				{
@@ -2053,10 +1771,10 @@
 			]
 		},
 		{
-			"id": "fff07325-a0b7-455a-a387-385513092fde",
+			"id": "6ca2840c-3db5-4338-a374-aa3c539c1e69",
 			"name": "Listar servicios",
 			"url": "http://localhost:8080/roker-backend/admin/servicios",
-			"time": 45,
+			"time": 37,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -2076,7 +1794,7 @@
 				}
 			},
 			"times": [
-				45
+				37
 			],
 			"allTests": [
 				{
@@ -2086,10 +1804,10 @@
 			]
 		},
 		{
-			"id": "08631f33-ae8e-46d2-8968-8f8ee428b905",
+			"id": "49f74d65-c9ba-4366-8898-4b7216c36397",
 			"name": "Ver servicio 1 por id",
-			"url": "http://localhost:8080/roker-backend/admin/servicios/20",
-			"time": 15,
+			"url": "http://localhost:8080/roker-backend/admin/servicios/22",
+			"time": 24,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -2109,7 +1827,7 @@
 				}
 			},
 			"times": [
-				15
+				24
 			],
 			"allTests": [
 				{
@@ -2119,10 +1837,10 @@
 			]
 		},
 		{
-			"id": "2c69d2ab-5885-4972-aadb-a0a9e119764c",
+			"id": "8e3e3f83-8c30-4269-be81-d514df108119",
 			"name": "Actualizar descripcion del servicio 1",
-			"url": "http://localhost:8080/roker-backend/admin/servicios/20",
-			"time": 25,
+			"url": "http://localhost:8080/roker-backend/admin/servicios/22",
+			"time": 34,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -2142,7 +1860,7 @@
 				}
 			},
 			"times": [
-				25
+				34
 			],
 			"allTests": [
 				{
@@ -2152,10 +1870,10 @@
 			]
 		},
 		{
-			"id": "3a861e17-a050-4b88-a516-73d57517171b",
+			"id": "95d0bc06-f22b-44c5-bf2b-441a69ed01ca",
 			"name": "Eliminar servicio temporal",
-			"url": "http://localhost:8080/roker-backend/admin/servicios/22",
-			"time": 55,
+			"url": "http://localhost:8080/roker-backend/admin/servicios/24",
+			"time": 29,
 			"responseCode": {
 				"code": 204,
 				"name": "No Content"
@@ -2170,7 +1888,7 @@
 				}
 			},
 			"times": [
-				55
+				29
 			],
 			"allTests": [
 				{
@@ -2179,51 +1897,17 @@
 			]
 		},
 		{
-			"id": "605737d6-62b7-4c3d-a44c-7a499db80b18",
-			"name": "Servicio con precio negativo",
-			"url": "http://localhost:8080/roker-backend/admin/servicios",
-			"time": 13,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {
-				"Responde 400": true,
-				"Cuerpo de error con status 400": true
-			},
-			"testPassFailCounts": {
-				"Responde 400": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 400": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				13
-			],
-			"allTests": [
-				{
-					"Responde 400": true,
-					"Cuerpo de error con status 400": true
-				}
-			]
-		},
-		{
-			"id": "f7273385-784a-4427-bfbc-625b92afa11e",
+			"id": "9e56b88d-8486-46b3-b456-fabfdf706e3f",
 			"name": "Crear producto 1: Mascarilla quirurgica 3 pliegues caja x50 (stock 50, S/ 20)",
 			"url": "http://localhost:8080/roker-backend/admin/productos",
-			"time": 31,
+			"time": 100,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Codigo PRD-0000 generado por el backend": true,
-				"Stock inicial 50 y estado ACTIVO": true
+				"Codigo PRD-0000 generado por el backend": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -2233,36 +1917,30 @@
 				"Codigo PRD-0000 generado por el backend": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Stock inicial 50 y estado ACTIVO": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				31
+				100
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Codigo PRD-0000 generado por el backend": true,
-					"Stock inicial 50 y estado ACTIVO": true
+					"Codigo PRD-0000 generado por el backend": true
 				}
 			]
 		},
 		{
-			"id": "79289321-0a6c-49d3-9002-2d850c53461f",
+			"id": "249cf861-61cd-478a-b005-c541bc6b7072",
 			"name": "Crear producto 2: Guantes de nitrilo caja x100 (stock 30, S/ 18.5)",
 			"url": "http://localhost:8080/roker-backend/admin/productos",
-			"time": 22,
+			"time": 51,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Codigo PRD-0000 generado por el backend": true,
-				"Stock inicial 30 y estado ACTIVO": true
+				"Codigo PRD-0000 generado por el backend": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -2272,36 +1950,30 @@
 				"Codigo PRD-0000 generado por el backend": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Stock inicial 30 y estado ACTIVO": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				22
+				51
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Codigo PRD-0000 generado por el backend": true,
-					"Stock inicial 30 y estado ACTIVO": true
+					"Codigo PRD-0000 generado por el backend": true
 				}
 			]
 		},
 		{
-			"id": "ddd3eab3-dc17-411d-972f-a289f6528641",
+			"id": "80d6d165-9917-4019-953a-0bff3a72f52f",
 			"name": "Crear producto 3: Traje de bioseguridad tyvek (stock 100, S/ 100)",
 			"url": "http://localhost:8080/roker-backend/admin/productos",
-			"time": 21,
+			"time": 39,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Codigo PRD-0000 generado por el backend": true,
-				"Stock inicial 100 y estado ACTIVO": true
+				"Codigo PRD-0000 generado por el backend": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -2311,28 +1983,23 @@
 				"Codigo PRD-0000 generado por el backend": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Stock inicial 100 y estado ACTIVO": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				21
+				39
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Codigo PRD-0000 generado por el backend": true,
-					"Stock inicial 100 y estado ACTIVO": true
+					"Codigo PRD-0000 generado por el backend": true
 				}
 			]
 		},
 		{
-			"id": "48ab16b8-4e27-4af8-ac80-1d6e69062168",
+			"id": "a7b45b37-89b6-40d8-a3ea-f7dd2abe21fb",
 			"name": "Crear producto temporal",
 			"url": "http://localhost:8080/roker-backend/admin/productos",
-			"time": 17,
+			"time": 36,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -2347,7 +2014,7 @@
 				}
 			},
 			"times": [
-				17
+				36
 			],
 			"allTests": [
 				{
@@ -2356,10 +2023,10 @@
 			]
 		},
 		{
-			"id": "79c4222c-b272-41ac-a258-8a81b354d65e",
+			"id": "b6f7ba2a-c40c-4967-922b-1839aedd4b5b",
 			"name": "Listar productos",
 			"url": "http://localhost:8080/roker-backend/admin/productos",
-			"time": 24,
+			"time": 65,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -2379,7 +2046,7 @@
 				}
 			},
 			"times": [
-				24
+				65
 			],
 			"allTests": [
 				{
@@ -2389,10 +2056,10 @@
 			]
 		},
 		{
-			"id": "da3636e7-c041-4d9c-96e6-347decd22076",
+			"id": "5aeeeb97-3ea0-4fcc-8bdd-f1ef09eb5fbd",
 			"name": "Buscar producto por texto",
 			"url": "http://localhost:8080/roker-backend/admin/productos/buscar?texto=mascarilla",
-			"time": 19,
+			"time": 43,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -2412,7 +2079,7 @@
 				}
 			},
 			"times": [
-				19
+				43
 			],
 			"allTests": [
 				{
@@ -2422,18 +2089,17 @@
 			]
 		},
 		{
-			"id": "6c200b12-28e8-43ba-99ff-cc68a11bff0a",
+			"id": "3630c769-a91c-47de-afbe-77a88fe6cc44",
 			"name": "Ver producto 1 por id",
-			"url": "http://localhost:8080/roker-backend/admin/productos/39",
-			"time": 14,
+			"url": "http://localhost:8080/roker-backend/admin/productos/42",
+			"time": 32,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Precio 20 y stock 50": true,
-				"Trae el nombre del proveedor": true
+				"Precio 20 y stock 50": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -2443,36 +2109,30 @@
 				"Precio 20 y stock 50": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Trae el nombre del proveedor": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				14
+				32
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Precio 20 y stock 50": true,
-					"Trae el nombre del proveedor": true
+					"Precio 20 y stock 50": true
 				}
 			]
 		},
 		{
-			"id": "d386b1c1-2a65-45f5-9e15-e13716361908",
+			"id": "61c12c4d-c941-48f6-88fc-2473a328fe9c",
 			"name": "Actualizar la categoria del producto 1 (no cambia el stock)",
-			"url": "http://localhost:8080/roker-backend/admin/productos/39",
-			"time": 20,
+			"url": "http://localhost:8080/roker-backend/admin/productos/42",
+			"time": 36,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Categoria actualizada": true,
-				"El stock NO se modifica desde el PUT": true
+				"Categoria actualizada": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -2482,28 +2142,23 @@
 				"Categoria actualizada": {
 					"pass": 1,
 					"fail": 0
-				},
-				"El stock NO se modifica desde el PUT": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				20
+				36
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Categoria actualizada": true,
-					"El stock NO se modifica desde el PUT": true
+					"Categoria actualizada": true
 				}
 			]
 		},
 		{
-			"id": "2f39c030-714e-45f4-94ee-1c18c98bbd31",
+			"id": "d393cdf4-c577-4c65-97d1-fe5eee938637",
 			"name": "Cambiar estado del producto temporal a INACTIVO",
-			"url": "http://localhost:8080/roker-backend/admin/productos/42/estado?estado=inactivo",
-			"time": 23,
+			"url": "http://localhost:8080/roker-backend/admin/productos/45/estado?estado=inactivo",
+			"time": 39,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -2523,7 +2178,7 @@
 				}
 			},
 			"times": [
-				23
+				39
 			],
 			"allTests": [
 				{
@@ -2533,43 +2188,10 @@
 			]
 		},
 		{
-			"id": "dfb2b48c-7ee5-40a4-a5c1-4f0025d153c3",
-			"name": "Cambiar estado con valor vacio",
-			"url": "http://localhost:8080/roker-backend/admin/productos/42/estado?estado=",
-			"time": 12,
-			"responseCode": {
-				"code": 422,
-				"name": "Unprocessable Entity (WebDAV) (RFC 4918)"
-			},
-			"tests": {
-				"Responde 422": true,
-				"Cuerpo de error con status 422": true
-			},
-			"testPassFailCounts": {
-				"Responde 422": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 422": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				12
-			],
-			"allTests": [
-				{
-					"Responde 422": true,
-					"Cuerpo de error con status 422": true
-				}
-			]
-		},
-		{
-			"id": "31fb22a4-7729-4804-b6c4-7631ed435be9",
+			"id": "adf85717-b2d3-48c7-af28-1843b805ae1b",
 			"name": "Eliminar producto temporal",
-			"url": "http://localhost:8080/roker-backend/admin/productos/42",
-			"time": 36,
+			"url": "http://localhost:8080/roker-backend/admin/productos/45",
+			"time": 45,
 			"responseCode": {
 				"code": 204,
 				"name": "No Content"
@@ -2584,7 +2206,7 @@
 				}
 			},
 			"times": [
-				36
+				45
 			],
 			"allTests": [
 				{
@@ -2593,76 +2215,10 @@
 			]
 		},
 		{
-			"id": "4ad44aae-df34-4d16-bea4-b7e956cb2c5b",
-			"name": "Ver producto inexistente",
-			"url": "http://localhost:8080/roker-backend/admin/productos/999999999",
-			"time": 13,
-			"responseCode": {
-				"code": 404,
-				"name": "Not Found"
-			},
-			"tests": {
-				"Responde 404": true,
-				"Cuerpo de error con status 404": true
-			},
-			"testPassFailCounts": {
-				"Responde 404": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 404": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				13
-			],
-			"allTests": [
-				{
-					"Responde 404": true,
-					"Cuerpo de error con status 404": true
-				}
-			]
-		},
-		{
-			"id": "47fff741-c326-433b-93c6-6d1516801d9d",
-			"name": "Producto con proveedor inexistente",
-			"url": "http://localhost:8080/roker-backend/admin/productos",
-			"time": 14,
-			"responseCode": {
-				"code": 404,
-				"name": "Not Found"
-			},
-			"tests": {
-				"Responde 404": true,
-				"Cuerpo de error con status 404": true
-			},
-			"testPassFailCounts": {
-				"Responde 404": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 404": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				14
-			],
-			"allTests": [
-				{
-					"Responde 404": true,
-					"Cuerpo de error con status 404": true
-				}
-			]
-		},
-		{
-			"id": "02f4c386-8483-44ca-9f6e-7fceb728ce1a",
+			"id": "47945b05-4f1d-4776-9ada-936742c59db3",
 			"name": "Stock inicial del producto 2 (30)",
-			"url": "http://localhost:8080/roker-backend/admin/inventario/stock/40",
-			"time": 16,
+			"url": "http://localhost:8080/roker-backend/admin/inventario/stock/43",
+			"time": 27,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -2682,7 +2238,7 @@
 				}
 			},
 			"times": [
-				16
+				27
 			],
 			"allTests": [
 				{
@@ -2692,10 +2248,10 @@
 			]
 		},
 		{
-			"id": "174de84a-082c-40bb-b7d4-3d4a26304985",
+			"id": "847d14db-0db0-40af-9f19-36ecd92b7db1",
 			"name": "Ingreso de 10 unidades al producto 2",
 			"url": "http://localhost:8080/roker-backend/admin/inventario/ingreso",
-			"time": 20,
+			"time": 75,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -2715,7 +2271,7 @@
 				}
 			},
 			"times": [
-				20
+				75
 			],
 			"allTests": [
 				{
@@ -2725,10 +2281,10 @@
 			]
 		},
 		{
-			"id": "554006cb-dc35-4652-8e7e-aa0aac71e538",
+			"id": "743d9975-b50d-4c2b-8c52-552e60c4527c",
 			"name": "Ajuste de 5 unidades (resta stock)",
 			"url": "http://localhost:8080/roker-backend/admin/inventario/ajuste",
-			"time": 19,
+			"time": 26,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -2748,7 +2304,7 @@
 				}
 			},
 			"times": [
-				19
+				26
 			],
 			"allTests": [
 				{
@@ -2758,43 +2314,10 @@
 			]
 		},
 		{
-			"id": "e7bc8067-485a-4e6e-9f3f-e274c42244fd",
-			"name": "Stock del producto 2 tras los movimientos (35)",
-			"url": "http://localhost:8080/roker-backend/admin/inventario/stock/40",
-			"time": 15,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {
-				"Responde 200": true,
-				"Stock 35": true
-			},
-			"testPassFailCounts": {
-				"Responde 200": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Stock 35": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				15
-			],
-			"allTests": [
-				{
-					"Responde 200": true,
-					"Stock 35": true
-				}
-			]
-		},
-		{
-			"id": "e2045431-1e1b-42ed-a886-1139d607a1a8",
+			"id": "8d22e74f-87b7-4a24-b0bf-29c933e07093",
 			"name": "Historial de movimientos",
 			"url": "http://localhost:8080/roker-backend/admin/inventario/movimientos",
-			"time": 14,
+			"time": 49,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -2814,7 +2337,7 @@
 				}
 			},
 			"times": [
-				14
+				49
 			],
 			"allTests": [
 				{
@@ -2824,115 +2347,37 @@
 			]
 		},
 		{
-			"id": "798f1803-9c61-4e18-9741-5a5f7d12fc97",
-			"name": "Alertas de stock bajo",
-			"url": "http://localhost:8080/roker-backend/admin/inventario/alertas",
-			"time": 19,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {
-				"Responde 200": true,
-				"Devuelve una lista": true
-			},
-			"testPassFailCounts": {
-				"Responde 200": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Devuelve una lista": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				19
-			],
-			"allTests": [
-				{
-					"Responde 200": true,
-					"Devuelve una lista": true
-				}
-			]
-		},
-		{
-			"id": "2c10bc9a-0087-4e6e-ad32-6544406da134",
+			"id": "3d43ce0e-94e8-4018-b80f-4b1e2c03eca2",
 			"name": "Ajuste mayor al stock disponible",
 			"url": "http://localhost:8080/roker-backend/admin/inventario/ajuste",
-			"time": 17,
+			"time": 29,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
 			},
 			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true,
-				"Informa stock disponible y cantidad solicitada": true
+				"Responde 409": true
 			},
 			"testPassFailCounts": {
 				"Responde 409": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Informa stock disponible y cantidad solicitada": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				17
+				29
 			],
 			"allTests": [
 				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true,
-					"Informa stock disponible y cantidad solicitada": true
+					"Responde 409": true
 				}
 			]
 		},
 		{
-			"id": "4cf28ebb-83f1-40fc-90df-6e3d8c5a6efa",
-			"name": "Ingreso con cantidad 0",
-			"url": "http://localhost:8080/roker-backend/admin/inventario/ingreso",
-			"time": 14,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {
-				"Responde 400": true,
-				"Cuerpo de error con status 400": true
-			},
-			"testPassFailCounts": {
-				"Responde 400": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 400": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				14
-			],
-			"allTests": [
-				{
-					"Responde 400": true,
-					"Cuerpo de error con status 400": true
-				}
-			]
-		},
-		{
-			"id": "d8fbd29f-4e72-4fdb-8b3c-4d3da2e743c4",
+			"id": "c9bd5014-30b6-47d8-83d5-c1a03a8e1f96",
 			"name": "Ver proveedores",
 			"url": "http://localhost:8080/roker-backend/almacenista/proveedores",
-			"time": 19,
+			"time": 34,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -2952,7 +2397,7 @@
 				}
 			},
 			"times": [
-				19
+				34
 			],
 			"allTests": [
 				{
@@ -2962,10 +2407,10 @@
 			]
 		},
 		{
-			"id": "ecdf5057-ff9a-453e-adc2-4f204e7147d5",
+			"id": "dd547223-dd5a-4bbd-9e90-d1054ee1b8d3",
 			"name": "Ver productos",
 			"url": "http://localhost:8080/roker-backend/almacenista/productos",
-			"time": 21,
+			"time": 47,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -2985,7 +2430,7 @@
 				}
 			},
 			"times": [
-				21
+				47
 			],
 			"allTests": [
 				{
@@ -2995,10 +2440,10 @@
 			]
 		},
 		{
-			"id": "928eb48e-defb-4f7c-a55f-b7bfe66f2308",
+			"id": "faa89c33-28c8-400e-883c-11fcf505db3a",
 			"name": "Ver un producto",
-			"url": "http://localhost:8080/roker-backend/almacenista/productos/40",
-			"time": 16,
+			"url": "http://localhost:8080/roker-backend/almacenista/productos/43",
+			"time": 30,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3018,7 +2463,7 @@
 				}
 			},
 			"times": [
-				16
+				30
 			],
 			"allTests": [
 				{
@@ -3028,10 +2473,10 @@
 			]
 		},
 		{
-			"id": "3a765eee-4fab-4dd8-a4de-6677ed2141b7",
+			"id": "2348ab0a-6a34-48c9-af27-f1e11adfa49c",
 			"name": "Bajar el stock del producto 2 a 0 (ajuste de 35)",
 			"url": "http://localhost:8080/roker-backend/almacenista/inventario/ajuste",
-			"time": 21,
+			"time": 41,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -3051,7 +2496,7 @@
 				}
 			},
 			"times": [
-				21
+				41
 			],
 			"allTests": [
 				{
@@ -3061,10 +2506,10 @@
 			]
 		},
 		{
-			"id": "7331c42b-cd4d-4690-a96b-777b436de913",
+			"id": "51780fff-4194-42a7-90c0-21681b6757fc",
 			"name": "Alertas: el producto 2 aparece AGOTADO",
 			"url": "http://localhost:8080/roker-backend/almacenista/inventario/alertas",
-			"time": 14,
+			"time": 41,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3084,7 +2529,7 @@
 				}
 			},
 			"times": [
-				14
+				41
 			],
 			"allTests": [
 				{
@@ -3094,10 +2539,10 @@
 			]
 		},
 		{
-			"id": "d20ac1a9-a754-4947-80b5-b76abee6623b",
+			"id": "b47f8e62-38e6-444e-8edc-660c7fa9fad8",
 			"name": "Reponer 40 unidades del producto 2",
 			"url": "http://localhost:8080/roker-backend/almacenista/inventario/ingreso",
-			"time": 21,
+			"time": 30,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -3117,7 +2562,7 @@
 				}
 			},
 			"times": [
-				21
+				30
 			],
 			"allTests": [
 				{
@@ -3127,10 +2572,10 @@
 			]
 		},
 		{
-			"id": "c2cb221f-b38e-4324-97d1-c7966b27fa78",
+			"id": "6cf11a5a-eebc-4aa2-b2a7-89bee406375c",
 			"name": "Alertas: el producto 2 ya no esta en riesgo",
 			"url": "http://localhost:8080/roker-backend/almacenista/inventario/alertas",
-			"time": 17,
+			"time": 26,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3150,7 +2595,7 @@
 				}
 			},
 			"times": [
-				17
+				26
 			],
 			"allTests": [
 				{
@@ -3160,10 +2605,10 @@
 			]
 		},
 		{
-			"id": "885d70b9-e07c-4f58-a920-034cf9214ca3",
+			"id": "29c44417-165e-4c87-857f-47ebeb2ebf23",
 			"name": "Historial de movimientos",
 			"url": "http://localhost:8080/roker-backend/almacenista/inventario/movimientos",
-			"time": 21,
+			"time": 31,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3183,7 +2628,7 @@
 				}
 			},
 			"times": [
-				21
+				31
 			],
 			"allTests": [
 				{
@@ -3193,10 +2638,10 @@
 			]
 		},
 		{
-			"id": "e2cfaca8-1b3e-4dd1-8be5-a1dbbf92023e",
+			"id": "e62e4514-9dc0-4ed2-ba1d-814f0d9aa080",
 			"name": "Ver empleados de servicio",
 			"url": "http://localhost:8080/roker-backend/vendedor/empleados-servicio",
-			"time": 22,
+			"time": 27,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3216,7 +2661,7 @@
 				}
 			},
 			"times": [
-				22
+				27
 			],
 			"allTests": [
 				{
@@ -3226,10 +2671,10 @@
 			]
 		},
 		{
-			"id": "537ec735-4ec1-4cc7-980f-efb70b8fb91b",
+			"id": "e7fc5fbc-8c90-4a17-b23f-c6bd873b0ccc",
 			"name": "Ver servicios",
 			"url": "http://localhost:8080/roker-backend/vendedor/servicios",
-			"time": 38,
+			"time": 27,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3249,7 +2694,7 @@
 				}
 			},
 			"times": [
-				38
+				27
 			],
 			"allTests": [
 				{
@@ -3259,10 +2704,10 @@
 			]
 		},
 		{
-			"id": "2d5581c1-f071-4395-83e0-3c38ef81b608",
+			"id": "c6d92a04-6763-4f6a-8299-68418e629bf8",
 			"name": "Ver un servicio",
-			"url": "http://localhost:8080/roker-backend/vendedor/servicios/20",
-			"time": 14,
+			"url": "http://localhost:8080/roker-backend/vendedor/servicios/22",
+			"time": 24,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3277,7 +2722,7 @@
 				}
 			},
 			"times": [
-				14
+				24
 			],
 			"allTests": [
 				{
@@ -3286,10 +2731,10 @@
 			]
 		},
 		{
-			"id": "2191a414-52ef-4b2e-8373-95e6a5698062",
+			"id": "dc9b1e96-26a3-483a-ad23-b5d0bfb70b95",
 			"name": "Ver productos",
 			"url": "http://localhost:8080/roker-backend/vendedor/productos",
-			"time": 20,
+			"time": 48,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3309,7 +2754,7 @@
 				}
 			},
 			"times": [
-				20
+				48
 			],
 			"allTests": [
 				{
@@ -3319,10 +2764,10 @@
 			]
 		},
 		{
-			"id": "99099b94-eb8b-4bbe-99b8-2ca54ba3909e",
+			"id": "0cfa91a2-7eb5-4fda-944e-8e2b32f98d71",
 			"name": "Ver un producto",
-			"url": "http://localhost:8080/roker-backend/vendedor/productos/41",
-			"time": 18,
+			"url": "http://localhost:8080/roker-backend/vendedor/productos/44",
+			"time": 27,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3337,7 +2782,7 @@
 				}
 			},
 			"times": [
-				18
+				27
 			],
 			"allTests": [
 				{
@@ -3346,10 +2791,10 @@
 			]
 		},
 		{
-			"id": "1f01df0b-829d-4ab1-96ae-04fba978cfa5",
+			"id": "4ef0c999-0ee7-49b1-a6b1-b703b393aa1b",
 			"name": "Ver repartidores disponibles",
 			"url": "http://localhost:8080/roker-backend/vendedor/repartidores",
-			"time": 22,
+			"time": 35,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3369,7 +2814,7 @@
 				}
 			},
 			"times": [
-				22
+				35
 			],
 			"allTests": [
 				{
@@ -3379,10 +2824,10 @@
 			]
 		},
 		{
-			"id": "26bcf47a-2efe-4805-bc27-f2ddf52ab2b8",
+			"id": "4a0a7a9d-2177-421f-a496-9ac1494221cc",
 			"name": "Venta en mostrador: salida de 10 unidades del producto 2",
 			"url": "http://localhost:8080/roker-backend/vendedor/inventario/salida",
-			"time": 22,
+			"time": 35,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -3402,7 +2847,7 @@
 				}
 			},
 			"times": [
-				22
+				35
 			],
 			"allTests": [
 				{
@@ -3412,43 +2857,37 @@
 			]
 		},
 		{
-			"id": "9c777557-4b4e-4e56-a580-cd020f9f8bb7",
+			"id": "965c204a-042d-4e0a-97b8-88037a7b61f9",
 			"name": "Salida mayor al stock disponible",
 			"url": "http://localhost:8080/roker-backend/vendedor/inventario/salida",
-			"time": 18,
+			"time": 22,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
 			},
 			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
+				"Responde 409": true
 			},
 			"testPassFailCounts": {
 				"Responde 409": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				18
+				22
 			],
 			"allTests": [
 				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
+					"Responde 409": true
 				}
 			]
 		},
 		{
-			"id": "2e5db39a-6e5e-4614-9425-2d8fc8f9b6cf",
+			"id": "575319a6-8157-4424-9a8e-b9a25ff7bfb1",
 			"name": "Stock del producto 2 tras la venta (30)",
-			"url": "http://localhost:8080/roker-backend/vendedor/inventario/stock/40",
-			"time": 10,
+			"url": "http://localhost:8080/roker-backend/vendedor/inventario/stock/43",
+			"time": 29,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3468,7 +2907,7 @@
 				}
 			},
 			"times": [
-				10
+				29
 			],
 			"allTests": [
 				{
@@ -3478,10 +2917,10 @@
 			]
 		},
 		{
-			"id": "0100b6c0-a596-487a-9b21-ae6c4f5c176c",
+			"id": "6e43b0af-7313-47a8-9b43-e22bd0f00fab",
 			"name": "Ver productos sin token",
 			"url": "http://localhost:8080/roker-backend/cliente/productos",
-			"time": 10,
+			"time": 17,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3501,7 +2940,7 @@
 				}
 			},
 			"times": [
-				10
+				17
 			],
 			"allTests": [
 				{
@@ -3511,10 +2950,10 @@
 			]
 		},
 		{
-			"id": "db7c4b0c-9013-4465-8376-2b79de98c40b",
+			"id": "3b757842-0488-42b1-ada3-1800a527591a",
 			"name": "Ver un producto sin token",
-			"url": "http://localhost:8080/roker-backend/cliente/productos/39",
-			"time": 7,
+			"url": "http://localhost:8080/roker-backend/cliente/productos/42",
+			"time": 13,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3534,7 +2973,7 @@
 				}
 			},
 			"times": [
-				7
+				13
 			],
 			"allTests": [
 				{
@@ -3544,18 +2983,17 @@
 			]
 		},
 		{
-			"id": "91ee742f-b9f8-4666-805e-f8c557fef044",
+			"id": "fb7d28c8-5692-4f22-96bf-ce09c8068ce8",
 			"name": "Ver servicios sin token",
 			"url": "http://localhost:8080/roker-backend/cliente/servicios",
-			"time": 9,
+			"time": 19,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Incluye los servicios nuevos": true,
-				"No expone el codigo interno": true
+				"Incluye los servicios nuevos": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -3565,28 +3003,23 @@
 				"Incluye los servicios nuevos": {
 					"pass": 1,
 					"fail": 0
-				},
-				"No expone el codigo interno": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				9
+				19
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Incluye los servicios nuevos": true,
-					"No expone el codigo interno": true
+					"Incluye los servicios nuevos": true
 				}
 			]
 		},
 		{
-			"id": "3db9ade4-6f28-4bb3-925b-6f3da5891978",
+			"id": "3c655895-d6eb-4ef2-b94a-14ebe2225219",
 			"name": "Buscar servicios por palabra sin token",
 			"url": "http://localhost:8080/roker-backend/cliente/servicios/buscar?texto=fumigacion",
-			"time": 7,
+			"time": 13,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3606,7 +3039,7 @@
 				}
 			},
 			"times": [
-				7
+				13
 			],
 			"allTests": [
 				{
@@ -3616,20 +3049,17 @@
 			]
 		},
 		{
-			"id": "48603d30-8827-4451-9e4d-417d0069d486",
+			"id": "228f1075-1692-41ab-945f-334332054a90",
 			"name": "Pedido 1: Maria (S/ 140)",
 			"url": "http://localhost:8080/roker-backend/cliente/pedidos",
-			"time": 46,
+			"time": 202,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Estado PENDIENTE": true,
-				"Monto total S/ 140": true,
-				"Metodo de pago normalizado": true,
-				"Codigo PED-0000 y aun sin comprobante ni vendedor": true
+				"Estado PENDIENTE": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -3639,48 +3069,30 @@
 				"Estado PENDIENTE": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Monto total S/ 140": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Metodo de pago normalizado": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Codigo PED-0000 y aun sin comprobante ni vendedor": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				46
+				202
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Estado PENDIENTE": true,
-					"Monto total S/ 140": true,
-					"Metodo de pago normalizado": true,
-					"Codigo PED-0000 y aun sin comprobante ni vendedor": true
+					"Estado PENDIENTE": true
 				}
 			]
 		},
 		{
-			"id": "c33b0b07-67da-4b14-8420-d706653ecba6",
+			"id": "2617f617-1f6d-44db-ad4a-35fa3399af43",
 			"name": "Pedido 2: Importadora Andina (S/ 200)",
 			"url": "http://localhost:8080/roker-backend/cliente/pedidos",
-			"time": 24,
+			"time": 68,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Estado PENDIENTE": true,
-				"Monto total S/ 200": true,
-				"Metodo de pago normalizado": true,
-				"Codigo PED-0000 y aun sin comprobante ni vendedor": true
+				"Estado PENDIENTE": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -3690,48 +3102,30 @@
 				"Estado PENDIENTE": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Monto total S/ 200": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Metodo de pago normalizado": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Codigo PED-0000 y aun sin comprobante ni vendedor": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				24
+				68
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Estado PENDIENTE": true,
-					"Monto total S/ 200": true,
-					"Metodo de pago normalizado": true,
-					"Codigo PED-0000 y aun sin comprobante ni vendedor": true
+					"Estado PENDIENTE": true
 				}
 			]
 		},
 		{
-			"id": "b56d213e-e38a-434b-a436-c221c6489e1e",
+			"id": "e6d21530-318c-4398-9933-de6706329170",
 			"name": "Pedido 3: Maria (S/ 20)",
 			"url": "http://localhost:8080/roker-backend/cliente/pedidos",
-			"time": 36,
+			"time": 51,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Estado PENDIENTE": true,
-				"Monto total S/ 20": true,
-				"Metodo de pago normalizado": true,
-				"Codigo PED-0000 y aun sin comprobante ni vendedor": true
+				"Estado PENDIENTE": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -3741,48 +3135,30 @@
 				"Estado PENDIENTE": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Monto total S/ 20": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Metodo de pago normalizado": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Codigo PED-0000 y aun sin comprobante ni vendedor": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				36
+				51
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Estado PENDIENTE": true,
-					"Monto total S/ 20": true,
-					"Metodo de pago normalizado": true,
-					"Codigo PED-0000 y aun sin comprobante ni vendedor": true
+					"Estado PENDIENTE": true
 				}
 			]
 		},
 		{
-			"id": "9bba99b0-ff4c-4a16-b9a4-eaa79ee27323",
+			"id": "19f8e268-fd5f-44c0-b469-06f44500891c",
 			"name": "Pedido 4: Maria (queda pendiente) (S/ 20)",
 			"url": "http://localhost:8080/roker-backend/cliente/pedidos",
-			"time": 24,
+			"time": 43,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Estado PENDIENTE": true,
-				"Monto total S/ 20": true,
-				"Metodo de pago normalizado": true,
-				"Codigo PED-0000 y aun sin comprobante ni vendedor": true
+				"Estado PENDIENTE": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -3792,38 +3168,23 @@
 				"Estado PENDIENTE": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Monto total S/ 20": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Metodo de pago normalizado": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Codigo PED-0000 y aun sin comprobante ni vendedor": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				24
+				43
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Estado PENDIENTE": true,
-					"Monto total S/ 20": true,
-					"Metodo de pago normalizado": true,
-					"Codigo PED-0000 y aun sin comprobante ni vendedor": true
+					"Estado PENDIENTE": true
 				}
 			]
 		},
 		{
-			"id": "9e1c3c61-0ba7-4464-a6f6-078c58b1cddc",
+			"id": "8b488f54-bba2-4e5a-a584-e25774808f1c",
 			"name": "Mis pedidos (Maria)",
 			"url": "http://localhost:8080/roker-backend/cliente/pedidos",
-			"time": 30,
+			"time": 48,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3843,7 +3204,7 @@
 				}
 			},
 			"times": [
-				30
+				48
 			],
 			"allTests": [
 				{
@@ -3853,10 +3214,10 @@
 			]
 		},
 		{
-			"id": "b3077da1-9ca7-45ad-85b5-5c58a4ec12ea",
+			"id": "cd75ac61-0ed1-4ebd-b5ac-5eea1f890cfa",
 			"name": "Mis pedidos (empresa) no ve los de otros",
 			"url": "http://localhost:8080/roker-backend/cliente/pedidos",
-			"time": 22,
+			"time": 29,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -3876,7 +3237,7 @@
 				}
 			},
 			"times": [
-				22
+				29
 			],
 			"allTests": [
 				{
@@ -3886,109 +3247,37 @@
 			]
 		},
 		{
-			"id": "f0899977-c1e5-4c70-83b7-731aafb53753",
-			"name": "Pedido con cantidad 0",
-			"url": "http://localhost:8080/roker-backend/cliente/pedidos",
-			"time": 13,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {
-				"Responde 400": true,
-				"Cuerpo de error con status 400": true
-			},
-			"testPassFailCounts": {
-				"Responde 400": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 400": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				13
-			],
-			"allTests": [
-				{
-					"Responde 400": true,
-					"Cuerpo de error con status 400": true
-				}
-			]
-		},
-		{
-			"id": "234cb820-3cfe-4bb6-a187-222e96b4205c",
-			"name": "Pedido de un producto inexistente",
-			"url": "http://localhost:8080/roker-backend/cliente/pedidos",
-			"time": 19,
-			"responseCode": {
-				"code": 404,
-				"name": "Not Found"
-			},
-			"tests": {
-				"Responde 404": true,
-				"Cuerpo de error con status 404": true
-			},
-			"testPassFailCounts": {
-				"Responde 404": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 404": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				19
-			],
-			"allTests": [
-				{
-					"Responde 404": true,
-					"Cuerpo de error con status 404": true
-				}
-			]
-		},
-		{
-			"id": "a40ed69b-4be3-4db4-834d-765743123470",
+			"id": "29eb8670-1658-4184-bbf6-06bdc4149a1e",
 			"name": "Pedido que supera el stock",
 			"url": "http://localhost:8080/roker-backend/cliente/pedidos",
-			"time": 27,
+			"time": 37,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
 			},
 			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
+				"Responde 409": true
 			},
 			"testPassFailCounts": {
 				"Responde 409": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				27
+				37
 			],
 			"allTests": [
 				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
+					"Responde 409": true
 				}
 			]
 		},
 		{
-			"id": "f36473dc-588a-48bd-af58-17eec8c49ba2",
+			"id": "749c1ab7-a4b9-4c59-88e2-50c25e99925e",
 			"name": "El stock de la mascarilla quedo en 46 (4 vendidas, el rechazado no descuenta)",
-			"url": "http://localhost:8080/roker-backend/vendedor/inventario/stock/39",
-			"time": 17,
+			"url": "http://localhost:8080/roker-backend/vendedor/inventario/stock/42",
+			"time": 26,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -4008,7 +3297,7 @@
 				}
 			},
 			"times": [
-				17
+				26
 			],
 			"allTests": [
 				{
@@ -4018,19 +3307,17 @@
 			]
 		},
 		{
-			"id": "70f50956-4c0c-4d77-920f-7b893f7f874b",
+			"id": "77bb26b4-e3f2-4a59-87e0-63543dcbfece",
 			"name": "Orden 1: Maria pide el servicio 1 (S/ 150)",
 			"url": "http://localhost:8080/roker-backend/cliente/ordenes-servicio",
-			"time": 25,
+			"time": 67,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Estado PENDIENTE": true,
-				"Monto S/ 150 y metodo YAPE": true,
-				"Codigo ORD-0000 y aun sin comprobante": true
+				"Estado PENDIENTE": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -4040,42 +3327,30 @@
 				"Estado PENDIENTE": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Monto S/ 150 y metodo YAPE": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Codigo ORD-0000 y aun sin comprobante": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				25
+				67
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Estado PENDIENTE": true,
-					"Monto S/ 150 y metodo YAPE": true,
-					"Codigo ORD-0000 y aun sin comprobante": true
+					"Estado PENDIENTE": true
 				}
 			]
 		},
 		{
-			"id": "3d4755ff-0b2f-4964-9176-86ba95b97bcc",
+			"id": "2592d567-10ef-486b-afb6-cfd48d828ccb",
 			"name": "Orden 2: Importadora Andina pide el servicio 2 (S/ 400)",
 			"url": "http://localhost:8080/roker-backend/cliente/ordenes-servicio",
-			"time": 19,
+			"time": 37,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Estado PENDIENTE": true,
-				"Monto S/ 400 y metodo YAPE": true,
-				"Codigo ORD-0000 y aun sin comprobante": true
+				"Estado PENDIENTE": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -4085,42 +3360,30 @@
 				"Estado PENDIENTE": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Monto S/ 400 y metodo YAPE": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Codigo ORD-0000 y aun sin comprobante": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				19
+				37
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Estado PENDIENTE": true,
-					"Monto S/ 400 y metodo YAPE": true,
-					"Codigo ORD-0000 y aun sin comprobante": true
+					"Estado PENDIENTE": true
 				}
 			]
 		},
 		{
-			"id": "45e3c887-a35c-4953-bed2-e5a9118d12dc",
+			"id": "296a535f-3b66-4693-be7a-dcd56c8e6ef6",
 			"name": "Orden 3: Maria pide el servicio 1 (S/ 150) (se cancelara)",
 			"url": "http://localhost:8080/roker-backend/cliente/ordenes-servicio",
-			"time": 24,
+			"time": 27,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Estado PENDIENTE": true,
-				"Monto S/ 150 y metodo YAPE": true,
-				"Codigo ORD-0000 y aun sin comprobante": true
+				"Estado PENDIENTE": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -4130,33 +3393,23 @@
 				"Estado PENDIENTE": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Monto S/ 150 y metodo YAPE": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Codigo ORD-0000 y aun sin comprobante": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				24
+				27
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Estado PENDIENTE": true,
-					"Monto S/ 150 y metodo YAPE": true,
-					"Codigo ORD-0000 y aun sin comprobante": true
+					"Estado PENDIENTE": true
 				}
 			]
 		},
 		{
-			"id": "f62784c9-c601-4517-95d2-ded63b462516",
+			"id": "c150cfd3-70ac-461a-9b7d-1d167dabe4f8",
 			"name": "Mis ordenes (Maria)",
 			"url": "http://localhost:8080/roker-backend/cliente/ordenes-servicio",
-			"time": 19,
+			"time": 30,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -4176,7 +3429,7 @@
 				}
 			},
 			"times": [
-				19
+				30
 			],
 			"allTests": [
 				{
@@ -4186,10 +3439,10 @@
 			]
 		},
 		{
-			"id": "5b5c9e69-93f4-410c-86d0-d6e970fbc15a",
+			"id": "25476b54-759b-4570-8566-902d021f3ad5",
 			"name": "Ver mi orden 1",
-			"url": "http://localhost:8080/roker-backend/cliente/ordenes-servicio/14",
-			"time": 92,
+			"url": "http://localhost:8080/roker-backend/cliente/ordenes-servicio/17",
+			"time": 47,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -4204,7 +3457,7 @@
 				}
 			},
 			"times": [
-				92
+				47
 			],
 			"allTests": [
 				{
@@ -4213,76 +3466,37 @@
 			]
 		},
 		{
-			"id": "d5b84274-ae07-4706-a187-2f4fe4861b41",
+			"id": "8a8750b6-996b-40f8-9eb9-25f59aaa2139",
 			"name": "Ver la orden de otro cliente",
-			"url": "http://localhost:8080/roker-backend/cliente/ordenes-servicio/15",
-			"time": 16,
+			"url": "http://localhost:8080/roker-backend/cliente/ordenes-servicio/18",
+			"time": 22,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
 			},
 			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
+				"Responde 409": true
 			},
 			"testPassFailCounts": {
 				"Responde 409": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				16
+				22
 			],
 			"allTests": [
 				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
+					"Responde 409": true
 				}
 			]
 		},
 		{
-			"id": "ffbea810-8ba0-4844-91bc-a8c329b67f7d",
-			"name": "Orden con fecha en el pasado",
-			"url": "http://localhost:8080/roker-backend/cliente/ordenes-servicio",
-			"time": 14,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {
-				"Responde 400": true,
-				"Cuerpo de error con status 400": true
-			},
-			"testPassFailCounts": {
-				"Responde 400": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 400": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				14
-			],
-			"allTests": [
-				{
-					"Responde 400": true,
-					"Cuerpo de error con status 400": true
-				}
-			]
-		},
-		{
-			"id": "e91df290-255d-4a1a-984f-f57804ab8d90",
+			"id": "14d3b988-6f8a-47c5-a8dd-a5ac65da8215",
 			"name": "Pedidos por gestionar",
 			"url": "http://localhost:8080/roker-backend/vendedor/pedidos",
-			"time": 44,
+			"time": 37,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -4302,7 +3516,7 @@
 				}
 			},
 			"times": [
-				44
+				37
 			],
 			"allTests": [
 				{
@@ -4312,152 +3526,44 @@
 			]
 		},
 		{
-			"id": "6c9c202d-fea3-49be-8504-3c0bc120e095",
-			"name": "Confirmar sin indicar repartidor",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/29/confirmar",
-			"time": 12,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {
-				"Responde 400": true,
-				"Cuerpo de error con status 400": true
-			},
-			"testPassFailCounts": {
-				"Responde 400": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 400": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				12
-			],
-			"allTests": [
-				{
-					"Responde 400": true,
-					"Cuerpo de error con status 400": true
-				}
-			]
-		},
-		{
-			"id": "06b1d9d1-aee7-4489-ab46-ff98e3327dba",
+			"id": "2f6426ec-c44b-415e-84a1-f1787a5c5af1",
 			"name": "Confirmar con un usuario que no es repartidor",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/29/confirmar",
-			"time": 28,
+			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/35/confirmar",
+			"time": 37,
 			"responseCode": {
 				"code": 422,
 				"name": "Unprocessable Entity (WebDAV) (RFC 4918)"
 			},
 			"tests": {
-				"Responde 422": true,
-				"Cuerpo de error con status 422": true
+				"Responde 422": true
 			},
 			"testPassFailCounts": {
 				"Responde 422": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 422": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				28
+				37
 			],
 			"allTests": [
 				{
-					"Responde 422": true,
-					"Cuerpo de error con status 422": true
+					"Responde 422": true
 				}
 			]
 		},
 		{
-			"id": "89cc1c09-bf0e-47fd-a76d-0bb793aac90e",
-			"name": "Confirmar con entrega anterior a la salida",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/29/confirmar",
-			"time": 57,
-			"responseCode": {
-				"code": 422,
-				"name": "Unprocessable Entity (WebDAV) (RFC 4918)"
-			},
-			"tests": {
-				"Responde 422": true,
-				"Cuerpo de error con status 422": true
-			},
-			"testPassFailCounts": {
-				"Responde 422": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 422": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				57
-			],
-			"allTests": [
-				{
-					"Responde 422": true,
-					"Cuerpo de error con status 422": true
-				}
-			]
-		},
-		{
-			"id": "3f6c3340-04b8-4693-83ba-2e096cce7670",
-			"name": "Confirmar un pedido inexistente",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/999999999/confirmar",
-			"time": 14,
-			"responseCode": {
-				"code": 404,
-				"name": "Not Found"
-			},
-			"tests": {
-				"Responde 404": true,
-				"Cuerpo de error con status 404": true
-			},
-			"testPassFailCounts": {
-				"Responde 404": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 404": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				14
-			],
-			"allTests": [
-				{
-					"Responde 404": true,
-					"Cuerpo de error con status 404": true
-				}
-			]
-		},
-		{
-			"id": "72742ec6-8869-48ca-b737-caace391763b",
+			"id": "8a728480-30ca-4664-8d14-d4e020f29cae",
 			"name": "Confirmar pedido 1 (cliente natural: boleta) con el repartidor 1",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/26/confirmar",
-			"time": 5728,
+			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/32/confirmar",
+			"time": 17563,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Estado EN_RUTA": true,
-				"Boleta B001 con numero de 8 digitos": true,
-				"Quedan registrados vendedor y repartidor": true,
-				"Tiene fecha de salida y de emision": true
+				"Estado EN_RUTA": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -4467,79 +3573,57 @@
 				"Estado EN_RUTA": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Boleta B001 con numero de 8 digitos": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Quedan registrados vendedor y repartidor": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Tiene fecha de salida y de emision": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				5728
+				17563
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Estado EN_RUTA": true,
-					"Boleta B001 con numero de 8 digitos": true,
-					"Quedan registrados vendedor y repartidor": true,
-					"Tiene fecha de salida y de emision": true
+					"Estado EN_RUTA": true
 				}
 			]
 		},
 		{
-			"id": "5d412c47-12d5-4846-97cf-ac0718e6a0b2",
+			"id": "99532265-a2c9-4730-a3a1-25172a49e6b0",
 			"name": "Confirmar otra vez el mismo pedido",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/26/confirmar",
-			"time": 22,
+			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/32/confirmar",
+			"time": 13,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
 			},
 			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
+				"Responde 409": true
 			},
 			"testPassFailCounts": {
 				"Responde 409": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				22
+				13
 			],
 			"allTests": [
 				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
+					"Responde 409": true
 				}
 			]
 		},
 		{
-			"id": "197ba87c-9cc3-40d3-a2b4-6874f7f0d51f",
+			"id": "7ae80d23-59a9-4fcb-80e2-323d04d7170a",
 			"name": "Confirmar pedido 2 (empresa: factura) con la vendedora 2 y el repartidor 2",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/27/confirmar",
-			"time": 6248,
+			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/33/confirmar",
+			"time": 14587,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Estado EN_RUTA y factura F001": true,
-				"Queda a nombre de la vendedora 2": true
+				"Estado EN_RUTA y factura F001": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -4549,28 +3633,23 @@
 				"Estado EN_RUTA y factura F001": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Queda a nombre de la vendedora 2": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				6248
+				14587
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Estado EN_RUTA y factura F001": true,
-					"Queda a nombre de la vendedora 2": true
+					"Estado EN_RUTA y factura F001": true
 				}
 			]
 		},
 		{
-			"id": "3b32d151-9c91-413f-9166-9f1fd1e9a7e0",
+			"id": "63642b24-b2f6-4445-91ae-447a991ddaa4",
 			"name": "Mis ventas (vendedor 1): solo el pedido 1",
 			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/mis-ventas",
-			"time": 18,
+			"time": 22,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -4590,7 +3669,7 @@
 				}
 			},
 			"times": [
-				18
+				22
 			],
 			"allTests": [
 				{
@@ -4600,10 +3679,10 @@
 			]
 		},
 		{
-			"id": "6c020274-7e54-4afb-877d-21019d4bb459",
+			"id": "9f35df99-19b8-4cb0-93cb-2c4cd40f109f",
 			"name": "Todas las ventas: incluye los confirmados y no los pendientes",
 			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/ventas",
-			"time": 90,
+			"time": 116,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -4623,7 +3702,7 @@
 				}
 			},
 			"times": [
-				90
+				116
 			],
 			"allTests": [
 				{
@@ -4633,19 +3712,17 @@
 			]
 		},
 		{
-			"id": "4be97dc4-fbbc-4b23-a5eb-cfe468496bbd",
+			"id": "cad72516-dbe5-46ed-a347-011ba5f14cbf",
 			"name": "Venta presencial: 2 mascarillas a un cliente solo con DNI",
 			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/presencial",
-			"time": 28,
+			"time": 59,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
 			},
 			"tests": {
 				"Responde 201": true,
-				"Nace ENTREGADO, sin repartidor y con boleta B001": true,
-				"Cliente de mostrador identificado por DNI": true,
-				"Monto S/ 40": true
+				"Nace ENTREGADO, sin repartidor y con boleta B001": true
 			},
 			"testPassFailCounts": {
 				"Responde 201": {
@@ -4655,66 +3732,23 @@
 				"Nace ENTREGADO, sin repartidor y con boleta B001": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cliente de mostrador identificado por DNI": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Monto S/ 40": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				28
+				59
 			],
 			"allTests": [
 				{
 					"Responde 201": true,
-					"Nace ENTREGADO, sin repartidor y con boleta B001": true,
-					"Cliente de mostrador identificado por DNI": true,
-					"Monto S/ 40": true
+					"Nace ENTREGADO, sin repartidor y con boleta B001": true
 				}
 			]
 		},
 		{
-			"id": "e54ce383-775f-40cf-af37-bd1921fa44bd",
-			"name": "Venta presencial que supera el stock",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/presencial",
-			"time": 20,
-			"responseCode": {
-				"code": 409,
-				"name": "Conflict"
-			},
-			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
-			},
-			"testPassFailCounts": {
-				"Responde 409": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				20
-			],
-			"allTests": [
-				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
-				}
-			]
-		},
-		{
-			"id": "da00b102-93a7-4fb2-8883-79efbe578044",
+			"id": "20049e38-0c2c-4332-86bc-996b3545801d",
 			"name": "Editar pedido en ruta: el pedido 2 pasa al repartidor 1",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/27",
-			"time": 27,
+			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/33",
+			"time": 29,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -4734,7 +3768,7 @@
 				}
 			},
 			"times": [
-				27
+				29
 			],
 			"allTests": [
 				{
@@ -4744,43 +3778,10 @@
 			]
 		},
 		{
-			"id": "b91c9c5e-3e9e-4eda-b080-8e78d965e1af",
-			"name": "Editar asignando un usuario que no es repartidor",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/27",
-			"time": 15,
-			"responseCode": {
-				"code": 422,
-				"name": "Unprocessable Entity (WebDAV) (RFC 4918)"
-			},
-			"tests": {
-				"Responde 422": true,
-				"Cuerpo de error con status 422": true
-			},
-			"testPassFailCounts": {
-				"Responde 422": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 422": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				15
-			],
-			"allTests": [
-				{
-					"Responde 422": true,
-					"Cuerpo de error con status 422": true
-				}
-			]
-		},
-		{
-			"id": "d8b92726-2513-42e4-86b8-f5b96e6a4f9d",
+			"id": "b29ca731-3920-438d-a596-2c5cee5bbc80",
 			"name": "Editar un pedido pendiente lo confirma (pedido 3 al repartidor 2)",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/28",
-			"time": 5552,
+			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/34",
+			"time": 13978,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -4800,7 +3801,7 @@
 				}
 			},
 			"times": [
-				5552
+				13978
 			],
 			"allTests": [
 				{
@@ -4810,9 +3811,9 @@
 			]
 		},
 		{
-			"id": "731869ff-57b5-4da3-8c25-7c4e328ee372",
+			"id": "499d5182-02ee-4e05-a932-9629dc858105",
 			"name": "Ventas filtradas por el vendedor 1",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/ventas?idVendedor=30",
+			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/ventas?idVendedor=40",
 			"time": 17,
 			"responseCode": {
 				"code": 200,
@@ -4843,18 +3844,17 @@
 			]
 		},
 		{
-			"id": "c4bde860-699b-46af-8e64-0ae3d30bf3fa",
+			"id": "0af64652-507c-4dfd-b23e-81cd05c31a52",
 			"name": "Mis entregas (repartidor 1): pedidos 1 y 2",
 			"url": "http://localhost:8080/roker-backend/repartidor/pedidos",
-			"time": 11,
+			"time": 31,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Ve el 1 y el 2, no el 3": true,
-				"Ve cliente y direccion de entrega": true
+				"Ve el 1 y el 2, no el 3": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -4864,28 +3864,23 @@
 				"Ve el 1 y el 2, no el 3": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Ve cliente y direccion de entrega": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				11
+				31
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Ve el 1 y el 2, no el 3": true,
-					"Ve cliente y direccion de entrega": true
+					"Ve el 1 y el 2, no el 3": true
 				}
 			]
 		},
 		{
-			"id": "7a857d5f-f01a-480d-a809-5bc6f4d8131e",
+			"id": "e5f50be0-06f5-41ee-8a21-b8b8c0bc4e56",
 			"name": "Mis entregas (repartidor 2): pedido 3",
 			"url": "http://localhost:8080/roker-backend/repartidor/pedidos",
-			"time": 18,
+			"time": 19,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -4905,7 +3900,7 @@
 				}
 			},
 			"times": [
-				18
+				19
 			],
 			"allTests": [
 				{
@@ -4915,76 +3910,37 @@
 			]
 		},
 		{
-			"id": "80adac9a-9d1b-4888-9a25-3eee67bfa14a",
+			"id": "583aba5f-8c61-48f6-9670-ce1339bb250b",
 			"name": "Actualizar un pedido que no es mio",
-			"url": "http://localhost:8080/roker-backend/repartidor/pedidos/26/estado",
-			"time": 13,
+			"url": "http://localhost:8080/roker-backend/repartidor/pedidos/32/estado",
+			"time": 33,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
 			},
 			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
+				"Responde 409": true
 			},
 			"testPassFailCounts": {
 				"Responde 409": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				13
+				33
 			],
 			"allTests": [
 				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
+					"Responde 409": true
 				}
 			]
 		},
 		{
-			"id": "2afd77fa-0304-4f95-9a9c-400918d17643",
-			"name": "Estado no permitido para el repartidor (CANCELADO)",
-			"url": "http://localhost:8080/roker-backend/repartidor/pedidos/26/estado",
-			"time": 15,
-			"responseCode": {
-				"code": 422,
-				"name": "Unprocessable Entity (WebDAV) (RFC 4918)"
-			},
-			"tests": {
-				"Responde 422": true,
-				"Cuerpo de error con status 422": true
-			},
-			"testPassFailCounts": {
-				"Responde 422": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 422": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				15
-			],
-			"allTests": [
-				{
-					"Responde 422": true,
-					"Cuerpo de error con status 422": true
-				}
-			]
-		},
-		{
-			"id": "32874511-5117-44f0-b00f-f59b00d12433",
+			"id": "16292ab1-09af-488a-bc18-30aeb17f0c75",
 			"name": "Reportar un incidente en el pedido 1",
-			"url": "http://localhost:8080/roker-backend/repartidor/pedidos/26/estado",
-			"time": 35,
+			"url": "http://localhost:8080/roker-backend/repartidor/pedidos/32/estado",
+			"time": 28,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -5004,7 +3960,7 @@
 				}
 			},
 			"times": [
-				35
+				28
 			],
 			"allTests": [
 				{
@@ -5014,10 +3970,10 @@
 			]
 		},
 		{
-			"id": "768e6282-aa01-4328-86d2-85f73d714a3b",
+			"id": "e60afef5-fd34-45e5-9ea0-a3a9daa601a8",
 			"name": "Entregar el pedido 1",
-			"url": "http://localhost:8080/roker-backend/repartidor/pedidos/26/estado",
-			"time": 19,
+			"url": "http://localhost:8080/roker-backend/repartidor/pedidos/32/estado",
+			"time": 55,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -5037,7 +3993,7 @@
 				}
 			},
 			"times": [
-				19
+				55
 			],
 			"allTests": [
 				{
@@ -5047,43 +4003,10 @@
 			]
 		},
 		{
-			"id": "9568a045-6585-4983-9ee9-46d8aaddd024",
-			"name": "Entregar otra vez el mismo pedido",
-			"url": "http://localhost:8080/roker-backend/repartidor/pedidos/26/estado",
-			"time": 15,
-			"responseCode": {
-				"code": 422,
-				"name": "Unprocessable Entity (WebDAV) (RFC 4918)"
-			},
-			"tests": {
-				"Responde 422": true,
-				"Cuerpo de error con status 422": true
-			},
-			"testPassFailCounts": {
-				"Responde 422": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 422": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				15
-			],
-			"allTests": [
-				{
-					"Responde 422": true,
-					"Cuerpo de error con status 422": true
-				}
-			]
-		},
-		{
-			"id": "b4148bec-a506-440d-81f2-b26e2fdfd5dc",
+			"id": "561ab887-96fa-400f-b332-90d741cd8d92",
 			"name": "Historial del repartidor 1: incluye el pedido 1 y ya no esta en activas",
 			"url": "http://localhost:8080/roker-backend/repartidor/pedidos/historial",
-			"time": 19,
+			"time": 32,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -5103,7 +4026,7 @@
 				}
 			},
 			"times": [
-				19
+				32
 			],
 			"allTests": [
 				{
@@ -5113,10 +4036,10 @@
 			]
 		},
 		{
-			"id": "0249a1d5-35f0-4d76-89af-ed6a0fa194f2",
+			"id": "e2affdcd-2fcd-437b-939f-db6af3f5850a",
 			"name": "El cliente ve su pedido 1 entregado y con comprobante",
 			"url": "http://localhost:8080/roker-backend/cliente/pedidos",
-			"time": 19,
+			"time": 35,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -5136,7 +4059,7 @@
 				}
 			},
 			"times": [
-				19
+				35
 			],
 			"allTests": [
 				{
@@ -5146,10 +4069,10 @@
 			]
 		},
 		{
-			"id": "8df88d48-888b-4967-8186-a4ff5dd6a2d8",
+			"id": "6b5e0e83-ebec-4c06-9b17-ee4aa69e7a2a",
 			"name": "Ver ordenes de servicio",
 			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio",
-			"time": 23,
+			"time": 35,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -5169,7 +4092,7 @@
 				}
 			},
 			"times": [
-				23
+				35
 			],
 			"allTests": [
 				{
@@ -5179,10 +4102,10 @@
 			]
 		},
 		{
-			"id": "50e06350-dca3-4ff3-a44f-e45b2ed940a6",
+			"id": "151e1d8e-8261-4efe-82bf-90ea68605ff8",
 			"name": "Ver la orden 1 (requiere 1 persona, tiene 0)",
-			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/14",
-			"time": 25,
+			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/17",
+			"time": 32,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -5202,7 +4125,7 @@
 				}
 			},
 			"times": [
-				25
+				32
 			],
 			"allTests": [
 				{
@@ -5212,43 +4135,10 @@
 			]
 		},
 		{
-			"id": "fe2b031b-6ebc-42ac-9437-6d01c9ca5916",
-			"name": "Confirmar la orden 1 sin personal asignado",
-			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/14/confirmar",
-			"time": 36,
-			"responseCode": {
-				"code": 422,
-				"name": "Unprocessable Entity (WebDAV) (RFC 4918)"
-			},
-			"tests": {
-				"Responde 422": true,
-				"Cuerpo de error con status 422": true
-			},
-			"testPassFailCounts": {
-				"Responde 422": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 422": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				36
-			],
-			"allTests": [
-				{
-					"Responde 422": true,
-					"Cuerpo de error con status 422": true
-				}
-			]
-		},
-		{
-			"id": "65ecaeb8-f335-47c8-aeca-bb0016c21f7b",
+			"id": "2d51602f-6fc6-48ee-976f-ce4ba57bf8e3",
 			"name": "Asignar al empleado 1 a la orden 1",
 			"url": "http://localhost:8080/roker-backend/vendedor/asignaciones",
-			"time": 26,
+			"time": 46,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -5268,7 +4158,7 @@
 				}
 			},
 			"times": [
-				26
+				46
 			],
 			"allTests": [
 				{
@@ -5278,76 +4168,37 @@
 			]
 		},
 		{
-			"id": "d0ecf00c-ebfd-4e36-be37-5e4c55154ee9",
+			"id": "d0ca899c-482c-4a1a-8f15-f324d13658bf",
 			"name": "Asignar dos veces al mismo empleado",
 			"url": "http://localhost:8080/roker-backend/vendedor/asignaciones",
-			"time": 33,
+			"time": 29,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
 			},
 			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
+				"Responde 409": true
 			},
 			"testPassFailCounts": {
 				"Responde 409": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				33
+				29
 			],
 			"allTests": [
 				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
+					"Responde 409": true
 				}
 			]
 		},
 		{
-			"id": "5d3f6f3d-30dc-43d8-8bfc-de4c6eb998ce",
-			"name": "Asignacion sin descripcion",
-			"url": "http://localhost:8080/roker-backend/vendedor/asignaciones",
-			"time": 18,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {
-				"Responde 400": true,
-				"Cuerpo de error con status 400": true
-			},
-			"testPassFailCounts": {
-				"Responde 400": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 400": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				18
-			],
-			"allTests": [
-				{
-					"Responde 400": true,
-					"Cuerpo de error con status 400": true
-				}
-			]
-		},
-		{
-			"id": "ff7390d3-0e68-4fd3-be76-794daf0df20f",
+			"id": "6312e91a-a36a-4609-acdc-31b9c683ae7a",
 			"name": "Ver asignaciones de la orden 1",
-			"url": "http://localhost:8080/roker-backend/vendedor/asignaciones/orden/14",
-			"time": 19,
+			"url": "http://localhost:8080/roker-backend/vendedor/asignaciones/orden/17",
+			"time": 28,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -5367,7 +4218,7 @@
 				}
 			},
 			"times": [
-				19
+				28
 			],
 			"allTests": [
 				{
@@ -5377,112 +4228,17 @@
 			]
 		},
 		{
-			"id": "02103fd3-224a-4f4b-a474-10929b820c9c",
-			"name": "Ver asignaciones del empleado 1",
-			"url": "http://localhost:8080/roker-backend/vendedor/asignaciones/empleado/21",
-			"time": 63,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {
-				"Responde 200": true,
-				"Incluye la asignacion 1": true
-			},
-			"testPassFailCounts": {
-				"Responde 200": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Incluye la asignacion 1": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				63
-			],
-			"allTests": [
-				{
-					"Responde 200": true,
-					"Incluye la asignacion 1": true
-				}
-			]
-		},
-		{
-			"id": "03014fb7-b20a-4b54-b0b7-633199eb6d6e",
-			"name": "Ver todas las asignaciones",
-			"url": "http://localhost:8080/roker-backend/vendedor/asignaciones",
-			"time": 19,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {
-				"Responde 200": true,
-				"Devuelve una lista": true
-			},
-			"testPassFailCounts": {
-				"Responde 200": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Devuelve una lista": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				19
-			],
-			"allTests": [
-				{
-					"Responde 200": true,
-					"Devuelve una lista": true
-				}
-			]
-		},
-		{
-			"id": "67bff5d0-0723-4713-943d-f0106c98615b",
-			"name": "Ver una asignacion por id",
-			"url": "http://localhost:8080/roker-backend/vendedor/asignaciones/16",
-			"time": 20,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {
-				"Responde 200": true
-			},
-			"testPassFailCounts": {
-				"Responde 200": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				20
-			],
-			"allTests": [
-				{
-					"Responde 200": true
-				}
-			]
-		},
-		{
-			"id": "b84df5ba-4d71-42ad-8fe9-deccc9d6cc8a",
+			"id": "721b0137-1c93-4fee-8d77-cde397da5b9f",
 			"name": "Confirmar la orden 1 (ya tiene 1 de 1)",
-			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/14/confirmar",
-			"time": 4978,
+			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/17/confirmar",
+			"time": 14602,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Estado CONFIRMADO": true,
-				"Boleta B002 con numero de 8 digitos": true,
-				"Queda registrado el vendedor": true
+				"Estado CONFIRMADO": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -5492,66 +4248,23 @@
 				"Estado CONFIRMADO": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Boleta B002 con numero de 8 digitos": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Queda registrado el vendedor": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				4978
+				14602
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Estado CONFIRMADO": true,
-					"Boleta B002 con numero de 8 digitos": true,
-					"Queda registrado el vendedor": true
+					"Estado CONFIRMADO": true
 				}
 			]
 		},
 		{
-			"id": "a4295ce2-e9cc-4727-b364-7bca53447f10",
-			"name": "Confirmar otra vez la misma orden",
-			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/14/confirmar",
-			"time": 18,
-			"responseCode": {
-				"code": 409,
-				"name": "Conflict"
-			},
-			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
-			},
-			"testPassFailCounts": {
-				"Responde 409": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				18
-			],
-			"allTests": [
-				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
-				}
-			]
-		},
-		{
-			"id": "558a2ac4-f909-4b6b-b604-5d24e197ac73",
+			"id": "dc1ab9b6-d86b-457f-815d-e900304b45eb",
 			"name": "Orden 2: asignar solo 1 de las 2 personas",
 			"url": "http://localhost:8080/roker-backend/vendedor/asignaciones",
-			"time": 25,
+			"time": 31,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -5566,7 +4279,7 @@
 				}
 			},
 			"times": [
-				25
+				31
 			],
 			"allTests": [
 				{
@@ -5575,24 +4288,19 @@
 			]
 		},
 		{
-			"id": "864b0857-56fc-4f01-8cc0-2b1082548172",
+			"id": "0917eea0-f459-43da-a4e8-b9546e83a04e",
 			"name": "Orden 2: confirmar con personal insuficiente (1 de 2)",
-			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/15/confirmar",
+			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/18/confirmar",
 			"time": 24,
 			"responseCode": {
 				"code": 422,
 				"name": "Unprocessable Entity (WebDAV) (RFC 4918)"
 			},
 			"tests": {
-				"Responde 422": true,
-				"Cuerpo de error con status 422": true
+				"Responde 422": true
 			},
 			"testPassFailCounts": {
 				"Responde 422": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 422": {
 					"pass": 1,
 					"fail": 0
 				}
@@ -5602,16 +4310,15 @@
 			],
 			"allTests": [
 				{
-					"Responde 422": true,
-					"Cuerpo de error con status 422": true
+					"Responde 422": true
 				}
 			]
 		},
 		{
-			"id": "ba36d02c-187a-4954-819e-eff734df35a3",
+			"id": "86b2a85e-363b-49e9-a389-e43eb91b905e",
 			"name": "Orden 2: asignar la segunda persona",
 			"url": "http://localhost:8080/roker-backend/vendedor/asignaciones",
-			"time": 25,
+			"time": 27,
 			"responseCode": {
 				"code": 201,
 				"name": "Created"
@@ -5626,7 +4333,7 @@
 				}
 			},
 			"times": [
-				25
+				27
 			],
 			"allTests": [
 				{
@@ -5635,18 +4342,17 @@
 			]
 		},
 		{
-			"id": "f5b48c90-e61f-4d34-b75a-de62c8469fa8",
+			"id": "61673977-116e-4eda-b3a7-38627b2852cc",
 			"name": "Orden 2: confirmar con incidencia (empresa: factura)",
-			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/15/confirmar?incidencia=Acceso%20restringido%2C%20coordinar%20con%20vigilancia",
-			"time": 6452,
+			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/18/confirmar?incidencia=Acceso%20restringido%2C%20coordinar%20con%20vigilancia",
+			"time": 15348,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"CONFIRMADO con factura F002": true,
-				"Registra la incidencia": true
+				"CONFIRMADO con factura F002": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -5656,28 +4362,23 @@
 				"CONFIRMADO con factura F002": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Registra la incidencia": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				6452
+				15348
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"CONFIRMADO con factura F002": true,
-					"Registra la incidencia": true
+					"CONFIRMADO con factura F002": true
 				}
 			]
 		},
 		{
-			"id": "61f78209-59c4-477c-bfef-24db33b0837d",
+			"id": "56e1a96a-8942-4988-a28f-c69bf71835b4",
 			"name": "Completar la orden 1 (servicio realizado)",
-			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/14/completar",
-			"time": 20,
+			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/17/completar",
+			"time": 21,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -5697,7 +4398,7 @@
 				}
 			},
 			"times": [
-				20
+				21
 			],
 			"allTests": [
 				{
@@ -5707,10 +4408,10 @@
 			]
 		},
 		{
-			"id": "dcb9c2c7-ddbb-4994-8b74-c3cfb93155a4",
+			"id": "1b1ee2f4-9ea2-457c-acaf-3d41f0df7665",
 			"name": "Cancelar la orden 3 con motivo",
-			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/16/cancelar?incidencia=Cliente%20pidio%20reprogramar",
-			"time": 25,
+			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/19/cancelar?incidencia=Cliente%20pidio%20reprogramar",
+			"time": 24,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -5730,7 +4431,7 @@
 				}
 			},
 			"times": [
-				25
+				24
 			],
 			"allTests": [
 				{
@@ -5740,43 +4441,10 @@
 			]
 		},
 		{
-			"id": "a899753e-d1f4-40de-aac7-de3c3a90ceb9",
-			"name": "Una orden completada no se puede cancelar",
-			"url": "http://localhost:8080/roker-backend/vendedor/ordenes-servicio/14/cancelar",
-			"time": 21,
-			"responseCode": {
-				"code": 409,
-				"name": "Conflict"
-			},
-			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
-			},
-			"testPassFailCounts": {
-				"Responde 409": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				21
-			],
-			"allTests": [
-				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
-				}
-			]
-		},
-		{
-			"id": "8647970f-818e-4070-92ca-2a140c384eb3",
+			"id": "843913c1-9d0f-48bc-ab82-0923a8e0d169",
 			"name": "El cliente ve su orden 1 completada y con boleta",
-			"url": "http://localhost:8080/roker-backend/cliente/ordenes-servicio/14",
-			"time": 29,
+			"url": "http://localhost:8080/roker-backend/cliente/ordenes-servicio/17",
+			"time": 23,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -5796,7 +4464,7 @@
 				}
 			},
 			"times": [
-				29
+				23
 			],
 			"allTests": [
 				{
@@ -5806,19 +4474,17 @@
 			]
 		},
 		{
-			"id": "50c2b9f2-9200-4ee6-a559-e645104202b9",
+			"id": "26889755-93ee-48ba-a2ac-b1d5ec64b69f",
 			"name": "Cliente descarga su boleta del pedido 1",
-			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/26",
-			"time": 370,
+			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/32",
+			"time": 313,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Es un PDF": true,
-				"El PDF no esta vacio": true,
-				"Nombre de archivo con la serie B001": true
+				"Es un PDF": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -5828,42 +4494,30 @@
 				"Es un PDF": {
 					"pass": 1,
 					"fail": 0
-				},
-				"El PDF no esta vacio": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Nombre de archivo con la serie B001": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				370
+				313
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Es un PDF": true,
-					"El PDF no esta vacio": true,
-					"Nombre de archivo con la serie B001": true
+					"Es un PDF": true
 				}
 			]
 		},
 		{
-			"id": "30036846-1a36-420a-bbc8-6e4fc9a731f7",
+			"id": "2a4a9ef2-dfd3-447d-9cde-a7ed4b26c217",
 			"name": "Empresa descarga su factura del pedido 2",
-			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/27",
-			"time": 353,
+			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/33",
+			"time": 444,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Es un PDF": true,
-				"El PDF no esta vacio": true,
-				"Nombre de archivo con la serie F001": true
+				"Es un PDF": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -5873,41 +4527,30 @@
 				"Es un PDF": {
 					"pass": 1,
 					"fail": 0
-				},
-				"El PDF no esta vacio": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Nombre de archivo con la serie F001": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				353
+				444
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Es un PDF": true,
-					"El PDF no esta vacio": true,
-					"Nombre de archivo con la serie F001": true
+					"Es un PDF": true
 				}
 			]
 		},
 		{
-			"id": "8db33a9b-b400-45f1-b85c-ad0a1cd19e5e",
+			"id": "c2486fa1-afb6-441f-a056-7cae9cedd174",
 			"name": "Vendedor 1 descarga una venta suya (pedido 1)",
-			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/26",
-			"time": 544,
+			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/32",
+			"time": 376,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Es un PDF": true,
-				"El PDF no esta vacio": true
+				"Es un PDF": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -5917,36 +4560,30 @@
 				"Es un PDF": {
 					"pass": 1,
 					"fail": 0
-				},
-				"El PDF no esta vacio": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				544
+				376
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Es un PDF": true,
-					"El PDF no esta vacio": true
+					"Es un PDF": true
 				}
 			]
 		},
 		{
-			"id": "14305006-cfe5-42c0-a100-55d2adb08e28",
+			"id": "e5436616-241f-4d7f-b940-a1319c7a6ab2",
 			"name": "Gerente descarga cualquier comprobante de pedido",
-			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/27",
-			"time": 640,
+			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/33",
+			"time": 245,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Es un PDF": true,
-				"El PDF no esta vacio": true
+				"Es un PDF": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -5956,37 +4593,30 @@
 				"Es un PDF": {
 					"pass": 1,
 					"fail": 0
-				},
-				"El PDF no esta vacio": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				640
+				245
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Es un PDF": true,
-					"El PDF no esta vacio": true
+					"Es un PDF": true
 				}
 			]
 		},
 		{
-			"id": "9eeaa0db-dcf0-441e-86be-34f09ee0b33e",
+			"id": "13ef24e0-c87f-4c49-8ea1-098333949faf",
 			"name": "Cliente descarga su boleta del servicio 1",
-			"url": "http://localhost:8080/roker-backend/comprobantes/ordenes-servicio/14",
-			"time": 354,
+			"url": "http://localhost:8080/roker-backend/comprobantes/ordenes-servicio/17",
+			"time": 241,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Es un PDF": true,
-				"El PDF no esta vacio": true,
-				"Nombre de archivo con la serie B002": true
+				"Es un PDF": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -5996,42 +4626,30 @@
 				"Es un PDF": {
 					"pass": 1,
 					"fail": 0
-				},
-				"El PDF no esta vacio": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Nombre de archivo con la serie B002": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				354
+				241
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Es un PDF": true,
-					"El PDF no esta vacio": true,
-					"Nombre de archivo con la serie B002": true
+					"Es un PDF": true
 				}
 			]
 		},
 		{
-			"id": "1b82197b-7141-49ac-8f94-57641504fa06",
+			"id": "5f0d0936-bc7a-4bca-863f-c4f5ebb56089",
 			"name": "Empresa descarga su factura del servicio 2",
-			"url": "http://localhost:8080/roker-backend/comprobantes/ordenes-servicio/15",
-			"time": 292,
+			"url": "http://localhost:8080/roker-backend/comprobantes/ordenes-servicio/18",
+			"time": 267,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Es un PDF": true,
-				"El PDF no esta vacio": true,
-				"Nombre de archivo con la serie F002": true
+				"Es un PDF": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -6041,131 +4659,76 @@
 				"Es un PDF": {
 					"pass": 1,
 					"fail": 0
-				},
-				"El PDF no esta vacio": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Nombre de archivo con la serie F002": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				292
+				267
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Es un PDF": true,
-					"El PDF no esta vacio": true,
-					"Nombre de archivo con la serie F002": true
+					"Es un PDF": true
 				}
 			]
 		},
 		{
-			"id": "3f570ff5-91a3-4aea-b917-c4102e710792",
+			"id": "40108eb4-20b9-4816-a567-ccfa054e0699",
 			"name": "Cliente 2 no puede ver el pedido de otro",
-			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/26",
-			"time": 36,
+			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/32",
+			"time": 16,
 			"responseCode": {
 				"code": 403,
 				"name": "Forbidden"
 			},
 			"tests": {
-				"Responde 403": true,
-				"Cuerpo de error con status 403": true
+				"Responde 403": true
 			},
 			"testPassFailCounts": {
 				"Responde 403": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 403": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				36
+				16
 			],
 			"allTests": [
 				{
-					"Responde 403": true,
-					"Cuerpo de error con status 403": true
+					"Responde 403": true
 				}
 			]
 		},
 		{
-			"id": "c761575a-5c6d-4fe5-a90a-2efc6dc79a27",
+			"id": "79a97328-44c5-4ad7-973a-4698c54c68c3",
 			"name": "Vendedora 2 no puede ver una venta del vendedor 1",
-			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/26",
-			"time": 18,
+			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/32",
+			"time": 14,
 			"responseCode": {
 				"code": 403,
 				"name": "Forbidden"
 			},
 			"tests": {
-				"Responde 403": true,
-				"Cuerpo de error con status 403": true
+				"Responde 403": true
 			},
 			"testPassFailCounts": {
 				"Responde 403": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 403": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				18
+				14
 			],
 			"allTests": [
 				{
-					"Responde 403": true,
-					"Cuerpo de error con status 403": true
+					"Responde 403": true
 				}
 			]
 		},
 		{
-			"id": "71d4d0b2-bec5-4e8f-8fe6-98d406954d5a",
-			"name": "Repartidor no tiene acceso a comprobantes",
-			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/26",
-			"time": 13,
-			"responseCode": {
-				"code": 403,
-				"name": "Forbidden"
-			},
-			"tests": {
-				"Responde 403": true,
-				"Cuerpo de error con status 403": true
-			},
-			"testPassFailCounts": {
-				"Responde 403": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 403": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				13
-			],
-			"allTests": [
-				{
-					"Responde 403": true,
-					"Cuerpo de error con status 403": true
-				}
-			]
-		},
-		{
-			"id": "c082361d-c440-4dc1-ba84-dc2feb62208c",
+			"id": "d25c0111-9e3d-4760-be42-38c7ffc8788c",
 			"name": "Sin token no se puede descargar",
-			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/26",
+			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/32",
 			"time": 8,
 			"responseCode": {
 				"code": 403,
@@ -6190,24 +4753,19 @@
 			]
 		},
 		{
-			"id": "048b0a77-af0f-43de-9dad-223935b207ff",
+			"id": "8bdf11e8-83c9-42ad-925a-be0e8ae8b7c8",
 			"name": "Pedido pendiente todavia no tiene comprobante",
-			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/29",
+			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/35",
 			"time": 17,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
 			},
 			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
+				"Responde 409": true
 			},
 			"testPassFailCounts": {
 				"Responde 409": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
 					"pass": 1,
 					"fail": 0
 				}
@@ -6217,82 +4775,42 @@
 			],
 			"allTests": [
 				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
+					"Responde 409": true
 				}
 			]
 		},
 		{
-			"id": "18fc8f0e-6766-4663-94a5-2a672ad5452a",
+			"id": "2d1d6579-8c7f-4bee-b940-839cc62b8831",
 			"name": "Orden cancelada no tiene comprobante",
-			"url": "http://localhost:8080/roker-backend/comprobantes/ordenes-servicio/16",
-			"time": 29,
+			"url": "http://localhost:8080/roker-backend/comprobantes/ordenes-servicio/19",
+			"time": 22,
 			"responseCode": {
 				"code": 409,
 				"name": "Conflict"
 			},
 			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
+				"Responde 409": true
 			},
 			"testPassFailCounts": {
 				"Responde 409": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				29
+				22
 			],
 			"allTests": [
 				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
+					"Responde 409": true
 				}
 			]
 		},
 		{
-			"id": "8a6ef4e9-135e-4339-a904-0b58ca97ce91",
-			"name": "Comprobante de un pedido inexistente",
-			"url": "http://localhost:8080/roker-backend/comprobantes/pedidos/999999999",
-			"time": 14,
-			"responseCode": {
-				"code": 404,
-				"name": "Not Found"
-			},
-			"tests": {
-				"Responde 404": true,
-				"Cuerpo de error con status 404": true
-			},
-			"testPassFailCounts": {
-				"Responde 404": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 404": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				14
-			],
-			"allTests": [
-				{
-					"Responde 404": true,
-					"Cuerpo de error con status 404": true
-				}
-			]
-		},
-		{
-			"id": "80eb7fd9-97eb-4ad6-95ee-3c0ea370d87f",
+			"id": "4b99fc77-ac6f-4dee-8fa6-baeef1b729fc",
 			"name": "Historial de movimientos de inventario",
 			"url": "http://localhost:8080/roker-backend/gerente/inventario/movimientos",
-			"time": 19,
+			"time": 23,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -6312,7 +4830,7 @@
 				}
 			},
 			"times": [
-				19
+				23
 			],
 			"allTests": [
 				{
@@ -6322,18 +4840,17 @@
 			]
 		},
 		{
-			"id": "ac3b7674-7c54-46f3-a548-1b5069dd0621",
+			"id": "171121ec-0af4-49cf-8405-37bfb04099c3",
 			"name": "Descargar reporte de productos en Excel",
 			"url": "http://localhost:8080/roker-backend/gerente/reportes/productos/excel",
-			"time": 85,
+			"time": 954,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Es un archivo Excel": true,
-				"El archivo no esta vacio": true
+				"Es un archivo Excel": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -6343,36 +4860,30 @@
 				"Es un archivo Excel": {
 					"pass": 1,
 					"fail": 0
-				},
-				"El archivo no esta vacio": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				85
+				954
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Es un archivo Excel": true,
-					"El archivo no esta vacio": true
+					"Es un archivo Excel": true
 				}
 			]
 		},
 		{
-			"id": "234c2880-e285-4559-a644-d9d033b3bfd6",
+			"id": "2640efd2-d00f-4757-abc1-06b507e9efea",
 			"name": "Registro de ventas del anio en PDF (productos y servicios)",
 			"url": "http://localhost:8080/roker-backend/gerente/reportes/ventas/pdf?anio=2026",
-			"time": 475,
+			"time": 591,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Es un PDF": true,
-				"El PDF no esta vacio": true
+				"Es un PDF": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -6382,37 +4893,30 @@
 				"Es un PDF": {
 					"pass": 1,
 					"fail": 0
-				},
-				"El PDF no esta vacio": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				475
+				591
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Es un PDF": true,
-					"El PDF no esta vacio": true
+					"Es un PDF": true
 				}
 			]
 		},
 		{
-			"id": "b2ed2f1f-69d5-43d8-9f6c-22262d666e56",
+			"id": "7b1e7c03-1508-4e8e-9feb-47c8431fe79b",
 			"name": "Registro de ventas del mes, solo productos",
 			"url": "http://localhost:8080/roker-backend/gerente/reportes/ventas/pdf?anio=2026&mes=11&alcance=PRODUCTOS",
-			"time": 312,
+			"time": 306,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
 			},
 			"tests": {
 				"Responde 200": true,
-				"Es un PDF": true,
-				"El PDF no esta vacio": true,
-				"Nombre registro-ventas-AAAA-MM.pdf": true
+				"Es un PDF": true
 			},
 			"testPassFailCounts": {
 				"Responde 200": {
@@ -6422,245 +4926,59 @@
 				"Es un PDF": {
 					"pass": 1,
 					"fail": 0
-				},
-				"El PDF no esta vacio": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Nombre registro-ventas-AAAA-MM.pdf": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				312
+				306
 			],
 			"allTests": [
 				{
 					"Responde 200": true,
-					"Es un PDF": true,
-					"El PDF no esta vacio": true,
-					"Nombre registro-ventas-AAAA-MM.pdf": true
+					"Es un PDF": true
 				}
 			]
 		},
 		{
-			"id": "cd6442fd-c676-451b-9ab7-dd239602bc5d",
-			"name": "Reporte con anio invalido",
-			"url": "http://localhost:8080/roker-backend/gerente/reportes/ventas/pdf?anio=1999",
-			"time": 16,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {
-				"Responde 400": true,
-				"Cuerpo de error con status 400": true
-			},
-			"testPassFailCounts": {
-				"Responde 400": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 400": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				16
-			],
-			"allTests": [
-				{
-					"Responde 400": true,
-					"Cuerpo de error con status 400": true
-				}
-			]
-		},
-		{
-			"id": "968bd5cc-e0bb-4522-a475-1c72c76c55c8",
+			"id": "573d4d02-a067-481f-9670-08259d793973",
 			"name": "Cliente intenta listar usuarios (solo admin)",
 			"url": "http://localhost:8080/roker-backend/admin/usuarios",
-			"time": 21,
+			"time": 23,
 			"responseCode": {
 				"code": 403,
 				"name": "Forbidden"
 			},
 			"tests": {
-				"Responde 403": true,
-				"Cuerpo de error con status 403": true
+				"Responde 403": true
 			},
 			"testPassFailCounts": {
 				"Responde 403": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 403": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				21
+				23
 			],
 			"allTests": [
 				{
-					"Responde 403": true,
-					"Cuerpo de error con status 403": true
+					"Responde 403": true
 				}
 			]
 		},
 		{
-			"id": "a6df23de-fc66-472e-b22b-546a02cada29",
+			"id": "df5f9ac2-f188-411e-9b47-fb4e4e45ff10",
 			"name": "Vendedor intenta crear un producto (solo admin)",
 			"url": "http://localhost:8080/roker-backend/admin/productos",
-			"time": 10,
-			"responseCode": {
-				"code": 403,
-				"name": "Forbidden"
-			},
-			"tests": {
-				"Responde 403": true,
-				"Cuerpo de error con status 403": true
-			},
-			"testPassFailCounts": {
-				"Responde 403": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 403": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				10
-			],
-			"allTests": [
-				{
-					"Responde 403": true,
-					"Cuerpo de error con status 403": true
-				}
-			]
-		},
-		{
-			"id": "ccc025c1-c773-4caf-a52c-cc5846ecab4d",
-			"name": "Repartidor intenta ver los pedidos del vendedor",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos",
-			"time": 15,
-			"responseCode": {
-				"code": 403,
-				"name": "Forbidden"
-			},
-			"tests": {
-				"Responde 403": true,
-				"Cuerpo de error con status 403": true
-			},
-			"testPassFailCounts": {
-				"Responde 403": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 403": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				15
-			],
-			"allTests": [
-				{
-					"Responde 403": true,
-					"Cuerpo de error con status 403": true
-				}
-			]
-		},
-		{
-			"id": "0d5b84fe-1cce-4eb1-849b-4195e30d55ed",
-			"name": "El administrador no es vendedor",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos",
-			"time": 17,
-			"responseCode": {
-				"code": 403,
-				"name": "Forbidden"
-			},
-			"tests": {
-				"Responde 403": true,
-				"Cuerpo de error con status 403": true
-			},
-			"testPassFailCounts": {
-				"Responde 403": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 403": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				17
-			],
-			"allTests": [
-				{
-					"Responde 403": true,
-					"Cuerpo de error con status 403": true
-				}
-			]
-		},
-		{
-			"id": "85b7615b-ed63-4c8a-b144-16cbcf03023c",
-			"name": "Almacenista intenta confirmar un pedido",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/29/confirmar",
-			"time": 22,
-			"responseCode": {
-				"code": 403,
-				"name": "Forbidden"
-			},
-			"tests": {
-				"Responde 403": true,
-				"Cuerpo de error con status 403": true
-			},
-			"testPassFailCounts": {
-				"Responde 403": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 403": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				22
-			],
-			"allTests": [
-				{
-					"Responde 403": true,
-					"Cuerpo de error con status 403": true
-				}
-			]
-		},
-		{
-			"id": "07b5e0b7-bf11-4e4a-886f-2c62e2201883",
-			"name": "Vendedor intenta registrar un ingreso (solo almacenista)",
-			"url": "http://localhost:8080/roker-backend/almacenista/inventario/ingreso",
 			"time": 18,
 			"responseCode": {
 				"code": 403,
 				"name": "Forbidden"
 			},
 			"tests": {
-				"Responde 403": true,
-				"Cuerpo de error con status 403": true
+				"Responde 403": true
 			},
 			"testPassFailCounts": {
 				"Responde 403": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 403": {
 					"pass": 1,
 					"fail": 0
 				}
@@ -6670,82 +4988,42 @@
 			],
 			"allTests": [
 				{
-					"Responde 403": true,
-					"Cuerpo de error con status 403": true
+					"Responde 403": true
 				}
 			]
 		},
 		{
-			"id": "092f3b4c-aa1d-4486-9910-471a8e4dbed1",
-			"name": "Cliente intenta descargar el registro de ventas",
-			"url": "http://localhost:8080/roker-backend/gerente/reportes/ventas/pdf?anio=2026",
-			"time": 18,
-			"responseCode": {
-				"code": 403,
-				"name": "Forbidden"
-			},
-			"tests": {
-				"Responde 403": true,
-				"Cuerpo de error con status 403": true
-			},
-			"testPassFailCounts": {
-				"Responde 403": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 403": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				18
-			],
-			"allTests": [
-				{
-					"Responde 403": true,
-					"Cuerpo de error con status 403": true
-				}
-			]
-		},
-		{
-			"id": "45812667-2309-4d72-81c8-4dac1b1edc6b",
+			"id": "3b86a3ea-1216-446a-bd2b-2a8b513d47bd",
 			"name": "Administrador intenta crear un pedido (solo cliente)",
 			"url": "http://localhost:8080/roker-backend/cliente/pedidos",
-			"time": 21,
+			"time": 18,
 			"responseCode": {
 				"code": 403,
 				"name": "Forbidden"
 			},
 			"tests": {
-				"Responde 403": true,
-				"Cuerpo de error con status 403": true
+				"Responde 403": true
 			},
 			"testPassFailCounts": {
 				"Responde 403": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 403": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				21
+				18
 			],
 			"allTests": [
 				{
-					"Responde 403": true,
-					"Cuerpo de error con status 403": true
+					"Responde 403": true
 				}
 			]
 		},
 		{
-			"id": "36cc27a9-5776-44bf-8206-d4ab2b6c8b44",
+			"id": "1636c335-a5fe-430b-909d-cd28d338beef",
 			"name": "Sin token: confirmar un pedido",
-			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/29/confirmar",
-			"time": 6,
+			"url": "http://localhost:8080/roker-backend/vendedor/pedidos/35/confirmar",
+			"time": 12,
 			"responseCode": {
 				"code": 403,
 				"name": "Forbidden"
@@ -6760,7 +5038,7 @@
 				}
 			},
 			"times": [
-				6
+				12
 			],
 			"allTests": [
 				{
@@ -6769,37 +5047,10 @@
 			]
 		},
 		{
-			"id": "47ced1b3-1d3f-43d3-9eca-6f13174be896",
-			"name": "Sin token: crear un pedido",
-			"url": "http://localhost:8080/roker-backend/cliente/pedidos",
-			"time": 20,
-			"responseCode": {
-				"code": 403,
-				"name": "Forbidden"
-			},
-			"tests": {
-				"Responde 401 o 403": true
-			},
-			"testPassFailCounts": {
-				"Responde 401 o 403": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				20
-			],
-			"allTests": [
-				{
-					"Responde 401 o 403": true
-				}
-			]
-		},
-		{
-			"id": "65067cd8-b470-48e6-af71-fb3aaecea246",
+			"id": "2c6d439f-17e0-4c65-bc3c-e0b24e3b0874",
 			"name": "El pedido 4 sigue PENDIENTE tras los intentos no autorizados",
 			"url": "http://localhost:8080/roker-backend/cliente/pedidos",
-			"time": 21,
+			"time": 22,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -6819,7 +5070,7 @@
 				}
 			},
 			"times": [
-				21
+				22
 			],
 			"allTests": [
 				{
@@ -6829,43 +5080,10 @@
 			]
 		},
 		{
-			"id": "36f4c820-c080-45cd-9f00-b440f0dc8a16",
-			"name": "JSON mal formado",
-			"url": "http://localhost:8080/roker-backend/admin/roles",
-			"time": 13,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {
-				"Responde 400": true,
-				"Cuerpo de error con status 400": true
-			},
-			"testPassFailCounts": {
-				"Responde 400": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 400": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				13
-			],
-			"allTests": [
-				{
-					"Responde 400": true,
-					"Cuerpo de error con status 400": true
-				}
-			]
-		},
-		{
-			"id": "b8f998c0-d1e1-4bf1-9d55-3bcb60571a83",
+			"id": "4a388f19-00e5-43b3-9b45-0f48b5b7e5e0",
 			"name": "Metodo no permitido",
 			"url": "http://localhost:8080/roker-backend/admin/productos",
-			"time": 59,
+			"time": 23,
 			"responseCode": {
 				"code": 405,
 				"name": "Method Not Allowed"
@@ -6880,7 +5098,7 @@
 				}
 			},
 			"times": [
-				59
+				23
 			],
 			"allTests": [
 				{
@@ -6889,7 +5107,7 @@
 			]
 		},
 		{
-			"id": "2f08ac72-755f-4114-b992-d85395f269c5",
+			"id": "bd9a0542-a65d-4036-aad2-ec2cfb42bf3c",
 			"name": "Ruta que no existe",
 			"url": "http://localhost:8080/roker-backend/ruta-que-no-existe",
 			"time": 21,
@@ -6916,43 +5134,10 @@
 			]
 		},
 		{
-			"id": "4f3717d0-4f96-4ca7-ba05-6f4506bec65f",
-			"name": "Eliminar con id no numerico",
-			"url": "http://localhost:8080/roker-backend/admin/usuarios/abc",
-			"time": 17,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {
-				"Responde 400": true,
-				"Cuerpo de error con status 400": true
-			},
-			"testPassFailCounts": {
-				"Responde 400": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 400": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				17
-			],
-			"allTests": [
-				{
-					"Responde 400": true,
-					"Cuerpo de error con status 400": true
-				}
-			]
-		},
-		{
-			"id": "001eb7fc-9da7-4a58-9583-2981d9aceadc",
+			"id": "3c6825e3-591c-44c2-90e4-60c55b52e3fb",
 			"name": "Alberto ve su perfil",
 			"url": "http://localhost:8080/roker-backend/cliente/perfil",
-			"time": 19,
+			"time": 22,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -6972,7 +5157,7 @@
 				}
 			},
 			"times": [
-				19
+				22
 			],
 			"allTests": [
 				{
@@ -6982,10 +5167,10 @@
 			]
 		},
 		{
-			"id": "35d22d59-f72f-4b3f-9ca2-52bfc26965f5",
+			"id": "2449c46f-351d-4b91-9bd1-eab55e2ffd58",
 			"name": "Alberto actualiza su telefono y direccion",
 			"url": "http://localhost:8080/roker-backend/cliente/perfil",
-			"time": 23,
+			"time": 30,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -7005,7 +5190,7 @@
 				}
 			},
 			"times": [
-				23
+				30
 			],
 			"allTests": [
 				{
@@ -7015,43 +5200,10 @@
 			]
 		},
 		{
-			"id": "9cd20140-3198-4bc6-b6df-83ca168dc3ab",
-			"name": "Actualizar perfil con el correo de otro usuario",
-			"url": "http://localhost:8080/roker-backend/cliente/perfil",
-			"time": 22,
-			"responseCode": {
-				"code": 409,
-				"name": "Conflict"
-			},
-			"tests": {
-				"Responde 409": true,
-				"Cuerpo de error con status 409": true
-			},
-			"testPassFailCounts": {
-				"Responde 409": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 409": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				22
-			],
-			"allTests": [
-				{
-					"Responde 409": true,
-					"Cuerpo de error con status 409": true
-				}
-			]
-		},
-		{
-			"id": "23702b1a-5f9d-4690-b973-b11ccd9f788e",
+			"id": "a1418028-9d50-47da-a9ea-818f04b87ddf",
 			"name": "Alberto cambia su contrasena",
 			"url": "http://localhost:8080/roker-backend/cliente/perfil",
-			"time": 201,
+			"time": 315,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -7066,7 +5218,7 @@
 				}
 			},
 			"times": [
-				201
+				315
 			],
 			"allTests": [
 				{
@@ -7075,10 +5227,10 @@
 			]
 		},
 		{
-			"id": "00e77609-8814-4142-ab86-eafa60e805da",
+			"id": "997aafeb-ef78-4ba8-9c0e-1e91fd62bf56",
 			"name": "Login con la contrasena nueva",
 			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 387,
+			"time": 183,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -7093,7 +5245,7 @@
 				}
 			},
 			"times": [
-				387
+				183
 			],
 			"allTests": [
 				{
@@ -7102,43 +5254,37 @@
 			]
 		},
 		{
-			"id": "c552f0d1-1334-4a03-be00-0c9debf7dc9e",
+			"id": "ab4951bb-3cd7-40a9-9b9a-9ad8ab05ef12",
 			"name": "Login con la contrasena vieja",
 			"url": "http://localhost:8080/roker-backend/auth/login",
-			"time": 220,
+			"time": 150,
 			"responseCode": {
 				"code": 401,
 				"name": "Unauthorized"
 			},
 			"tests": {
-				"Responde 401": true,
-				"Cuerpo de error con status 401": true
+				"Responde 401": true
 			},
 			"testPassFailCounts": {
 				"Responde 401": {
 					"pass": 1,
 					"fail": 0
-				},
-				"Cuerpo de error con status 401": {
-					"pass": 1,
-					"fail": 0
 				}
 			},
 			"times": [
-				220
+				150
 			],
 			"allTests": [
 				{
-					"Responde 401": true,
-					"Cuerpo de error con status 401": true
+					"Responde 401": true
 				}
 			]
 		},
 		{
-			"id": "448d3d90-ed24-4b1a-996b-ec89afb875ce",
+			"id": "056cfc0e-3541-4a91-8c58-102e17b6d661",
 			"name": "Alberto cierra sesion",
 			"url": "http://localhost:8080/roker-backend/auth/logout",
-			"time": 25,
+			"time": 29,
 			"responseCode": {
 				"code": 204,
 				"name": "No Content"
@@ -7153,7 +5299,7 @@
 				}
 			},
 			"times": [
-				25
+				29
 			],
 			"allTests": [
 				{
@@ -7162,10 +5308,10 @@
 			]
 		},
 		{
-			"id": "170323ce-5edc-4867-bbce-ce62501e4a09",
+			"id": "d83b03b5-6f75-47ea-a242-a6e4dc316203",
 			"name": "El token cerrado ya no sirve",
 			"url": "http://localhost:8080/roker-backend/cliente/perfil",
-			"time": 12,
+			"time": 16,
 			"responseCode": {
 				"code": 403,
 				"name": "Forbidden"
@@ -7180,911 +5326,706 @@
 				}
 			},
 			"times": [
-				12
+				16
 			],
 			"allTests": [
 				{
 					"Responde 401 o 403": true
 				}
 			]
-		},
-		{
-			"id": "270bf5a4-a565-4385-a6a1-701338460835",
-			"name": "Logout sin la cabecera Authorization",
-			"url": "http://localhost:8080/roker-backend/auth/logout",
-			"time": 5,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {
-				"Responde 400": true,
-				"Cuerpo de error con status 400": true
-			},
-			"testPassFailCounts": {
-				"Responde 400": {
-					"pass": 1,
-					"fail": 0
-				},
-				"Cuerpo de error con status 400": {
-					"pass": 1,
-					"fail": 0
-				}
-			},
-			"times": [
-				5
-			],
-			"allTests": [
-				{
-					"Responde 400": true,
-					"Cuerpo de error con status 400": true
-				}
-			]
 		}
 	],
 	"count": 1,
-	"totalTime": 41463,
+	"totalTime": 92905,
 	"collection": {
 		"requests": [
 			{
-				"id": "efe6bf90-c799-4944-8f1a-8f20fed73c7c",
+				"id": "1eab24bb-776b-4018-ab8f-7c4c77af18e6",
 				"method": "GET"
 			},
 			{
-				"id": "0fe90063-8ab0-41cb-96c0-6ae18cac65a8",
+				"id": "d37836b1-6a03-41ce-923e-39a3fb333fef",
 				"method": "POST"
 			},
 			{
-				"id": "e862cc00-b07a-40fe-9778-73d6644f4f90",
+				"id": "00f7c643-50b1-4fdb-ba62-b1f719899448",
 				"method": "POST"
 			},
 			{
-				"id": "89df4601-eac8-4c17-8777-c1f92d58135c",
-				"method": "POST"
-			},
-			{
-				"id": "202624ce-cec1-4452-b381-fc7c66bd2223",
+				"id": "bb0b59ed-22ed-4797-b01c-c64a9d8ba5d3",
 				"method": "GET"
 			},
 			{
-				"id": "7fd664df-10f4-45e2-91fc-1f1a3215a7ee",
+				"id": "4b62605a-4da6-4d6e-96a4-b01f7579b6f0",
 				"method": "POST"
 			},
 			{
-				"id": "57111a14-747e-4fb8-aca5-051b125e223c",
+				"id": "fad6f3eb-55a0-41be-8625-daf0aabe87c1",
 				"method": "POST"
 			},
 			{
-				"id": "84886fc4-ba8b-411d-87ef-3e97086d28d0",
+				"id": "3fabe901-052d-49af-aa76-ed01612c9f15",
 				"method": "POST"
 			},
 			{
-				"id": "7f8edc82-9c9c-4f04-bd3a-974543c23795",
+				"id": "4d87e464-f5de-4522-b03a-3e9aa1c086ad",
 				"method": "POST"
 			},
 			{
-				"id": "98c18321-4841-4a41-9fe7-da1a4e2ef1db",
+				"id": "bc59cb20-4082-4960-adbb-3631de0cdfa9",
 				"method": "POST"
 			},
 			{
-				"id": "658d3b06-0450-4cbd-804c-f5c9621a8a5e",
+				"id": "3302b008-9cf7-4d9c-a5bf-75f4e4da01f2",
 				"method": "GET"
 			},
 			{
-				"id": "e6fd5858-fa0c-401a-8685-3155f9a5c207",
+				"id": "7778932c-7dd9-4ba2-b3ad-c789402f86c4",
 				"method": "POST"
 			},
 			{
-				"id": "a2e83c56-9142-4ad2-ba9c-ea385ce2724f",
+				"id": "6ef13b4c-1333-4c1e-8319-e2bdd26b7c41",
 				"method": "PUT"
 			},
 			{
-				"id": "f057e60f-7bd2-4772-9009-f3ce7413d895",
+				"id": "f52bcd54-5ed7-46a0-a0e2-2a799fe5cfa0",
 				"method": "POST"
 			},
 			{
-				"id": "c666a896-0565-41d4-9ec8-247a2d37ca7f",
+				"id": "45ab5a8b-e3f1-4fd3-a9de-e6ae102c2383",
 				"method": "POST"
 			},
 			{
-				"id": "042d283a-54b5-4383-9bb2-86aa4f9b4800",
+				"id": "b281d886-63e1-47fe-87e8-727c19711bb5",
 				"method": "POST"
 			},
 			{
-				"id": "051d29aa-9313-4825-8713-7b2d3e13c4dc",
+				"id": "3190f87e-dc64-4af5-9d5c-9e9d60253c3b",
 				"method": "POST"
 			},
 			{
-				"id": "abbcfc73-0d85-4c0b-8c30-ef0c2ca12861",
+				"id": "474311b8-416c-4407-a4c5-c9ece0f5c58a",
 				"method": "POST"
 			},
 			{
-				"id": "68faa920-e053-4ca1-8175-71b32bcb51c7",
+				"id": "5fd75948-df5b-4ddb-bbc0-c27a5affbecf",
 				"method": "POST"
 			},
 			{
-				"id": "883f3102-0b60-4095-836d-ade373d2d272",
+				"id": "4d0427f8-48db-4034-b045-1c100dc5e52d",
 				"method": "POST"
 			},
 			{
-				"id": "3462a0e6-46c7-4de5-882d-1edb06dc36c7",
+				"id": "1f2bab58-bb43-4f72-a970-0f67b9de6fad",
 				"method": "POST"
 			},
 			{
-				"id": "c82d5ff1-12e0-49d3-8d43-4fac8b288a9a",
+				"id": "abd76b62-63df-4d23-826a-cc942cf7cf1c",
 				"method": "POST"
 			},
 			{
-				"id": "c4daf8a5-431c-4af6-8ddf-c630a3963e21",
+				"id": "aec88601-3f52-4854-9e9c-f3fe199bcc24",
 				"method": "GET"
 			},
 			{
-				"id": "509d2292-431b-4f85-b4ba-776ae0989d3a",
-				"method": "GET"
-			},
-			{
-				"id": "f72980c6-6624-407d-8b68-bc7a6aef261d",
+				"id": "beb4ba12-4c06-4430-80d0-992eb7be741e",
 				"method": "POST"
 			},
 			{
-				"id": "2c205df4-6212-4ea7-aa5d-d9e21dcfae3a",
+				"id": "202ba65e-8e95-4b30-a475-c94959987780",
 				"method": "PUT"
 			},
 			{
-				"id": "63024716-9f4a-4243-8113-94af4d0bc172",
+				"id": "f0933c02-8075-4935-aeb5-c2690d8c1c6f",
 				"method": "DELETE"
 			},
 			{
-				"id": "fbd598b3-01b9-4a8b-952b-6e1705605a8b",
+				"id": "3a19a022-d9bf-4816-949c-98d58c4024dd",
 				"method": "POST"
 			},
 			{
-				"id": "e469677c-ce18-4d53-ab15-82c90ba9f487",
+				"id": "c892a89d-5bb3-494e-9da8-239ec4d870fc",
 				"method": "PUT"
 			},
 			{
-				"id": "16e5c62c-02f0-4b61-b298-35a4f504a649",
+				"id": "723ac6fc-3fed-4563-9b2b-26d42b4df739",
 				"method": "POST"
 			},
 			{
-				"id": "c2889d1d-240f-4237-afd8-28a353b73264",
+				"id": "83ed95b2-d521-4d4f-8a78-dbb544583191",
 				"method": "POST"
 			},
 			{
-				"id": "ffb6b4c7-14b6-4428-a3af-59347dee98ad",
+				"id": "991f5334-44e1-4c39-81d8-a6fa71683701",
 				"method": "POST"
 			},
 			{
-				"id": "309740ad-afb7-465d-bf38-d4498d3878c5",
+				"id": "787d4509-57ef-4696-b5c0-139660611e02",
 				"method": "POST"
 			},
 			{
-				"id": "7c169ad2-2d7e-4654-9293-bc44c4802bbc",
+				"id": "229ad7e6-79b8-4939-bd0e-9d6700110a4b",
 				"method": "POST"
 			},
 			{
-				"id": "de3eafce-f033-4b0d-95a8-a9aa7e05775d",
+				"id": "f7dc72ed-6b12-4567-b3d4-ccef36650437",
 				"method": "POST"
 			},
 			{
-				"id": "de7977f8-9720-4958-9328-c7b9a48e938e",
+				"id": "075dfbc3-5141-4fa6-8231-0e425d7be70c",
 				"method": "POST"
 			},
 			{
-				"id": "6ea501e5-4c9d-41ba-b7f2-c49630429f8b",
+				"id": "41ba6937-eaa3-4bcd-8d54-2f148d569b9a",
 				"method": "POST"
 			},
 			{
-				"id": "719f26a6-351b-463e-b5a5-5c5aeda1d6b9",
+				"id": "2893b8c4-6255-49ae-b992-c0230083af52",
 				"method": "POST"
 			},
 			{
-				"id": "b20ae3ba-e474-4c5c-964c-62efbe3ca534",
+				"id": "2acbd7c3-a727-416b-8b0a-82ed5c161f6c",
 				"method": "POST"
 			},
 			{
-				"id": "cb253c7b-981b-4760-b689-7c26ef02be87",
+				"id": "3df582d2-c034-44ec-9fbb-7d29bf52546f",
 				"method": "POST"
 			},
 			{
-				"id": "57ed5308-b67a-4efb-a190-22494d2c8e87",
+				"id": "d15165e2-2349-43e2-b2b9-09f20dfeff3a",
 				"method": "POST"
 			},
 			{
-				"id": "98126fb0-228a-4e38-bb8e-3858e9f0c76c",
+				"id": "1015d74f-20a2-47cc-af19-b710143a9bed",
 				"method": "POST"
 			},
 			{
-				"id": "bb4d750c-d10b-4ef5-9003-8cca3d40fe5c",
+				"id": "1bd4a360-9702-4a56-a2a0-24a060c8fa95",
 				"method": "POST"
 			},
 			{
-				"id": "ac47a60c-47fb-4d34-af28-9c387ca1efb3",
+				"id": "56d8089c-547b-4031-9e22-1944222e2116",
 				"method": "POST"
 			},
 			{
-				"id": "a4823075-dea9-4742-96f1-b565bd2bc057",
+				"id": "8fa4d267-02c7-4771-9d0f-3a296c1545a4",
 				"method": "POST"
 			},
 			{
-				"id": "acdb6fa4-5f9a-4f3e-a7b3-bf986f663e6b",
-				"method": "POST"
-			},
-			{
-				"id": "5ff6b843-2759-467a-9f05-44f4e1d81593",
+				"id": "57c2cb9b-ff93-4923-9956-15b457361748",
 				"method": "GET"
 			},
 			{
-				"id": "9acd2886-c179-480f-b20d-21d0165aabd8",
-				"method": "GET"
-			},
-			{
-				"id": "31f88d02-7853-469e-9b55-284558635a95",
+				"id": "73912241-72bb-4ff5-9e40-48d761017807",
 				"method": "PUT"
 			},
 			{
-				"id": "ff05daee-ffca-4b8b-9ce6-0c1395b739b9",
+				"id": "0ce1548c-7acd-4aa3-9483-02852ab45648",
 				"method": "POST"
 			},
 			{
-				"id": "6a3969b8-a002-4000-ada5-44332338af23",
+				"id": "3a507d2a-f023-4e66-aaa5-680da8fe2896",
 				"method": "DELETE"
 			},
 			{
-				"id": "c82acab3-3133-45f1-9de9-ba9a59c119fd",
+				"id": "7d355eaf-7a0f-49ce-9836-946caee9c32c",
 				"method": "POST"
 			},
 			{
-				"id": "0b13a4b6-56d6-405f-accc-64eddc6edf21",
+				"id": "e5ff76e4-a410-442a-abd7-f3189f902a11",
 				"method": "POST"
 			},
 			{
-				"id": "97fe7519-364d-4fb2-8eee-78de96a7ead4",
+				"id": "cb1fb087-59fd-4713-a4f7-b32064ff5566",
 				"method": "POST"
 			},
 			{
-				"id": "58ef4ab4-a808-4be4-949f-fce63c3d4d49",
+				"id": "938d12fc-1661-43b3-b245-84718650721f",
 				"method": "POST"
 			},
 			{
-				"id": "301a9b1a-f4ca-4ae9-8892-0f76982c3e83",
-				"method": "POST"
-			},
-			{
-				"id": "3388cbf9-65b5-4e89-978b-46f5855d6902",
+				"id": "a34a911f-c02e-4cd6-84bd-be5d03b7aa91",
 				"method": "GET"
 			},
 			{
-				"id": "6853c75b-36d9-4db1-91bb-6896f2a8c204",
+				"id": "252e8660-6fcf-48a5-a11d-cab5ce520a61",
 				"method": "PUT"
 			},
 			{
-				"id": "3a77b723-27d3-42c1-8318-b9a4a59efdca",
+				"id": "e99771e5-50d1-4e14-aa92-05d6a5fd3a87",
 				"method": "POST"
 			},
 			{
-				"id": "efa15de2-e629-4034-8ada-0a00f573cf56",
+				"id": "fe686dd8-daa4-44b5-92af-16c58af71f82",
 				"method": "DELETE"
 			},
 			{
-				"id": "2a334622-f96a-4189-949e-80e4045343f6",
+				"id": "f6619d5d-13f3-4781-92fb-88adf2ccc480",
 				"method": "POST"
 			},
 			{
-				"id": "ac1b50db-7572-4841-b091-a49aef4a1cf8",
+				"id": "fd97133d-a315-4438-a7f7-182257d7e698",
 				"method": "POST"
 			},
 			{
-				"id": "18f3344c-36ba-4b09-8ce1-8e4c1f43c6d2",
+				"id": "877666c7-5729-44de-a6f7-a4f76b7db1ec",
 				"method": "POST"
 			},
 			{
-				"id": "7799908b-727d-4f56-b198-ed8a7e09a303",
-				"method": "POST"
-			},
-			{
-				"id": "fff07325-a0b7-455a-a387-385513092fde",
+				"id": "6ca2840c-3db5-4338-a374-aa3c539c1e69",
 				"method": "GET"
 			},
 			{
-				"id": "08631f33-ae8e-46d2-8968-8f8ee428b905",
+				"id": "49f74d65-c9ba-4366-8898-4b7216c36397",
 				"method": "GET"
 			},
 			{
-				"id": "2c69d2ab-5885-4972-aadb-a0a9e119764c",
+				"id": "8e3e3f83-8c30-4269-be81-d514df108119",
 				"method": "PUT"
 			},
 			{
-				"id": "3a861e17-a050-4b88-a516-73d57517171b",
+				"id": "95d0bc06-f22b-44c5-bf2b-441a69ed01ca",
 				"method": "DELETE"
 			},
 			{
-				"id": "605737d6-62b7-4c3d-a44c-7a499db80b18",
+				"id": "9e56b88d-8486-46b3-b456-fabfdf706e3f",
 				"method": "POST"
 			},
 			{
-				"id": "f7273385-784a-4427-bfbc-625b92afa11e",
+				"id": "249cf861-61cd-478a-b005-c541bc6b7072",
 				"method": "POST"
 			},
 			{
-				"id": "79289321-0a6c-49d3-9002-2d850c53461f",
+				"id": "80d6d165-9917-4019-953a-0bff3a72f52f",
 				"method": "POST"
 			},
 			{
-				"id": "ddd3eab3-dc17-411d-972f-a289f6528641",
+				"id": "a7b45b37-89b6-40d8-a3ea-f7dd2abe21fb",
 				"method": "POST"
 			},
 			{
-				"id": "48ab16b8-4e27-4af8-ac80-1d6e69062168",
-				"method": "POST"
-			},
-			{
-				"id": "79c4222c-b272-41ac-a258-8a81b354d65e",
+				"id": "b6f7ba2a-c40c-4967-922b-1839aedd4b5b",
 				"method": "GET"
 			},
 			{
-				"id": "da3636e7-c041-4d9c-96e6-347decd22076",
+				"id": "5aeeeb97-3ea0-4fcc-8bdd-f1ef09eb5fbd",
 				"method": "GET"
 			},
 			{
-				"id": "6c200b12-28e8-43ba-99ff-cc68a11bff0a",
+				"id": "3630c769-a91c-47de-afbe-77a88fe6cc44",
 				"method": "GET"
 			},
 			{
-				"id": "d386b1c1-2a65-45f5-9e15-e13716361908",
+				"id": "61c12c4d-c941-48f6-88fc-2473a328fe9c",
 				"method": "PUT"
 			},
 			{
-				"id": "2f39c030-714e-45f4-94ee-1c18c98bbd31",
+				"id": "d393cdf4-c577-4c65-97d1-fe5eee938637",
 				"method": "PATCH"
 			},
 			{
-				"id": "dfb2b48c-7ee5-40a4-a5c1-4f0025d153c3",
-				"method": "PATCH"
-			},
-			{
-				"id": "31fb22a4-7729-4804-b6c4-7631ed435be9",
+				"id": "adf85717-b2d3-48c7-af28-1843b805ae1b",
 				"method": "DELETE"
 			},
 			{
-				"id": "4ad44aae-df34-4d16-bea4-b7e956cb2c5b",
+				"id": "47945b05-4f1d-4776-9ada-936742c59db3",
 				"method": "GET"
 			},
 			{
-				"id": "47fff741-c326-433b-93c6-6d1516801d9d",
+				"id": "847d14db-0db0-40af-9f19-36ecd92b7db1",
 				"method": "POST"
 			},
 			{
-				"id": "02f4c386-8483-44ca-9f6e-7fceb728ce1a",
-				"method": "GET"
-			},
-			{
-				"id": "174de84a-082c-40bb-b7d4-3d4a26304985",
+				"id": "743d9975-b50d-4c2b-8c52-552e60c4527c",
 				"method": "POST"
 			},
 			{
-				"id": "554006cb-dc35-4652-8e7e-aa0aac71e538",
+				"id": "8d22e74f-87b7-4a24-b0bf-29c933e07093",
+				"method": "GET"
+			},
+			{
+				"id": "3d43ce0e-94e8-4018-b80f-4b1e2c03eca2",
 				"method": "POST"
 			},
 			{
-				"id": "e7bc8067-485a-4e6e-9f3f-e274c42244fd",
+				"id": "c9bd5014-30b6-47d8-83d5-c1a03a8e1f96",
 				"method": "GET"
 			},
 			{
-				"id": "e2045431-1e1b-42ed-a886-1139d607a1a8",
+				"id": "dd547223-dd5a-4bbd-9e90-d1054ee1b8d3",
 				"method": "GET"
 			},
 			{
-				"id": "798f1803-9c61-4e18-9741-5a5f7d12fc97",
+				"id": "faa89c33-28c8-400e-883c-11fcf505db3a",
 				"method": "GET"
 			},
 			{
-				"id": "2c10bc9a-0087-4e6e-ad32-6544406da134",
+				"id": "2348ab0a-6a34-48c9-af27-f1e11adfa49c",
 				"method": "POST"
 			},
 			{
-				"id": "4cf28ebb-83f1-40fc-90df-6e3d8c5a6efa",
+				"id": "51780fff-4194-42a7-90c0-21681b6757fc",
+				"method": "GET"
+			},
+			{
+				"id": "b47f8e62-38e6-444e-8edc-660c7fa9fad8",
 				"method": "POST"
 			},
 			{
-				"id": "d8fbd29f-4e72-4fdb-8b3c-4d3da2e743c4",
+				"id": "6cf11a5a-eebc-4aa2-b2a7-89bee406375c",
 				"method": "GET"
 			},
 			{
-				"id": "ecdf5057-ff9a-453e-adc2-4f204e7147d5",
+				"id": "29c44417-165e-4c87-857f-47ebeb2ebf23",
 				"method": "GET"
 			},
 			{
-				"id": "928eb48e-defb-4f7c-a55f-b7bfe66f2308",
+				"id": "e62e4514-9dc0-4ed2-ba1d-814f0d9aa080",
 				"method": "GET"
 			},
 			{
-				"id": "3a765eee-4fab-4dd8-a4de-6677ed2141b7",
+				"id": "e7fc5fbc-8c90-4a17-b23f-c6bd873b0ccc",
+				"method": "GET"
+			},
+			{
+				"id": "c6d92a04-6763-4f6a-8299-68418e629bf8",
+				"method": "GET"
+			},
+			{
+				"id": "dc9b1e96-26a3-483a-ad23-b5d0bfb70b95",
+				"method": "GET"
+			},
+			{
+				"id": "0cfa91a2-7eb5-4fda-944e-8e2b32f98d71",
+				"method": "GET"
+			},
+			{
+				"id": "4ef0c999-0ee7-49b1-a6b1-b703b393aa1b",
+				"method": "GET"
+			},
+			{
+				"id": "4a0a7a9d-2177-421f-a496-9ac1494221cc",
 				"method": "POST"
 			},
 			{
-				"id": "7331c42b-cd4d-4690-a96b-777b436de913",
-				"method": "GET"
-			},
-			{
-				"id": "d20ac1a9-a754-4947-80b5-b76abee6623b",
+				"id": "965c204a-042d-4e0a-97b8-88037a7b61f9",
 				"method": "POST"
 			},
 			{
-				"id": "c2cb221f-b38e-4324-97d1-c7966b27fa78",
+				"id": "575319a6-8157-4424-9a8e-b9a25ff7bfb1",
 				"method": "GET"
 			},
 			{
-				"id": "885d70b9-e07c-4f58-a920-034cf9214ca3",
+				"id": "6e43b0af-7313-47a8-9b43-e22bd0f00fab",
 				"method": "GET"
 			},
 			{
-				"id": "e2cfaca8-1b3e-4dd1-8be5-a1dbbf92023e",
+				"id": "3b757842-0488-42b1-ada3-1800a527591a",
 				"method": "GET"
 			},
 			{
-				"id": "537ec735-4ec1-4cc7-980f-efb70b8fb91b",
+				"id": "fb7d28c8-5692-4f22-96bf-ce09c8068ce8",
 				"method": "GET"
 			},
 			{
-				"id": "2d5581c1-f071-4395-83e0-3c38ef81b608",
+				"id": "3c655895-d6eb-4ef2-b94a-14ebe2225219",
 				"method": "GET"
 			},
 			{
-				"id": "2191a414-52ef-4b2e-8373-95e6a5698062",
-				"method": "GET"
-			},
-			{
-				"id": "99099b94-eb8b-4bbe-99b8-2ca54ba3909e",
-				"method": "GET"
-			},
-			{
-				"id": "1f01df0b-829d-4ab1-96ae-04fba978cfa5",
-				"method": "GET"
-			},
-			{
-				"id": "26bcf47a-2efe-4805-bc27-f2ddf52ab2b8",
+				"id": "228f1075-1692-41ab-945f-334332054a90",
 				"method": "POST"
 			},
 			{
-				"id": "9c777557-4b4e-4e56-a580-cd020f9f8bb7",
+				"id": "2617f617-1f6d-44db-ad4a-35fa3399af43",
 				"method": "POST"
 			},
 			{
-				"id": "2e5db39a-6e5e-4614-9425-2d8fc8f9b6cf",
-				"method": "GET"
-			},
-			{
-				"id": "0100b6c0-a596-487a-9b21-ae6c4f5c176c",
-				"method": "GET"
-			},
-			{
-				"id": "db7c4b0c-9013-4465-8376-2b79de98c40b",
-				"method": "GET"
-			},
-			{
-				"id": "91ee742f-b9f8-4666-805e-f8c557fef044",
-				"method": "GET"
-			},
-			{
-				"id": "3db9ade4-6f28-4bb3-925b-6f3da5891978",
-				"method": "GET"
-			},
-			{
-				"id": "48603d30-8827-4451-9e4d-417d0069d486",
+				"id": "e6d21530-318c-4398-9933-de6706329170",
 				"method": "POST"
 			},
 			{
-				"id": "c33b0b07-67da-4b14-8420-d706653ecba6",
+				"id": "19f8e268-fd5f-44c0-b469-06f44500891c",
 				"method": "POST"
 			},
 			{
-				"id": "b56d213e-e38a-434b-a436-c221c6489e1e",
-				"method": "POST"
-			},
-			{
-				"id": "9bba99b0-ff4c-4a16-b9a4-eaa79ee27323",
-				"method": "POST"
-			},
-			{
-				"id": "9e1c3c61-0ba7-4464-a6f6-078c58b1cddc",
+				"id": "8b488f54-bba2-4e5a-a584-e25774808f1c",
 				"method": "GET"
 			},
 			{
-				"id": "b3077da1-9ca7-45ad-85b5-5c58a4ec12ea",
+				"id": "cd75ac61-0ed1-4ebd-b5ac-5eea1f890cfa",
 				"method": "GET"
 			},
 			{
-				"id": "f0899977-c1e5-4c70-83b7-731aafb53753",
+				"id": "29eb8670-1658-4184-bbf6-06bdc4149a1e",
 				"method": "POST"
 			},
 			{
-				"id": "234cb820-3cfe-4bb6-a187-222e96b4205c",
-				"method": "POST"
-			},
-			{
-				"id": "a40ed69b-4be3-4db4-834d-765743123470",
-				"method": "POST"
-			},
-			{
-				"id": "f36473dc-588a-48bd-af58-17eec8c49ba2",
+				"id": "749c1ab7-a4b9-4c59-88e2-50c25e99925e",
 				"method": "GET"
 			},
 			{
-				"id": "70f50956-4c0c-4d77-920f-7b893f7f874b",
+				"id": "77bb26b4-e3f2-4a59-87e0-63543dcbfece",
 				"method": "POST"
 			},
 			{
-				"id": "3d4755ff-0b2f-4964-9176-86ba95b97bcc",
+				"id": "2592d567-10ef-486b-afb6-cfd48d828ccb",
 				"method": "POST"
 			},
 			{
-				"id": "45e3c887-a35c-4953-bed2-e5a9118d12dc",
+				"id": "296a535f-3b66-4693-be7a-dcd56c8e6ef6",
 				"method": "POST"
 			},
 			{
-				"id": "f62784c9-c601-4517-95d2-ded63b462516",
+				"id": "c150cfd3-70ac-461a-9b7d-1d167dabe4f8",
 				"method": "GET"
 			},
 			{
-				"id": "5b5c9e69-93f4-410c-86d0-d6e970fbc15a",
+				"id": "25476b54-759b-4570-8566-902d021f3ad5",
 				"method": "GET"
 			},
 			{
-				"id": "d5b84274-ae07-4706-a187-2f4fe4861b41",
+				"id": "8a8750b6-996b-40f8-9eb9-25f59aaa2139",
 				"method": "GET"
 			},
 			{
-				"id": "ffbea810-8ba0-4844-91bc-a8c329b67f7d",
-				"method": "POST"
-			},
-			{
-				"id": "e91df290-255d-4a1a-984f-f57804ab8d90",
+				"id": "14d3b988-6f8a-47c5-a8dd-a5ac65da8215",
 				"method": "GET"
 			},
 			{
-				"id": "6c9c202d-fea3-49be-8504-3c0bc120e095",
+				"id": "2f6426ec-c44b-415e-84a1-f1787a5c5af1",
 				"method": "PUT"
 			},
 			{
-				"id": "06b1d9d1-aee7-4489-ab46-ff98e3327dba",
+				"id": "8a728480-30ca-4664-8d14-d4e020f29cae",
 				"method": "PUT"
 			},
 			{
-				"id": "89cc1c09-bf0e-47fd-a76d-0bb793aac90e",
+				"id": "99532265-a2c9-4730-a3a1-25172a49e6b0",
 				"method": "PUT"
 			},
 			{
-				"id": "3f6c3340-04b8-4693-83ba-2e096cce7670",
+				"id": "7ae80d23-59a9-4fcb-80e2-323d04d7170a",
 				"method": "PUT"
 			},
 			{
-				"id": "72742ec6-8869-48ca-b737-caace391763b",
-				"method": "PUT"
-			},
-			{
-				"id": "5d412c47-12d5-4846-97cf-ac0718e6a0b2",
-				"method": "PUT"
-			},
-			{
-				"id": "197ba87c-9cc3-40d3-a2b4-6874f7f0d51f",
-				"method": "PUT"
-			},
-			{
-				"id": "3b32d151-9c91-413f-9166-9f1fd1e9a7e0",
+				"id": "63642b24-b2f6-4445-91ae-447a991ddaa4",
 				"method": "GET"
 			},
 			{
-				"id": "6c020274-7e54-4afb-877d-21019d4bb459",
+				"id": "9f35df99-19b8-4cb0-93cb-2c4cd40f109f",
 				"method": "GET"
 			},
 			{
-				"id": "4be97dc4-fbbc-4b23-a5eb-cfe468496bbd",
+				"id": "cad72516-dbe5-46ed-a347-011ba5f14cbf",
 				"method": "POST"
 			},
 			{
-				"id": "e54ce383-775f-40cf-af37-bd1921fa44bd",
+				"id": "20049e38-0c2c-4332-86bc-996b3545801d",
+				"method": "PUT"
+			},
+			{
+				"id": "b29ca731-3920-438d-a596-2c5cee5bbc80",
+				"method": "PUT"
+			},
+			{
+				"id": "499d5182-02ee-4e05-a932-9629dc858105",
+				"method": "GET"
+			},
+			{
+				"id": "0af64652-507c-4dfd-b23e-81cd05c31a52",
+				"method": "GET"
+			},
+			{
+				"id": "e5f50be0-06f5-41ee-8a21-b8b8c0bc4e56",
+				"method": "GET"
+			},
+			{
+				"id": "583aba5f-8c61-48f6-9670-ce1339bb250b",
+				"method": "PUT"
+			},
+			{
+				"id": "16292ab1-09af-488a-bc18-30aeb17f0c75",
+				"method": "PUT"
+			},
+			{
+				"id": "e60afef5-fd34-45e5-9ea0-a3a9daa601a8",
+				"method": "PUT"
+			},
+			{
+				"id": "561ab887-96fa-400f-b332-90d741cd8d92",
+				"method": "GET"
+			},
+			{
+				"id": "e2affdcd-2fcd-437b-939f-db6af3f5850a",
+				"method": "GET"
+			},
+			{
+				"id": "6b5e0e83-ebec-4c06-9b17-ee4aa69e7a2a",
+				"method": "GET"
+			},
+			{
+				"id": "151e1d8e-8261-4efe-82bf-90ea68605ff8",
+				"method": "GET"
+			},
+			{
+				"id": "2d51602f-6fc6-48ee-976f-ce4ba57bf8e3",
 				"method": "POST"
 			},
 			{
-				"id": "da00b102-93a7-4fb2-8883-79efbe578044",
-				"method": "PUT"
-			},
-			{
-				"id": "b91c9c5e-3e9e-4eda-b080-8e78d965e1af",
-				"method": "PUT"
-			},
-			{
-				"id": "d8b92726-2513-42e4-86b8-f5b96e6a4f9d",
-				"method": "PUT"
-			},
-			{
-				"id": "731869ff-57b5-4da3-8c25-7c4e328ee372",
-				"method": "GET"
-			},
-			{
-				"id": "c4bde860-699b-46af-8e64-0ae3d30bf3fa",
-				"method": "GET"
-			},
-			{
-				"id": "7a857d5f-f01a-480d-a809-5bc6f4d8131e",
-				"method": "GET"
-			},
-			{
-				"id": "80adac9a-9d1b-4888-9a25-3eee67bfa14a",
-				"method": "PUT"
-			},
-			{
-				"id": "2afd77fa-0304-4f95-9a9c-400918d17643",
-				"method": "PUT"
-			},
-			{
-				"id": "32874511-5117-44f0-b00f-f59b00d12433",
-				"method": "PUT"
-			},
-			{
-				"id": "768e6282-aa01-4328-86d2-85f73d714a3b",
-				"method": "PUT"
-			},
-			{
-				"id": "9568a045-6585-4983-9ee9-46d8aaddd024",
-				"method": "PUT"
-			},
-			{
-				"id": "b4148bec-a506-440d-81f2-b26e2fdfd5dc",
-				"method": "GET"
-			},
-			{
-				"id": "0249a1d5-35f0-4d76-89af-ed6a0fa194f2",
-				"method": "GET"
-			},
-			{
-				"id": "8df88d48-888b-4967-8186-a4ff5dd6a2d8",
-				"method": "GET"
-			},
-			{
-				"id": "50e06350-dca3-4ff3-a44f-e45b2ed940a6",
-				"method": "GET"
-			},
-			{
-				"id": "fe2b031b-6ebc-42ac-9437-6d01c9ca5916",
-				"method": "PUT"
-			},
-			{
-				"id": "65ecaeb8-f335-47c8-aeca-bb0016c21f7b",
+				"id": "d0ca899c-482c-4a1a-8f15-f324d13658bf",
 				"method": "POST"
 			},
 			{
-				"id": "d0ecf00c-ebfd-4e36-be37-5e4c55154ee9",
-				"method": "POST"
-			},
-			{
-				"id": "5d3f6f3d-30dc-43d8-8bfc-de4c6eb998ce",
-				"method": "POST"
-			},
-			{
-				"id": "ff7390d3-0e68-4fd3-be76-794daf0df20f",
+				"id": "6312e91a-a36a-4609-acdc-31b9c683ae7a",
 				"method": "GET"
 			},
 			{
-				"id": "02103fd3-224a-4f4b-a474-10929b820c9c",
-				"method": "GET"
-			},
-			{
-				"id": "03014fb7-b20a-4b54-b0b7-633199eb6d6e",
-				"method": "GET"
-			},
-			{
-				"id": "67bff5d0-0723-4713-943d-f0106c98615b",
-				"method": "GET"
-			},
-			{
-				"id": "b84df5ba-4d71-42ad-8fe9-deccc9d6cc8a",
+				"id": "721b0137-1c93-4fee-8d77-cde397da5b9f",
 				"method": "PUT"
 			},
 			{
-				"id": "a4295ce2-e9cc-4727-b364-7bca53447f10",
-				"method": "PUT"
-			},
-			{
-				"id": "558a2ac4-f909-4b6b-b604-5d24e197ac73",
+				"id": "dc1ab9b6-d86b-457f-815d-e900304b45eb",
 				"method": "POST"
 			},
 			{
-				"id": "864b0857-56fc-4f01-8cc0-2b1082548172",
+				"id": "0917eea0-f459-43da-a4e8-b9546e83a04e",
 				"method": "PUT"
 			},
 			{
-				"id": "ba36d02c-187a-4954-819e-eff734df35a3",
+				"id": "86b2a85e-363b-49e9-a389-e43eb91b905e",
 				"method": "POST"
 			},
 			{
-				"id": "f5b48c90-e61f-4d34-b75a-de62c8469fa8",
+				"id": "61673977-116e-4eda-b3a7-38627b2852cc",
 				"method": "PUT"
 			},
 			{
-				"id": "61f78209-59c4-477c-bfef-24db33b0837d",
+				"id": "56e1a96a-8942-4988-a28f-c69bf71835b4",
 				"method": "PUT"
 			},
 			{
-				"id": "dcb9c2c7-ddbb-4994-8b74-c3cfb93155a4",
+				"id": "1b1ee2f4-9ea2-457c-acaf-3d41f0df7665",
 				"method": "PUT"
 			},
 			{
-				"id": "a899753e-d1f4-40de-aac7-de3c3a90ceb9",
-				"method": "PUT"
-			},
-			{
-				"id": "8647970f-818e-4070-92ca-2a140c384eb3",
+				"id": "843913c1-9d0f-48bc-ab82-0923a8e0d169",
 				"method": "GET"
 			},
 			{
-				"id": "50c2b9f2-9200-4ee6-a559-e645104202b9",
+				"id": "26889755-93ee-48ba-a2ac-b1d5ec64b69f",
 				"method": "GET"
 			},
 			{
-				"id": "30036846-1a36-420a-bbc8-6e4fc9a731f7",
+				"id": "2a4a9ef2-dfd3-447d-9cde-a7ed4b26c217",
 				"method": "GET"
 			},
 			{
-				"id": "8db33a9b-b400-45f1-b85c-ad0a1cd19e5e",
+				"id": "c2486fa1-afb6-441f-a056-7cae9cedd174",
 				"method": "GET"
 			},
 			{
-				"id": "14305006-cfe5-42c0-a100-55d2adb08e28",
+				"id": "e5436616-241f-4d7f-b940-a1319c7a6ab2",
 				"method": "GET"
 			},
 			{
-				"id": "9eeaa0db-dcf0-441e-86be-34f09ee0b33e",
+				"id": "13ef24e0-c87f-4c49-8ea1-098333949faf",
 				"method": "GET"
 			},
 			{
-				"id": "1b82197b-7141-49ac-8f94-57641504fa06",
+				"id": "5f0d0936-bc7a-4bca-863f-c4f5ebb56089",
 				"method": "GET"
 			},
 			{
-				"id": "3f570ff5-91a3-4aea-b917-c4102e710792",
+				"id": "40108eb4-20b9-4816-a567-ccfa054e0699",
 				"method": "GET"
 			},
 			{
-				"id": "c761575a-5c6d-4fe5-a90a-2efc6dc79a27",
+				"id": "79a97328-44c5-4ad7-973a-4698c54c68c3",
 				"method": "GET"
 			},
 			{
-				"id": "71d4d0b2-bec5-4e8f-8fe6-98d406954d5a",
+				"id": "d25c0111-9e3d-4760-be42-38c7ffc8788c",
 				"method": "GET"
 			},
 			{
-				"id": "c082361d-c440-4dc1-ba84-dc2feb62208c",
+				"id": "8bdf11e8-83c9-42ad-925a-be0e8ae8b7c8",
 				"method": "GET"
 			},
 			{
-				"id": "048b0a77-af0f-43de-9dad-223935b207ff",
+				"id": "2d1d6579-8c7f-4bee-b940-839cc62b8831",
 				"method": "GET"
 			},
 			{
-				"id": "18fc8f0e-6766-4663-94a5-2a672ad5452a",
+				"id": "4b99fc77-ac6f-4dee-8fa6-baeef1b729fc",
 				"method": "GET"
 			},
 			{
-				"id": "8a6ef4e9-135e-4339-a904-0b58ca97ce91",
+				"id": "171121ec-0af4-49cf-8405-37bfb04099c3",
 				"method": "GET"
 			},
 			{
-				"id": "80eb7fd9-97eb-4ad6-95ee-3c0ea370d87f",
+				"id": "2640efd2-d00f-4757-abc1-06b507e9efea",
 				"method": "GET"
 			},
 			{
-				"id": "ac3b7674-7c54-46f3-a548-1b5069dd0621",
+				"id": "7b1e7c03-1508-4e8e-9feb-47c8431fe79b",
 				"method": "GET"
 			},
 			{
-				"id": "234c2880-e285-4559-a644-d9d033b3bfd6",
+				"id": "573d4d02-a067-481f-9670-08259d793973",
 				"method": "GET"
 			},
 			{
-				"id": "b2ed2f1f-69d5-43d8-9f6c-22262d666e56",
-				"method": "GET"
-			},
-			{
-				"id": "cd6442fd-c676-451b-9ab7-dd239602bc5d",
-				"method": "GET"
-			},
-			{
-				"id": "968bd5cc-e0bb-4522-a475-1c72c76c55c8",
-				"method": "GET"
-			},
-			{
-				"id": "a6df23de-fc66-472e-b22b-546a02cada29",
+				"id": "df5f9ac2-f188-411e-9b47-fb4e4e45ff10",
 				"method": "POST"
 			},
 			{
-				"id": "ccc025c1-c773-4caf-a52c-cc5846ecab4d",
-				"method": "GET"
+				"id": "3b86a3ea-1216-446a-bd2b-2a8b513d47bd",
+				"method": "POST"
 			},
 			{
-				"id": "0d5b84fe-1cce-4eb1-849b-4195e30d55ed",
-				"method": "GET"
-			},
-			{
-				"id": "85b7615b-ed63-4c8a-b144-16cbcf03023c",
+				"id": "1636c335-a5fe-430b-909d-cd28d338beef",
 				"method": "PUT"
 			},
 			{
-				"id": "07b5e0b7-bf11-4e4a-886f-2c62e2201883",
-				"method": "POST"
-			},
-			{
-				"id": "092f3b4c-aa1d-4486-9910-471a8e4dbed1",
+				"id": "2c6d439f-17e0-4c65-bc3c-e0b24e3b0874",
 				"method": "GET"
 			},
 			{
-				"id": "45812667-2309-4d72-81c8-4dac1b1edc6b",
-				"method": "POST"
-			},
-			{
-				"id": "36cc27a9-5776-44bf-8206-d4ab2b6c8b44",
+				"id": "4a388f19-00e5-43b3-9b45-0f48b5b7e5e0",
 				"method": "PUT"
 			},
 			{
-				"id": "47ced1b3-1d3f-43d3-9eca-6f13174be896",
-				"method": "POST"
-			},
-			{
-				"id": "65067cd8-b470-48e6-af71-fb3aaecea246",
+				"id": "bd9a0542-a65d-4036-aad2-ec2cfb42bf3c",
 				"method": "GET"
 			},
 			{
-				"id": "36f4c820-c080-45cd-9f00-b440f0dc8a16",
-				"method": "POST"
-			},
-			{
-				"id": "b8f998c0-d1e1-4bf1-9d55-3bcb60571a83",
-				"method": "PUT"
-			},
-			{
-				"id": "2f08ac72-755f-4114-b992-d85395f269c5",
+				"id": "3c6825e3-591c-44c2-90e4-60c55b52e3fb",
 				"method": "GET"
 			},
 			{
-				"id": "4f3717d0-4f96-4ca7-ba05-6f4506bec65f",
-				"method": "DELETE"
+				"id": "2449c46f-351d-4b91-9bd1-eab55e2ffd58",
+				"method": "PUT"
 			},
 			{
-				"id": "001eb7fc-9da7-4a58-9583-2981d9aceadc",
+				"id": "a1418028-9d50-47da-a9ea-818f04b87ddf",
+				"method": "PUT"
+			},
+			{
+				"id": "997aafeb-ef78-4ba8-9c0e-1e91fd62bf56",
+				"method": "POST"
+			},
+			{
+				"id": "ab4951bb-3cd7-40a9-9b9a-9ad8ab05ef12",
+				"method": "POST"
+			},
+			{
+				"id": "056cfc0e-3541-4a91-8c58-102e17b6d661",
+				"method": "POST"
+			},
+			{
+				"id": "d83b03b5-6f75-47ea-a242-a6e4dc316203",
 				"method": "GET"
-			},
-			{
-				"id": "35d22d59-f72f-4b3f-9ca2-52bfc26965f5",
-				"method": "PUT"
-			},
-			{
-				"id": "9cd20140-3198-4bc6-b6df-83ca168dc3ab",
-				"method": "PUT"
-			},
-			{
-				"id": "23702b1a-5f9d-4690-b973-b11ccd9f788e",
-				"method": "PUT"
-			},
-			{
-				"id": "00e77609-8814-4142-ab86-eafa60e805da",
-				"method": "POST"
-			},
-			{
-				"id": "c552f0d1-1334-4a03-be00-0c9debf7dc9e",
-				"method": "POST"
-			},
-			{
-				"id": "448d3d90-ed24-4b1a-996b-ec89afb875ce",
-				"method": "POST"
-			},
-			{
-				"id": "170323ce-5edc-4867-bbce-ce62501e4a09",
-				"method": "GET"
-			},
-			{
-				"id": "270bf5a4-a565-4385-a6a1-701338460835",
-				"method": "POST"
 			}
 		]
 	}

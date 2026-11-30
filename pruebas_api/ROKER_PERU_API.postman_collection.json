@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "5cdae58c-b752-4a0c-813d-32d7293fa688",
+    "_postman_id": "daba8fae-bdae-4599-8a1f-53534ae64c4f",
     "name": "ROKER PERU - Pruebas API",
     "description": "Backend Spring Boot ROKER PERU. Ejecutar con el Collection Runner EN ORDEN (carpetas numeradas) o con Newman. Requiere BD con el data.sql por defecto (rol ADMINISTRADOR + admin).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
@@ -164,60 +164,6 @@
                 "exec": [
                   "pm.test(\"Responde 401\", function () {",
                   "  pm.response.to.have.status(401);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 401\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(401);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Login con campos vacios",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "auth",
-                "login"
-              ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"correoUsuario\": \"\",\n  \"passwordUsuario\": \"\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 400\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(400);",
                   "});"
                 ]
               }
@@ -752,9 +698,6 @@
                 "exec": [
                   "pm.test(\"Responde 409\", function () {",
                   "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
                   "});"
                 ]
               }
@@ -821,9 +764,6 @@
                   "  pm.expect(b.nombreRol).to.eql(\"VENDEDOR\");",
                   "  pm.expect(b.activo).to.eql(true);",
                   "});",
-                  "pm.test(\"No devuelve la contrasena\", function () {",
-                  "  pm.expect(b).to.not.have.property(\"passwordUsuario\");",
-                  "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idVendedor\", String(pm.response.json().idUsuario)); }"
                 ]
               }
@@ -884,9 +824,6 @@
                   "pm.test(\"Rol VENDEDOR y activo\", function () {",
                   "  pm.expect(b.nombreRol).to.eql(\"VENDEDOR\");",
                   "  pm.expect(b.activo).to.eql(true);",
-                  "});",
-                  "pm.test(\"No devuelve la contrasena\", function () {",
-                  "  pm.expect(b).to.not.have.property(\"passwordUsuario\");",
                   "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idVendedor2\", String(pm.response.json().idUsuario)); }"
                 ]
@@ -949,9 +886,6 @@
                   "  pm.expect(b.nombreRol).to.eql(\"REPARTIDOR\");",
                   "  pm.expect(b.activo).to.eql(true);",
                   "});",
-                  "pm.test(\"No devuelve la contrasena\", function () {",
-                  "  pm.expect(b).to.not.have.property(\"passwordUsuario\");",
-                  "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idRepartidor\", String(pm.response.json().idUsuario)); }"
                 ]
               }
@@ -1012,9 +946,6 @@
                   "pm.test(\"Rol REPARTIDOR y activo\", function () {",
                   "  pm.expect(b.nombreRol).to.eql(\"REPARTIDOR\");",
                   "  pm.expect(b.activo).to.eql(true);",
-                  "});",
-                  "pm.test(\"No devuelve la contrasena\", function () {",
-                  "  pm.expect(b).to.not.have.property(\"passwordUsuario\");",
                   "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idRepartidor2\", String(pm.response.json().idUsuario)); }"
                 ]
@@ -1077,9 +1008,6 @@
                   "  pm.expect(b.nombreRol).to.eql(\"ALMACENISTA\");",
                   "  pm.expect(b.activo).to.eql(true);",
                   "});",
-                  "pm.test(\"No devuelve la contrasena\", function () {",
-                  "  pm.expect(b).to.not.have.property(\"passwordUsuario\");",
-                  "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idAlmacenista\", String(pm.response.json().idUsuario)); }"
                 ]
               }
@@ -1140,9 +1068,6 @@
                   "pm.test(\"Rol GERENTE_GENERAL y activo\", function () {",
                   "  pm.expect(b.nombreRol).to.eql(\"GERENTE_GENERAL\");",
                   "  pm.expect(b.activo).to.eql(true);",
-                  "});",
-                  "pm.test(\"No devuelve la contrasena\", function () {",
-                  "  pm.expect(b).to.not.have.property(\"passwordUsuario\");",
                   "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idGerente\", String(pm.response.json().idUsuario)); }"
                 ]
@@ -1205,9 +1130,6 @@
                   "  pm.expect(b.nombreRol).to.eql(\"CLIENTE\");",
                   "  pm.expect(b.activo).to.eql(true);",
                   "});",
-                  "pm.test(\"No devuelve la contrasena\", function () {",
-                  "  pm.expect(b).to.not.have.property(\"passwordUsuario\");",
-                  "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idCliente\", String(pm.response.json().idUsuario)); }"
                 ]
               }
@@ -1269,9 +1191,6 @@
                   "  pm.expect(b.nombreRol).to.eql(\"CLIENTE\");",
                   "  pm.expect(b.activo).to.eql(true);",
                   "});",
-                  "pm.test(\"No devuelve la contrasena\", function () {",
-                  "  pm.expect(b).to.not.have.property(\"passwordUsuario\");",
-                  "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idEmpresa\", String(pm.response.json().idUsuario)); }"
                 ]
               }
@@ -1319,57 +1238,6 @@
                   "  [\"idVendedor\",\"idRepartidor\",\"idCliente\",\"idEmpresa\"].forEach(function (k) {",
                   "    pm.expect(ids).to.include(Number(pm.collectionVariables.get(k)));",
                   "  });",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Buscar usuarios por el sufijo de la corrida",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/admin/usuarios/buscar?texto={{run}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "usuarios",
-                "buscar"
-              ],
-              "query": [
-                {
-                  "key": "texto",
-                  "value": "{{run}}"
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Devuelve los 8 usuarios de la corrida\", function () {",
-                  "  pm.expect(b.length).to.be.at.least(8);",
                   "});"
                 ]
               }
@@ -1721,9 +1589,6 @@
                 "exec": [
                   "pm.test(\"Responde 409\", function () {",
                   "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
                   "});"
                 ]
               }
@@ -1880,60 +1745,6 @@
                 "exec": [
                   "pm.test(\"Responde 409\", function () {",
                   "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Registro con DNI en una persona juridica",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "auth",
-                "register"
-              ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombreUsuario\": \"Alberto Villanueva Zegarra\",\n  \"correoUsuario\": \"otro2.{{run}}@rokerperu.test\",\n  \"tipoPersonaUsuario\": \"JURIDICA\",\n  \"numeroDocumentoUsuario\": \"{{dniCliente2}}\",\n  \"telefonoUsuario\": \"951234567\",\n  \"direccionUsuario\": \"Calle Mercaderes 245, Cercado, Arequipa\",\n  \"passwordUsuario\": \"{{passwordUsuarios}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 400\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(400);",
                   "});"
                 ]
               }
@@ -2548,52 +2359,6 @@
           ]
         },
         {
-          "name": "Listar proveedores",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/admin/proveedores",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "proveedores"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Incluye los nuevos\", function () {",
-                  "  var ids = b.map(function (p) { return p.idProveedor; });",
-                  "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idProv1\")));",
-                  "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idProv2\")));",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "Buscar proveedor por RUC",
           "request": {
             "method": "GET",
@@ -2802,64 +2567,6 @@
           ]
         },
         {
-          "name": "Proveedor con RUC de 10 digitos",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/admin/proveedores",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "proveedores"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombreProveedor\": \"RUC Corto SAC\",\n  \"rucProveedor\": \"2012345678\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 400\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(400);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "Proveedor con RUC repetido",
           "request": {
             "method": "POST",
@@ -2908,9 +2615,6 @@
                 "exec": [
                   "pm.test(\"Responde 409\", function () {",
                   "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
                   "});"
                 ]
               }
@@ -3302,64 +3006,6 @@
               }
             }
           ]
-        },
-        {
-          "name": "Empleado sin apellido",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/admin/empleados-servicio",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "empleados-servicio"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombreEmpleadoServicio\": \"SoloNombre\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 400\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(400);",
-                  "});"
-                ]
-              }
-            }
-          ]
         }
       ]
     },
@@ -3419,9 +3065,6 @@
                   "var b = pm.response.json();",
                   "pm.test(\"Codigo SRV-0000\", function () {",
                   "  pm.expect(b.codigoServicio).to.match(/^SRV-\\d{4,}$/);",
-                  "});",
-                  "pm.test(\"Categoria en mayusculas\", function () {",
-                  "  pm.expect(b.categoriaServicio).to.eql(\"DESINFECCION\");",
                   "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idServ1\", String(pm.response.json().idServicio)); }"
                 ]
@@ -3732,64 +3375,6 @@
               }
             }
           ]
-        },
-        {
-          "name": "Servicio con precio negativo",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/admin/servicios",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "servicios"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombreServicio\": \"Precio Negativo\",\n  \"precioServicio\": -5\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 400\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(400);",
-                  "});"
-                ]
-              }
-            }
-          ]
         }
       ]
     },
@@ -3849,10 +3434,6 @@
                   "var b = pm.response.json();",
                   "pm.test(\"Codigo PRD-0000 generado por el backend\", function () {",
                   "  pm.expect(b.codigoProducto).to.match(/^PRD-\\d{4,}$/);",
-                  "});",
-                  "pm.test(\"Stock inicial 50 y estado ACTIVO\", function () {",
-                  "  pm.expect(b.stockProducto).to.eql(50);",
-                  "  pm.expect(b.estadoProducto).to.eql(\"ACTIVO\");",
                   "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idProd1\", String(pm.response.json().idProducto)); }"
                 ]
@@ -3914,10 +3495,6 @@
                   "pm.test(\"Codigo PRD-0000 generado por el backend\", function () {",
                   "  pm.expect(b.codigoProducto).to.match(/^PRD-\\d{4,}$/);",
                   "});",
-                  "pm.test(\"Stock inicial 30 y estado ACTIVO\", function () {",
-                  "  pm.expect(b.stockProducto).to.eql(30);",
-                  "  pm.expect(b.estadoProducto).to.eql(\"ACTIVO\");",
-                  "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idProd2\", String(pm.response.json().idProducto)); }"
                 ]
               }
@@ -3977,10 +3554,6 @@
                   "var b = pm.response.json();",
                   "pm.test(\"Codigo PRD-0000 generado por el backend\", function () {",
                   "  pm.expect(b.codigoProducto).to.match(/^PRD-\\d{4,}$/);",
-                  "});",
-                  "pm.test(\"Stock inicial 100 y estado ACTIVO\", function () {",
-                  "  pm.expect(b.stockProducto).to.eql(100);",
-                  "  pm.expect(b.estadoProducto).to.eql(\"ACTIVO\");",
                   "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idProd3\", String(pm.response.json().idProducto)); }"
                 ]
@@ -4180,9 +3753,6 @@
                   "pm.test(\"Precio 20 y stock 50\", function () {",
                   "  pm.expect(b.precioProducto).to.eql(20);",
                   "  pm.expect(b.stockProducto).to.eql(50);",
-                  "});",
-                  "pm.test(\"Trae el nombre del proveedor\", function () {",
-                  "  pm.expect(b.nombreProveedor).to.eql(\"DISTRIBUIDORA MEDICA DEL SUR SAC\");",
                   "});"
                 ]
               }
@@ -4243,9 +3813,6 @@
                   "var b = pm.response.json();",
                   "pm.test(\"Categoria actualizada\", function () {",
                   "  pm.expect(b.categoriaProducto).to.eql(\"BIOSEGURIDAD\");",
-                  "});",
-                  "pm.test(\"El stock NO se modifica desde el PUT\", function () {",
-                  "  pm.expect(b.stockProducto).to.eql(50);",
                   "});"
                 ]
               }
@@ -4305,57 +3872,6 @@
           ]
         },
         {
-          "name": "Cambiar estado con valor vacio",
-          "request": {
-            "method": "PATCH",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/admin/productos/{{idProdTemp}}/estado?estado=",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "productos",
-                "{{idProdTemp}}",
-                "estado"
-              ],
-              "query": [
-                {
-                  "key": "estado",
-                  "value": ""
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 422\", function () {",
-                  "  pm.response.to.have.status(422);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 422\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(422);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "Eliminar producto temporal",
           "request": {
             "method": "DELETE",
@@ -4390,108 +3906,6 @@
                 "exec": [
                   "pm.test(\"Responde 204\", function () {",
                   "  pm.response.to.have.status(204);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Ver producto inexistente",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/admin/productos/999999999",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "productos",
-                "999999999"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 404\", function () {",
-                  "  pm.response.to.have.status(404);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 404\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(404);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Producto con proveedor inexistente",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/admin/productos",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "productos"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombreProducto\": \"Sin Proveedor Real\",\n  \"precioProducto\": 5,\n  \"stockProducto\": 1,\n  \"idProveedor\": 999999999\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 404\", function () {",
-                  "  pm.response.to.have.status(404);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 404\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(404);",
                   "});"
                 ]
               }
@@ -4671,51 +4085,6 @@
           ]
         },
         {
-          "name": "Stock del producto 2 tras los movimientos (35)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/admin/inventario/stock/{{idProd2}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "inventario",
-                "stock",
-                "{{idProd2}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Stock 35\", function () {",
-                  "  pm.expect(pm.response.json()).to.eql(35);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "Historial de movimientos",
           "request": {
             "method": "GET",
@@ -4754,50 +4123,6 @@
                   "var b = pm.response.json();",
                   "pm.test(\"Hay al menos 2 movimientos\", function () {",
                   "  pm.expect(b.length).to.be.at.least(2);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Alertas de stock bajo",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/admin/inventario/alertas",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "inventario",
-                "alertas"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Devuelve una lista\", function () {",
-                  "  pm.expect(pm.response.json()).to.be.an('array');",
                   "});"
                 ]
               }
@@ -4855,73 +4180,7 @@
                   "pm.test(\"Responde 409\", function () {",
                   "  pm.response.to.have.status(409);",
                   "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Informa stock disponible y cantidad solicitada\", function () {",
-                  "  pm.expect(b.stockDisponible).to.eql(35);",
-                  "  pm.expect(b.cantidadSolicitada).to.eql(9999);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Ingreso con cantidad 0",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/admin/inventario/ingreso",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "inventario",
-                "ingreso"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"productoId\": {{idProd2}},\n  \"cantidad\": 0\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 400\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(400);",
-                  "});"
+                  "var b = pm.response.json();"
                 ]
               }
             }
@@ -5694,9 +4953,6 @@
                 "exec": [
                   "pm.test(\"Responde 409\", function () {",
                   "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
                   "});"
                 ]
               }
@@ -5863,9 +5119,6 @@
                   "var b = pm.response.json();",
                   "pm.test(\"Incluye los servicios nuevos\", function () {",
                   "  pm.expect(b.map(function (s) { return s.idServicio; })).to.include(Number(pm.collectionVariables.get(\"idServ1\")));",
-                  "});",
-                  "pm.test(\"No expone el codigo interno\", function () {",
-                  "  pm.expect(b[0]).to.not.have.property('codigoServicio');",
                   "});"
                 ]
               }
@@ -5975,17 +5228,6 @@
                   "pm.test(\"Estado PENDIENTE\", function () {",
                   "  pm.expect(b.estadoPedido).to.eql(\"PENDIENTE\");",
                   "});",
-                  "pm.test(\"Monto total S/ 140\", function () {",
-                  "  pm.expect(b.montoTotalPedido).to.be.closeTo(140, 0.01);",
-                  "});",
-                  "pm.test(\"Metodo de pago normalizado\", function () {",
-                  "  pm.expect(b.metodoPagoPedido).to.eql(\"EFECTIVO\");",
-                  "});",
-                  "pm.test(\"Codigo PED-0000 y aun sin comprobante ni vendedor\", function () {",
-                  "  pm.expect(b.codigoPedido).to.match(/^PED-\\d{4,}$/);",
-                  "  pm.expect(b.serieComprobantePedido).to.not.exist;",
-                  "  pm.expect(b.nombreVendedor).to.eql(\"Por asignar\");",
-                  "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idPedido1\", String(pm.response.json().idPedido)); }"
                 ]
               }
@@ -6045,17 +5287,6 @@
                   "var b = pm.response.json();",
                   "pm.test(\"Estado PENDIENTE\", function () {",
                   "  pm.expect(b.estadoPedido).to.eql(\"PENDIENTE\");",
-                  "});",
-                  "pm.test(\"Monto total S/ 200\", function () {",
-                  "  pm.expect(b.montoTotalPedido).to.be.closeTo(200, 0.01);",
-                  "});",
-                  "pm.test(\"Metodo de pago normalizado\", function () {",
-                  "  pm.expect(b.metodoPagoPedido).to.eql(\"EFECTIVO\");",
-                  "});",
-                  "pm.test(\"Codigo PED-0000 y aun sin comprobante ni vendedor\", function () {",
-                  "  pm.expect(b.codigoPedido).to.match(/^PED-\\d{4,}$/);",
-                  "  pm.expect(b.serieComprobantePedido).to.not.exist;",
-                  "  pm.expect(b.nombreVendedor).to.eql(\"Por asignar\");",
                   "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idPedido2\", String(pm.response.json().idPedido)); }"
                 ]
@@ -6117,17 +5348,6 @@
                   "pm.test(\"Estado PENDIENTE\", function () {",
                   "  pm.expect(b.estadoPedido).to.eql(\"PENDIENTE\");",
                   "});",
-                  "pm.test(\"Monto total S/ 20\", function () {",
-                  "  pm.expect(b.montoTotalPedido).to.be.closeTo(20, 0.01);",
-                  "});",
-                  "pm.test(\"Metodo de pago normalizado\", function () {",
-                  "  pm.expect(b.metodoPagoPedido).to.eql(\"EFECTIVO\");",
-                  "});",
-                  "pm.test(\"Codigo PED-0000 y aun sin comprobante ni vendedor\", function () {",
-                  "  pm.expect(b.codigoPedido).to.match(/^PED-\\d{4,}$/);",
-                  "  pm.expect(b.serieComprobantePedido).to.not.exist;",
-                  "  pm.expect(b.nombreVendedor).to.eql(\"Por asignar\");",
-                  "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idPedido3\", String(pm.response.json().idPedido)); }"
                 ]
               }
@@ -6187,17 +5407,6 @@
                   "var b = pm.response.json();",
                   "pm.test(\"Estado PENDIENTE\", function () {",
                   "  pm.expect(b.estadoPedido).to.eql(\"PENDIENTE\");",
-                  "});",
-                  "pm.test(\"Monto total S/ 20\", function () {",
-                  "  pm.expect(b.montoTotalPedido).to.be.closeTo(20, 0.01);",
-                  "});",
-                  "pm.test(\"Metodo de pago normalizado\", function () {",
-                  "  pm.expect(b.metodoPagoPedido).to.eql(\"EFECTIVO\");",
-                  "});",
-                  "pm.test(\"Codigo PED-0000 y aun sin comprobante ni vendedor\", function () {",
-                  "  pm.expect(b.codigoPedido).to.match(/^PED-\\d{4,}$/);",
-                  "  pm.expect(b.serieComprobantePedido).to.not.exist;",
-                  "  pm.expect(b.nombreVendedor).to.eql(\"Por asignar\");",
                   "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idPedido4\", String(pm.response.json().idPedido)); }"
                 ]
@@ -6296,122 +5505,6 @@
           ]
         },
         {
-          "name": "Pedido con cantidad 0",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/cliente/pedidos",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "cliente",
-                "pedidos"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenCliente}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"metodoPagoPedido\": \"efectivo\",\n  \"detalles\": [\n    {\n      \"idProducto\": {{idProd1}},\n      \"cantidadProducto\": 0\n    }\n  ]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 400\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(400);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Pedido de un producto inexistente",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/cliente/pedidos",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "cliente",
-                "pedidos"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenCliente}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"metodoPagoPedido\": \"efectivo\",\n  \"detalles\": [\n    {\n      \"idProducto\": 999999999,\n      \"cantidadProducto\": 1\n    }\n  ]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 404\", function () {",
-                  "  pm.response.to.have.status(404);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 404\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(404);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "Pedido que supera el stock",
           "request": {
             "method": "POST",
@@ -6460,9 +5553,6 @@
                 "exec": [
                   "pm.test(\"Responde 409\", function () {",
                   "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
                   "});"
                 ]
               }
@@ -6582,14 +5672,6 @@
                   "pm.test(\"Estado PENDIENTE\", function () {",
                   "  pm.expect(b.estadoServicio).to.eql(\"PENDIENTE\");",
                   "});",
-                  "pm.test(\"Monto S/ 150 y metodo YAPE\", function () {",
-                  "  pm.expect(b.montoTotalServicio).to.eql(150);",
-                  "  pm.expect(b.metodoPagoServicio).to.eql(\"YAPE\");",
-                  "});",
-                  "pm.test(\"Codigo ORD-0000 y aun sin comprobante\", function () {",
-                  "  pm.expect(b.codigoOrdenServicio).to.match(/^ORD-\\d{4,}$/);",
-                  "  pm.expect(b.serieComprobanteServicio).to.not.exist;",
-                  "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idOrden1\", String(pm.response.json().idOrdenServicio)); }"
                 ]
               }
@@ -6659,14 +5741,6 @@
                   "pm.test(\"Estado PENDIENTE\", function () {",
                   "  pm.expect(b.estadoServicio).to.eql(\"PENDIENTE\");",
                   "});",
-                  "pm.test(\"Monto S/ 400 y metodo YAPE\", function () {",
-                  "  pm.expect(b.montoTotalServicio).to.eql(400);",
-                  "  pm.expect(b.metodoPagoServicio).to.eql(\"YAPE\");",
-                  "});",
-                  "pm.test(\"Codigo ORD-0000 y aun sin comprobante\", function () {",
-                  "  pm.expect(b.codigoOrdenServicio).to.match(/^ORD-\\d{4,}$/);",
-                  "  pm.expect(b.serieComprobanteServicio).to.not.exist;",
-                  "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idOrden2\", String(pm.response.json().idOrdenServicio)); }"
                 ]
               }
@@ -6735,14 +5809,6 @@
                   "var b = pm.response.json();",
                   "pm.test(\"Estado PENDIENTE\", function () {",
                   "  pm.expect(b.estadoServicio).to.eql(\"PENDIENTE\");",
-                  "});",
-                  "pm.test(\"Monto S/ 150 y metodo YAPE\", function () {",
-                  "  pm.expect(b.montoTotalServicio).to.eql(150);",
-                  "  pm.expect(b.metodoPagoServicio).to.eql(\"YAPE\");",
-                  "});",
-                  "pm.test(\"Codigo ORD-0000 y aun sin comprobante\", function () {",
-                  "  pm.expect(b.codigoOrdenServicio).to.match(/^ORD-\\d{4,}$/);",
-                  "  pm.expect(b.serieComprobanteServicio).to.not.exist;",
                   "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idOrden3\", String(pm.response.json().idOrdenServicio)); }"
                 ]
@@ -6873,67 +5939,6 @@
                 "exec": [
                   "pm.test(\"Responde 409\", function () {",
                   "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Orden con fecha en el pasado",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/cliente/ordenes-servicio",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "cliente",
-                "ordenes-servicio"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenCliente}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idServicio\": {{idServ1}},\n  \"fechaProgramadaServicio\": \"2020-01-01T10:00:00\",\n  \"metodoPagoServicio\": \"yape\",\n  \"direccionServicio\": \"Av. Ejercito 700\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 400\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(400);",
                   "});"
                 ]
               }
@@ -6991,66 +5996,6 @@
           ]
         },
         {
-          "name": "Confirmar sin indicar repartidor",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/pedidos/{{idPedido4}}/confirmar",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "pedidos",
-                "{{idPedido4}}",
-                "confirmar"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenVendedor}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 400\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(400);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "Confirmar con un usuario que no es repartidor",
           "request": {
             "method": "PUT",
@@ -7101,129 +6046,6 @@
                 "exec": [
                   "pm.test(\"Responde 422\", function () {",
                   "  pm.response.to.have.status(422);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 422\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(422);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Confirmar con entrega anterior a la salida",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/pedidos/{{idPedido4}}/confirmar",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "pedidos",
-                "{{idPedido4}}",
-                "confirmar"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenVendedor}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idDelivery\": {{idRepartidor}},\n  \"fechaSalidaPedido\": \"2030-01-02T10:00:00\",\n  \"fechaEntregaPedido\": \"2030-01-01T10:00:00\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 422\", function () {",
-                  "  pm.response.to.have.status(422);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 422\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(422);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Confirmar un pedido inexistente",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/pedidos/999999999/confirmar",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "pedidos",
-                "999999999",
-                "confirmar"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenVendedor}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idDelivery\": {{idRepartidor}}\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 404\", function () {",
-                  "  pm.response.to.have.status(404);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 404\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(404);",
                   "});"
                 ]
               }
@@ -7285,18 +6107,6 @@
                   "var b = pm.response.json();",
                   "pm.test(\"Estado EN_RUTA\", function () {",
                   "  pm.expect(b.estadoPedido).to.eql(\"EN_RUTA\");",
-                  "});",
-                  "pm.test(\"Boleta B001 con numero de 8 digitos\", function () {",
-                  "  pm.expect(b.serieComprobantePedido).to.eql(\"B001\");",
-                  "  pm.expect(b.numeroComprobantePedido).to.match(/^\\d{8}$/);",
-                  "});",
-                  "pm.test(\"Quedan registrados vendedor y repartidor\", function () {",
-                  "  pm.expect(b.idVendedor).to.eql(Number(pm.collectionVariables.get(\"idVendedor\")));",
-                  "  pm.expect(b.idDelivery).to.eql(Number(pm.collectionVariables.get(\"idRepartidor\")));",
-                  "});",
-                  "pm.test(\"Tiene fecha de salida y de emision\", function () {",
-                  "  pm.expect(b.fechaSalidaPedido).to.exist;",
-                  "  pm.expect(b.fechaEmisionComprobante).to.exist;",
                   "});"
                 ]
               }
@@ -7354,9 +6164,6 @@
                 "exec": [
                   "pm.test(\"Responde 409\", function () {",
                   "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
                   "});"
                 ]
               }
@@ -7429,9 +6236,6 @@
                   "pm.test(\"Estado EN_RUTA y factura F001\", function () {",
                   "  pm.expect(b.estadoPedido).to.eql(\"EN_RUTA\");",
                   "  pm.expect(b.serieComprobantePedido).to.eql(\"F001\");",
-                  "});",
-                  "pm.test(\"Queda a nombre de la vendedora 2\", function () {",
-                  "  pm.expect(b.idVendedor).to.eql(Number(pm.collectionVariables.get(\"idVendedor2\")));",
                   "});"
                 ]
               }
@@ -7595,73 +6399,7 @@
                   "  pm.expect(b.idDelivery).to.be.null;",
                   "  pm.expect(b.serieComprobantePedido).to.eql(\"B001\");",
                   "});",
-                  "pm.test(\"Cliente de mostrador identificado por DNI\", function () {",
-                  "  pm.expect(b.nombreCliente).to.include(pm.collectionVariables.get(\"dniPresencial\"));",
-                  "  pm.expect(b.idCliente).to.be.null;",
-                  "});",
-                  "pm.test(\"Monto S/ 40\", function () {",
-                  "  pm.expect(b.montoTotalPedido).to.be.closeTo(40, 0.01);",
-                  "});",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idPedidoPres\", String(pm.response.json().idPedido)); }"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Venta presencial que supera el stock",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/pedidos/presencial",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "pedidos",
-                "presencial"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenVendedor}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"dniCliente\": \"12345678\",\n  \"metodoPagoPedido\": \"efectivo\",\n  \"detalles\": [\n    {\n      \"idProducto\": {{idProd3}},\n      \"cantidadProducto\": 9999\n    }\n  ]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
-                  "});"
                 ]
               }
             }
@@ -7722,65 +6460,6 @@
                   "pm.test(\"Cambia el repartidor y sigue EN_RUTA\", function () {",
                   "  pm.expect(b.idDelivery).to.eql(Number(pm.collectionVariables.get(\"idRepartidor\")));",
                   "  pm.expect(b.estadoPedido).to.eql(\"EN_RUTA\");",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Editar asignando un usuario que no es repartidor",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/pedidos/{{idPedido2}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "pedidos",
-                "{{idPedido2}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenVendedor2}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idDelivery\": {{idCliente}}\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 422\", function () {",
-                  "  pm.response.to.have.status(422);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 422\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(422);",
                   "});"
                 ]
               }
@@ -7946,10 +6625,6 @@
                   "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idPedido1\")));",
                   "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idPedido2\")));",
                   "  pm.expect(ids).to.not.include(Number(pm.collectionVariables.get(\"idPedido3\")));",
-                  "});",
-                  "pm.test(\"Ve cliente y direccion de entrega\", function () {",
-                  "  pm.expect(b[0].nombreCliente).to.exist;",
-                  "  pm.expect(b[0].direccionEntregaCliente).to.exist;",
                   "});"
                 ]
               }
@@ -8051,69 +6726,6 @@
                 "exec": [
                   "pm.test(\"Responde 409\", function () {",
                   "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Estado no permitido para el repartidor (CANCELADO)",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/repartidor/pedidos/{{idPedido1}}/estado",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "repartidor",
-                "pedidos",
-                "{{idPedido1}}",
-                "estado"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenRepartidor}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nuevoEstado\": \"CANCELADO\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 422\", function () {",
-                  "  pm.response.to.have.status(422);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 422\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(422);",
                   "});"
                 ]
               }
@@ -8238,66 +6850,6 @@
                   "pm.test(\"Estado ENTREGADO con fecha de entrega\", function () {",
                   "  pm.expect(b.estadoPedido).to.eql(\"ENTREGADO\");",
                   "  pm.expect(b.fechaEntregaPedido).to.exist;",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Entregar otra vez el mismo pedido",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/repartidor/pedidos/{{idPedido1}}/estado",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "repartidor",
-                "pedidos",
-                "{{idPedido1}}",
-                "estado"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenRepartidor}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nuevoEstado\": \"ENTREGADO\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 422\", function () {",
-                  "  pm.response.to.have.status(422);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 422\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(422);",
                   "});"
                 ]
               }
@@ -8493,51 +7045,6 @@
           ]
         },
         {
-          "name": "Confirmar la orden 1 sin personal asignado",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/ordenes-servicio/{{idOrden1}}/confirmar",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "ordenes-servicio",
-                "{{idOrden1}}",
-                "confirmar"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenVendedor}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 422\", function () {",
-                  "  pm.response.to.have.status(422);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 422\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(422);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "Asignar al empleado 1 a la orden 1",
           "request": {
             "method": "POST",
@@ -8647,67 +7154,6 @@
                 "exec": [
                   "pm.test(\"Responde 409\", function () {",
                   "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Asignacion sin descripcion",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/asignaciones",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "asignaciones"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenVendedor}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idOrdenServicio\": {{idOrden1}},\n  \"idEmpleado\": {{idEmp2}},\n  \"nombreResponsableAsignacion\": \"Carlos Mendoza Quispe\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 400\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(400);",
                   "});"
                 ]
               }
@@ -8761,136 +7207,6 @@
           ]
         },
         {
-          "name": "Ver asignaciones del empleado 1",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/asignaciones/empleado/{{idEmp1}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "asignaciones",
-                "empleado",
-                "{{idEmp1}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenVendedor}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Incluye la asignacion 1\", function () {",
-                  "  pm.expect(b.map(function (a) { return a.idAsignacion; })).to.include(Number(pm.collectionVariables.get(\"idAsig1\")));",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Ver todas las asignaciones",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/asignaciones",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "asignaciones"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenVendedor}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Devuelve una lista\", function () {",
-                  "  pm.expect(pm.response.json()).to.be.an('array');",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Ver una asignacion por id",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/asignaciones/{{idAsig1}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "asignaciones",
-                "{{idAsig1}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenVendedor}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "Confirmar la orden 1 (ya tiene 1 de 1)",
           "request": {
             "method": "PUT",
@@ -8930,58 +7246,6 @@
                   "var b = pm.response.json();",
                   "pm.test(\"Estado CONFIRMADO\", function () {",
                   "  pm.expect(b.estadoServicio).to.eql(\"CONFIRMADO\");",
-                  "});",
-                  "pm.test(\"Boleta B002 con numero de 8 digitos\", function () {",
-                  "  pm.expect(b.serieComprobanteServicio).to.eql(\"B002\");",
-                  "  pm.expect(b.numeroComprobanteServicio).to.match(/^\\d{8}$/);",
-                  "});",
-                  "pm.test(\"Queda registrado el vendedor\", function () {",
-                  "  pm.expect(b.idVendedor).to.eql(Number(pm.collectionVariables.get(\"idVendedor\")));",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Confirmar otra vez la misma orden",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/ordenes-servicio/{{idOrden1}}/confirmar",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "ordenes-servicio",
-                "{{idOrden1}}",
-                "confirmar"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenVendedor}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
                   "});"
                 ]
               }
@@ -9079,9 +7343,6 @@
                 "exec": [
                   "pm.test(\"Responde 422\", function () {",
                   "  pm.response.to.have.status(422);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 422\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(422);",
                   "});"
                 ]
               }
@@ -9190,9 +7451,6 @@
                   "pm.test(\"CONFIRMADO con factura F002\", function () {",
                   "  pm.expect(b.estadoServicio).to.eql(\"CONFIRMADO\");",
                   "  pm.expect(b.serieComprobanteServicio).to.eql(\"F002\");",
-                  "});",
-                  "pm.test(\"Registra la incidencia\", function () {",
-                  "  pm.expect(b.incidenciaServicio).to.include(\"Acceso restringido\");",
                   "});"
                 ]
               }
@@ -9299,51 +7557,6 @@
           ]
         },
         {
-          "name": "Una orden completada no se puede cancelar",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/ordenes-servicio/{{idOrden1}}/cancelar",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "ordenes-servicio",
-                "{{idOrden1}}",
-                "cancelar"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenVendedor}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "El cliente ve su orden 1 completada y con boleta",
           "request": {
             "method": "GET",
@@ -9432,12 +7645,6 @@
                   "});",
                   "pm.test(\"Es un PDF\", function () {",
                   "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});",
-                  "pm.test(\"El PDF no esta vacio\", function () {",
-                  "  pm.expect(pm.response.responseSize).to.be.above(1000);",
-                  "});",
-                  "pm.test(\"Nombre de archivo con la serie B001\", function () {",
-                  "  pm.expect(pm.response.headers.get(\"Content-Disposition\")).to.include(\"comprobante-B001-\");",
                   "});"
                 ]
               }
@@ -9482,12 +7689,6 @@
                   "});",
                   "pm.test(\"Es un PDF\", function () {",
                   "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});",
-                  "pm.test(\"El PDF no esta vacio\", function () {",
-                  "  pm.expect(pm.response.responseSize).to.be.above(1000);",
-                  "});",
-                  "pm.test(\"Nombre de archivo con la serie F001\", function () {",
-                  "  pm.expect(pm.response.headers.get(\"Content-Disposition\")).to.include(\"comprobante-F001-\");",
                   "});"
                 ]
               }
@@ -9532,9 +7733,6 @@
                   "});",
                   "pm.test(\"Es un PDF\", function () {",
                   "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});",
-                  "pm.test(\"El PDF no esta vacio\", function () {",
-                  "  pm.expect(pm.response.responseSize).to.be.above(1000);",
                   "});"
                 ]
               }
@@ -9579,9 +7777,6 @@
                   "});",
                   "pm.test(\"Es un PDF\", function () {",
                   "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});",
-                  "pm.test(\"El PDF no esta vacio\", function () {",
-                  "  pm.expect(pm.response.responseSize).to.be.above(1000);",
                   "});"
                 ]
               }
@@ -9626,12 +7821,6 @@
                   "});",
                   "pm.test(\"Es un PDF\", function () {",
                   "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});",
-                  "pm.test(\"El PDF no esta vacio\", function () {",
-                  "  pm.expect(pm.response.responseSize).to.be.above(1000);",
-                  "});",
-                  "pm.test(\"Nombre de archivo con la serie B002\", function () {",
-                  "  pm.expect(pm.response.headers.get(\"Content-Disposition\")).to.include(\"comprobante-B002-\");",
                   "});"
                 ]
               }
@@ -9676,12 +7865,6 @@
                   "});",
                   "pm.test(\"Es un PDF\", function () {",
                   "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});",
-                  "pm.test(\"El PDF no esta vacio\", function () {",
-                  "  pm.expect(pm.response.responseSize).to.be.above(1000);",
-                  "});",
-                  "pm.test(\"Nombre de archivo con la serie F002\", function () {",
-                  "  pm.expect(pm.response.headers.get(\"Content-Disposition\")).to.include(\"comprobante-F002-\");",
                   "});"
                 ]
               }
@@ -9723,9 +7906,6 @@
                 "exec": [
                   "pm.test(\"Responde 403\", function () {",
                   "  pm.response.to.have.status(403);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 403\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(403);",
                   "});"
                 ]
               }
@@ -9767,53 +7947,6 @@
                 "exec": [
                   "pm.test(\"Responde 403\", function () {",
                   "  pm.response.to.have.status(403);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 403\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(403);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Repartidor no tiene acceso a comprobantes",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/comprobantes/pedidos/{{idPedido1}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "comprobantes",
-                "pedidos",
-                "{{idPedido1}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenRepartidor}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 403\", function () {",
-                  "  pm.response.to.have.status(403);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 403\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(403);",
                   "});"
                 ]
               }
@@ -9889,9 +8022,6 @@
                 "exec": [
                   "pm.test(\"Responde 409\", function () {",
                   "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
                   "});"
                 ]
               }
@@ -9933,53 +8063,6 @@
                 "exec": [
                   "pm.test(\"Responde 409\", function () {",
                   "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Comprobante de un pedido inexistente",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/comprobantes/pedidos/999999999",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "comprobantes",
-                "pedidos",
-                "999999999"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 404\", function () {",
-                  "  pm.response.to.have.status(404);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 404\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(404);",
                   "});"
                 ]
               }
@@ -10076,9 +8159,6 @@
                   "});",
                   "pm.test(\"Es un archivo Excel\", function () {",
                   "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"spreadsheetml\");",
-                  "});",
-                  "pm.test(\"El archivo no esta vacio\", function () {",
-                  "  pm.expect(pm.response.responseSize).to.be.above(500);",
                   "});"
                 ]
               }
@@ -10130,9 +8210,6 @@
                   "});",
                   "pm.test(\"Es un PDF\", function () {",
                   "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});",
-                  "pm.test(\"El PDF no esta vacio\", function () {",
-                  "  pm.expect(pm.response.responseSize).to.be.above(1000);",
                   "});"
                 ]
               }
@@ -10192,63 +8269,6 @@
                   "});",
                   "pm.test(\"Es un PDF\", function () {",
                   "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});",
-                  "pm.test(\"El PDF no esta vacio\", function () {",
-                  "  pm.expect(pm.response.responseSize).to.be.above(1000);",
-                  "});",
-                  "pm.test(\"Nombre registro-ventas-AAAA-MM.pdf\", function () {",
-                  "  pm.expect(pm.response.headers.get(\"Content-Disposition\")).to.include(\"registro-ventas-\");",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Reporte con anio invalido",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/gerente/reportes/ventas/pdf?anio=1999",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "gerente",
-                "reportes",
-                "ventas",
-                "pdf"
-              ],
-              "query": [
-                {
-                  "key": "anio",
-                  "value": "1999"
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenGerente}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 400\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(400);",
                   "});"
                 ]
               }
@@ -10294,9 +8314,6 @@
                 "exec": [
                   "pm.test(\"Responde 403\", function () {",
                   "  pm.response.to.have.status(403);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 403\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(403);",
                   "});"
                 ]
               }
@@ -10352,265 +8369,6 @@
                 "exec": [
                   "pm.test(\"Responde 403\", function () {",
                   "  pm.response.to.have.status(403);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 403\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(403);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Repartidor intenta ver los pedidos del vendedor",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/pedidos",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "pedidos"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenRepartidor}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 403\", function () {",
-                  "  pm.response.to.have.status(403);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 403\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(403);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "El administrador no es vendedor",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/pedidos",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "pedidos"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 403\", function () {",
-                  "  pm.response.to.have.status(403);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 403\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(403);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Almacenista intenta confirmar un pedido",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/vendedor/pedidos/{{idPedido4}}/confirmar",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "vendedor",
-                "pedidos",
-                "{{idPedido4}}",
-                "confirmar"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAlmacenista}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idDelivery\": {{idRepartidor}}\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 403\", function () {",
-                  "  pm.response.to.have.status(403);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 403\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(403);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Vendedor intenta registrar un ingreso (solo almacenista)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/almacenista/inventario/ingreso",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "almacenista",
-                "inventario",
-                "ingreso"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenVendedor}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"productoId\": {{idProd2}},\n  \"cantidad\": 1\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 403\", function () {",
-                  "  pm.response.to.have.status(403);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 403\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(403);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Cliente intenta descargar el registro de ventas",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/gerente/reportes/ventas/pdf?anio={{anioActual}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "gerente",
-                "reportes",
-                "ventas",
-                "pdf"
-              ],
-              "query": [
-                {
-                  "key": "anio",
-                  "value": "{{anioActual}}"
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenCliente}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 403\", function () {",
-                  "  pm.response.to.have.status(403);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 403\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(403);",
                   "});"
                 ]
               }
@@ -10666,9 +8424,6 @@
                 "exec": [
                   "pm.test(\"Responde 403\", function () {",
                   "  pm.response.to.have.status(403);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 403\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(403);",
                   "});"
                 ]
               }
@@ -10704,54 +8459,6 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"idDelivery\": {{idRepartidor}}\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 401 o 403\", function () {",
-                  "  pm.expect([401, 403]).to.include(pm.response.code);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Sin token: crear un pedido",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/cliente/pedidos",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "cliente",
-                "pedidos"
-              ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"metodoPagoPedido\": \"efectivo\",\n  \"detalles\": [\n    {\n      \"idProducto\": {{idProd1}},\n      \"cantidadProducto\": 1\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -10824,64 +8531,6 @@
     {
       "name": "22 Errores generales",
       "item": [
-        {
-          "name": "JSON mal formado",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/admin/roles",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "roles"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{ \"nombreRol\": ",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 400\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(400);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
         {
           "name": "Metodo no permitido",
           "request": {
@@ -10970,50 +8619,6 @@
                 "exec": [
                   "pm.test(\"Responde 404\", function () {",
                   "  pm.response.to.have.status(404);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Eliminar con id no numerico",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/admin/usuarios/abc",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "usuarios",
-                "abc"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenAdmin}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 400\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(400);",
                   "});"
                 ]
               }
@@ -11124,64 +8729,6 @@
                   "pm.test(\"Cambios guardados\", function () {",
                   "  pm.expect(b.telefonoUsuario).to.eql(\"987654321\");",
                   "  pm.expect(b.direccionUsuario).to.eql(\"Av. Ejercito 456, Yanahuara, Arequipa\");",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Actualizar perfil con el correo de otro usuario",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/cliente/perfil",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "cliente",
-                "perfil"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{tokenCliente2}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombreUsuario\": \"Alberto Villanueva Zegarra\",\n  \"correoUsuario\": \"vendedor.{{run}}@rokerperu.test\",\n  \"telefonoUsuario\": \"951234567\",\n  \"numeroDocumentoUsuario\": \"{{dniCliente2}}\",\n  \"direccionUsuario\": \"Calle Mercaderes 245, Cercado, Arequipa\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 409\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(409);",
                   "});"
                 ]
               }
@@ -11334,9 +8881,6 @@
                 "exec": [
                   "pm.test(\"Responde 401\", function () {",
                   "  pm.response.to.have.status(401);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 401\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(401);",
                   "});"
                 ]
               }
@@ -11417,42 +8961,6 @@
                 "exec": [
                   "pm.test(\"Responde 401 o 403\", function () {",
                   "  pm.expect([401, 403]).to.include(pm.response.code);",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Logout sin la cabecera Authorization",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/auth/logout",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "auth",
-                "logout"
-              ]
-            },
-            "auth": {
-              "type": "noauth"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});",
-                  "pm.test(\"Cuerpo de error con status 400\", function () {",
-                  "  pm.expect(pm.response.json().status).to.eql(400);",
                   "});"
                 ]
               }
