@@ -104,7 +104,7 @@ set "CATALINA_OPTS=%CATALINA_OPTS% -Xms512m -Xmx2048m"
 **Importante:**
 
 - Verificar que `JAVA_HOME` corresponda a la ubicación real del JDK instalado.
-- Reemplazar `DB_PASSWORD` por la contraseña correspondiente al usuario de PostgreSQL.
+- Reemplazar `ROKER_DB_PASSWORD` por la contraseña correspondiente al usuario de PostgreSQL.
 - `JWT_SECRET`: clave secreta utilizada para la generación y validación de tokens JWT.
 - `MAIL_USERNAME`: dirección de Gmail desde la cual el sistema enviará los correos con comprobantes.
 - `MAIL_PASSWORD`: contraseña de aplicación de 16 caracteres generada desde la cuenta de Google con la verificación en 2 pasos activada. La contraseña habitual de Gmail no funciona.
