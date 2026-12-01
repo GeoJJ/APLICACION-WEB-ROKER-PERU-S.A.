@@ -11,10 +11,12 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 
+/** Agrupa las solicitudes y respuestas de órdenes de servicio. */
 public final class OrdenServicioDTO {
     private OrdenServicioDTO() {
     }
 
+    /** Datos que envía el cliente para solicitar un servicio. */
     public record RequestCliente(
             @NotNull(message = "El ID del servicio es obligatorio")
             Long idServicio,
@@ -35,6 +37,7 @@ public final class OrdenServicioDTO {
             @Size(max = 3000, message = "El detalle no puede superar los 3000 caracteres")
             String detalleSolicitudServicio
     ) {
+        /** Normaliza los datos de la solicitud del cliente. */
         public RequestCliente {
             metodoPagoServicio = metodoPagoServicio != null ? metodoPagoServicio.trim().toUpperCase() : null;
             direccionServicio = direccionServicio != null ? direccionServicio.trim() : null;
@@ -42,12 +45,14 @@ public final class OrdenServicioDTO {
                     ? null : detalleSolicitudServicio.trim();
         }
 
+        /** Construye una orden con el servicio y el cliente indicados. */
         public OrdenesServicio toEntity(Servicio servicio, Usuario cliente) {
             OrdenesServicio orden = new OrdenesServicio();
             applyTo(orden, servicio, cliente, null, null);
             return orden;
         }
 
+        /** Aplica los datos de la solicitud y sus asociaciones a la orden. */
         public void applyTo(OrdenesServicio orden, Servicio servicio, Usuario cliente, Usuario vendedor, Usuario auxiliar) {
             orden.setServicio(servicio);
             orden.setCliente(cliente);
@@ -61,17 +66,20 @@ public final class OrdenServicioDTO {
         }
     }
 
+    /** Datos que usa el vendedor para gestionar una orden. */
     public record RequestGestionVendedor(
             @NotBlank(message = "El estado es obligatorio")
             String nuevoEstado,
 
             String incidenciaServicio
     ) {
+        /** Normaliza los datos de gestión del vendedor. */
         public RequestGestionVendedor {
             nuevoEstado = nuevoEstado != null ? nuevoEstado.trim().toUpperCase() : null;
             incidenciaServicio = incidenciaServicio != null ? incidenciaServicio.trim() : null;
         }
 
+        /** Aplica los datos de gestión a la orden. */
         public void applyTo(OrdenesServicio orden) {
             orden.setEstadoServicio(this.nuevoEstado);
             if (this.incidenciaServicio != null && !this.incidenciaServicio.isBlank()) {
@@ -80,6 +88,7 @@ public final class OrdenServicioDTO {
         }
     }
 
+    /** Información de la orden que se devuelve al cliente. */
     public record ResponseCliente(
             Long idOrdenServicio,
             String codigoOrdenServicio,
@@ -98,6 +107,7 @@ public final class OrdenServicioDTO {
             String direccionServicio,
             String detalleSolicitudServicio
     ) {
+        /** Convierte la entidad en la respuesta del cliente. */
         public static ResponseCliente fromEntity(OrdenesServicio o) {
             return new ResponseCliente(
                     o.getIdOrdenServicio(),
@@ -120,6 +130,7 @@ public final class OrdenServicioDTO {
         }
     }
 
+    /** Información de la orden para la gestión del vendedor. */
     public record ResponseVendedor(
             Long idOrdenServicio,
             String codigoOrdenServicio,
@@ -143,6 +154,7 @@ public final class OrdenServicioDTO {
             String direccionServicio,
             String detalleSolicitudServicio
     ) {
+        /** Convierte la entidad en la respuesta del vendedor. */
         public static ResponseVendedor fromEntity(OrdenesServicio o) {
             // Manejo seguro por si cantidadPersonalServicio viene como String "3" o "3 personas"
             int requeridos = 0;
