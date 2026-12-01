@@ -28,6 +28,7 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/** Gestiona los pedidos de productos desde su registro hasta la entrega. */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -43,6 +44,13 @@ public class PedidoService {
     private final ComprobantePdfService comprobantePdfService;
 
     // Crear un nuevo pedido del cliente
+    /**
+     * Registra un pedido pendiente y comprueba la disponibilidad de los productos.
+     * @param dto datos de compra
+     * @param idCliente identificador del cliente
+     * @return pedido registrado
+     * @throws StockInsuficienteException si un producto no tiene unidades suficientes
+     */
     @Transactional
     public PedidoDTO.ResponseCliente crearPedido(PedidoDTO.RequestCliente dto, Long idCliente) {
         Usuario cliente = obtenerUsuario(idCliente);
@@ -87,6 +95,13 @@ public class PedidoService {
     }
 
     // Confirmar pedido, asignar repartidor y completar datos para el vendedor
+    /**
+     * Confirma un pedido pendiente, asigna el reparto y lo deja en ruta.
+     * @param idPedido identificador del pedido
+     * @param dto datos de reparto y fechas
+     * @param idVendedorLogueado identificador del vendedor
+     * @return pedido confirmado
+     */
     @Transactional
     public PedidoDTO.ResponseVendedor confirmarYAsignarPedido(Long idPedido, PedidoDTO.RequestAsignacionVendedor dto, Long idVendedorLogueado) {
         // Obtener el pedido
@@ -158,6 +173,13 @@ public class PedidoService {
     }
 
     // Actualizar estado (Entregado/Cancelado) e incidentes para el repartidor
+    /**
+     * Actualiza un pedido en ruta asignado al repartidor. Para marcarlo como entregado, verifica el código de entrega.
+     * @param idPedido identificador del pedido
+     * @param idRepartidorLogueado identificador del repartidor
+     * @param dto nuevo estado y datos de la entrega
+     * @return pedido actualizado
+     */
     @Transactional
     public PedidoDTO.ResponseRepartidor actualizarEstadoRepartidor(Long idPedido, Long idRepartidorLogueado, PedidoDTO.RequestActualizacionRepartidor dto) {
         // Validar que el pedido esté asignado a ESTE repartidor
@@ -240,6 +262,11 @@ public class PedidoService {
     }
 
     // Consultas segun rol
+    /**
+     * Consulta los pedidos asociados al cliente indicado.
+     * @param idCliente identificador del cliente
+     * @return pedidos del cliente en el formato de consulta del portal
+     */
     @Transactional(readOnly = true)
     public List<PedidoDTO.ResponseCliente> listarMisPedidos(Long idCliente) {
         return pedidosRepository.findByCliente_IdUsuarioOrderByFechaPedidoDesc(idCliente)
@@ -248,6 +275,7 @@ public class PedidoService {
                 .toList();
     }
 
+    /** Consulta el historial de pedidos finalizados del repartidor. */
     @Transactional(readOnly = true)
     public List<PedidoDTO.ResponseRepartidor> listarHistorialRepartidor(Long idRepartidor) {
         List<String> estadosFinales = List.of("ENTREGADO", "CANCELADO");
@@ -257,6 +285,7 @@ public class PedidoService {
                 .toList();
     }
 
+    /** Consulta los pedidos pendientes de gestión. */
     @Transactional(readOnly = true)
     public List<PedidoDTO.ResponseVendedor> listarPedidosParaGestionar() {
         // El vendedor ve todos los pedidos pendientes para procesarlos
@@ -266,6 +295,7 @@ public class PedidoService {
                 .toList();
     }
 
+    /** Consulta las ventas asociadas al vendedor indicado. */
     @Transactional(readOnly = true)
     public List<PedidoDTO.ResponseVendedor> listarVentasDelVendedor(Long idVendedor) {
         return pedidosRepository.findByVendedor_IdUsuarioOrderByFechaPedidoDesc(idVendedor)
@@ -274,6 +304,7 @@ public class PedidoService {
                 .toList();
     }
 
+    /** Consulta los pedidos activos asignados al repartidor. */
     @Transactional(readOnly = true)
     public List<PedidoDTO.ResponseRepartidor> listarPedidosAsignados(Long idRepartidor) {
         // El repartidor solo ve los pedidos que están en ruta o pendientes de entrega y que son suyos
@@ -284,6 +315,7 @@ public class PedidoService {
                 .toList();
     }
 
+    /** Consulta el registro de ventas y permite limitarlo a un vendedor. */
     @Transactional(readOnly = true)
     public List<PedidoDTO.ResponseVendedor> listarTodasLasVentas(Long idVendedor) {
         List<Pedidos> base = (idVendedor != null)
@@ -302,6 +334,7 @@ public class PedidoService {
                 .toList();
     }
 
+    /** Actualiza la asignación y la programación de un pedido existente. */
     @Transactional
     public PedidoDTO.ResponseVendedor editarPedidoConfirmado(
             Long idPedido,
@@ -342,6 +375,7 @@ public class PedidoService {
 
     // Registrar venta presencial en mostrador (sin repartidor, pasa directo a ENTREGADO con boleta).
     // El cliente NO es un usuario: solo se guarda su DNI en clientes_presenciales.
+    /** Registra una venta de mostrador como entregada. */
     @Transactional
     public PedidoDTO.ResponseVendedor registrarVentaPresencial(
             PedidoDTO.RequestPresencial dto,

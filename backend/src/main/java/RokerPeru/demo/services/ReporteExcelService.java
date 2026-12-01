@@ -41,9 +41,14 @@ public class ReporteExcelService {
     @Value("${empresa.razon-social}")
     private String razonSocial;
 
+    /** Contiene el nombre y los bytes del archivo Excel. */
     public record ReporteExcel(String nombreArchivo, byte[] contenido) {
     }
 
+    /**
+     * Exporta el inventario en un archivo Excel.
+     * @return nombre y contenido del archivo
+     */
     @Transactional(readOnly = true)
     public ReporteExcel generarReporteInventarioExcel() {
         List<Producto> productos = productoRepository.findAllParaInventario();

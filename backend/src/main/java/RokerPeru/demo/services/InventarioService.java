@@ -16,6 +16,7 @@ import RokerPeru.demo.exception.RecursoNoEncontradoException;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/** Registra movimientos de inventario y permite consultar existencias y alertas. */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -25,16 +26,27 @@ public class InventarioService {
     private final ProductoRepository productoRepository;
     private final MovimientosProductoRepository movimientoRepository;
 
+    /**
+     * Registra un ingreso de unidades y actualiza las existencias del producto.
+     * @param request datos del movimiento
+     * @return movimiento registrado
+     */
     @Transactional
     public MovimientoDTO.Response registrarIngreso(MovimientoDTO.Request request) {
         return procesarMovimiento(request, "INGRESO");
     }
 
+    /** Registra una salida de inventario y descuenta las unidades del producto. */
     @Transactional
     public MovimientoDTO.Response registrarSalida(MovimientoDTO.Request request) {
         return procesarMovimiento(request, "SALIDA");
     }
 
+    /**
+     * Registra una corrección de las existencias del producto.
+     * @param request datos del ajuste
+     * @return movimiento registrado
+     */
     @Transactional
     public MovimientoDTO.Response registrarAjuste(MovimientoDTO.Request request) {
         return procesarMovimiento(request, "AJUSTE");
@@ -72,17 +84,24 @@ public class InventarioService {
         return MovimientoDTO.Response.fromEntity(movimiento, nuevoStock, tipo + " registrado exitosamente");
     }
 
+    /**
+     * Consulta las existencias registradas para un producto.
+     * @param idProducto identificador del producto
+     * @return cantidad de unidades en stock
+     */
     public Integer consultarStock(Long idProducto) {
         return productoRepository.consultarStockPorId(idProducto)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Producto", idProducto));
     }
 
+    /** Devuelve el historial de movimientos de inventario. */
     public List<MovimientoDTO.Response> listarMovimientos() {
         return movimientoRepository.findAllByOrderByFechaMovimientoProductoDesc().stream()
                 .map(m -> MovimientoDTO.Response.fromEntity(m, m.getProducto().getStockProducto(), "Historial listado"))
                 .toList();
     }
 
+    /** Consulta las alertas de existencias del inventario. */
     public List<MovimientoDTO.AlertaStockResponse> consultarAlertasStock() {
         // La consulta vive en ProductoRepository (devuelve productos); el DTO calcula la urgencia
         return productoRepository.findProductosConBajoStock().stream()

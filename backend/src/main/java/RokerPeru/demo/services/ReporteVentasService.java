@@ -49,8 +49,10 @@ public class ReporteVentasService {
     private static final String[] MESES = {"Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio",
             "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"};
 
+    /** Indica si el reporte incluye ventas de productos, de servicios o de ambos. */
     public enum Alcance {TODOS, PRODUCTOS, SERVICIOS}
 
+    /** Contiene el nombre y los bytes del reporte PDF. */
     public record ReportePdf(String nombreArchivo, byte[] contenido) {
     }
 
@@ -73,6 +75,13 @@ public class ReporteVentasService {
 
     private byte[] logoBytes;
 
+    /**
+     * Genera el registro de ventas en PDF para el periodo y alcance indicados.
+     * @param anio año del reporte
+     * @param mes mes del reporte o {@code null} para el año completo
+     * @param alcance filtro de productos, servicios o ambos
+     * @return nombre y contenido del PDF
+     */
     @Transactional(readOnly = true)
     public ReportePdf generar(int anio, Integer mes, Alcance alcance) {
         if (anio < 2000 || anio > LocalDate.now().getYear() + 1) {

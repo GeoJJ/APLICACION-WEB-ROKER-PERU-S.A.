@@ -63,7 +63,7 @@ public class ComprobantePdfService {
     @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'GERENTE_GENERAL') " +
             "|| (hasRole('VENDEDOR') && @pedidosRepository.findById(#idPedido).orElse(null)?.vendedor?.idUsuario == principal.idUsuario) " +
             "|| (hasRole('CLIENTE') && @pedidosRepository.findById(#idPedido).orElse(null)?.cliente?.idUsuario == principal.idUsuario)")
-    public ComprobantePdf generarDePedido(Long idPedido) { // <-- Ya no necesitas pasar el 'Usuario solicitante' como parámetro
+    public ComprobantePdf generarDePedido(Long idPedido) {
         Pedidos pedido = pedidosRepository.findById(idPedido)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Pedido", idPedido));
 
@@ -103,7 +103,7 @@ public class ComprobantePdfService {
     // ADMIN, GERENTE y VENDEDOR entran directo. CLIENTE solo si es su orden.
     @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'GERENTE_GENERAL', 'VENDEDOR') " +
             "|| (hasRole('CLIENTE') && @ordenesServicioRepository.findById(#idOrden).orElse(null)?.cliente?.idUsuario == principal.idUsuario)")
-    public ComprobantePdf generarDeOrdenServicio(Long idOrden) { // <-- Tampoco necesitas el 'Usuario solicitante' aquí
+    public ComprobantePdf generarDeOrdenServicio(Long idOrden) {
         OrdenesServicio orden = ordenesRepository.findById(idOrden)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Orden de servicio", idOrden));
 

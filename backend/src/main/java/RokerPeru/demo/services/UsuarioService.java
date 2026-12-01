@@ -16,6 +16,7 @@ import RokerPeru.demo.exception.ConflictoException;
 
 import java.util.List;
 
+/** Gestiona las cuentas, su estado y los datos de perfil. */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -25,6 +26,7 @@ public class UsuarioService {
     private final UsuarioRepository usuarioRepository;
     private final RolService rolService; //
 
+    /** Registra una cuenta con los datos y el rol solicitados. */
     @Transactional
     public UsuarioDTO.Response crearUsuario(UsuarioDTO.Request dto) {
         if (dto.passwordUsuario() == null || dto.passwordUsuario().isBlank()) {
@@ -42,6 +44,7 @@ public class UsuarioService {
         return UsuarioDTO.Response.fromEntity(guardado);
     }
 
+    /** Consulta las cuentas registradas para su gestión administrativa. */
     @Transactional(readOnly = true)
     public List<UsuarioDTO.Response> listarUsuarios() {
         return usuarioRepository.findAllByOrderByNombreUsuarioAsc().stream()
@@ -49,6 +52,7 @@ public class UsuarioService {
                 .toList();
     }
 
+    /** Busca cuentas que coinciden con el texto indicado. */
     @Transactional(readOnly = true)
     public List<UsuarioDTO.Response> buscarUsuario(String texto) {
         return usuarioRepository.buscarUsuario(texto.trim())
@@ -57,6 +61,7 @@ public class UsuarioService {
                 .toList();
     }
 
+    /** Actualiza los datos de una cuenta existente. */
     @Transactional
     public UsuarioDTO.Response actualizarUsuario(Long id, UsuarioDTO.Request dto) {
         Usuario usuario = obtenerUsuario(id);
@@ -73,6 +78,10 @@ public class UsuarioService {
         return UsuarioDTO.Response.fromEntity(usuario);
     }
 
+    /**
+     * Desactiva la cuenta, invalida sus sesiones y conserva el historial de operaciones.
+     * @param id identificador del usuario
+     */
     @Transactional
     public void eliminarUsuario(Long id) {
         Usuario usuario = obtenerUsuario(id);
@@ -84,6 +93,7 @@ public class UsuarioService {
         RegistroOperacion.infoConfirmada(log, "Usuario desactivado: id={}", id);
     }
 
+    /** Consulta las cuentas activas con rol de repartidor. */
     @Transactional(readOnly = true)
     public List<UsuarioDTO.Response> listarRepartidoresDisponibles() {
         // Llamamos al método del repositorio que acabamos de crear
@@ -94,6 +104,7 @@ public class UsuarioService {
                 .toList();
     }
 
+    /** Vuelve a habilitar una cuenta desactivada. */
     @Transactional
     public void reactivarUsuario(Long id) {
         Usuario usuario = obtenerUsuario(id);
@@ -132,12 +143,14 @@ public class UsuarioService {
                 });
     }
 
+    /** Consulta los datos de perfil del usuario indicado. */
     @Transactional(readOnly = true)
     public UsuarioDTO.PerfilResponse obtenerPerfil(Long idUsuario) {
         Usuario usuario = obtenerUsuario(idUsuario);
         return UsuarioDTO.PerfilResponse.fromEntity(usuario);
     }
 
+    /** Actualiza los datos de perfil del usuario indicado. */
     @Transactional
     public UsuarioDTO.PerfilResponse actualizarPerfil(Long idUsuario, UsuarioDTO.PerfilRequest dto) {
         Usuario usuario = obtenerUsuario(idUsuario);
