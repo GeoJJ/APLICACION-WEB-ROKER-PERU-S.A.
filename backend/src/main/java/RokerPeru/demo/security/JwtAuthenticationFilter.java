@@ -17,6 +17,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+/** Valida el token de sesión y establece la identidad y los permisos del usuario antes de evaluar el acceso. */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
@@ -25,11 +26,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
 
+    /** Crea el filtro con el servicio de tokens y el servicio de consulta de usuarios. */
     public JwtAuthenticationFilter(JwtService jwtService, UserDetailsService userDetailsService) {
         this.jwtService = jwtService;
         this.userDetailsService = userDetailsService;
     }
 
+    /** Valida el token de la solicitud y establece la identidad autenticada antes de continuar la cadena. */
     @Override
     protected void doFilterInternal(
             @NonNull HttpServletRequest request,
@@ -37,27 +40,22 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             @NonNull FilterChain filterChain
     ) throws ServletException, IOException {
 
-        // 1. Obtener la cabecera "Authorization" donde Axios enviará el token
         final String authHeader = request.getHeader("Authorization");
         final String jwt;
 
-        // 2. Si no hay cabecera o no empieza con "Bearer ", ignoramos el token y seguimos (ej. al hacer login)
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
         }
 
-        // 3. Extraemos el token puro (cortamos los primeros 7 caracteres de "Bearer ")
         jwt = authHeader.substring(7);
 
-        // 4. Si el token no tiene exactamente 2 puntos, no es un JWT: lo ignoramos
         if (jwt.chars().filter(c -> c == '.').count() != 2) {
             logger.warn("Token ignorado: formato JWT inválido");
             filterChain.doFilter(request, response);
             return;
         }
 
-        // 5. Validamos y autenticamos (isTokenValid también comprueba que la sesión no se haya cerrado);
         //    si algo falla, la petición sigue sin autenticar
         try {
             final String userEmail = jwtService.extractUsername(jwt);
@@ -80,7 +78,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             SecurityContextHolder.clearContext();
         }
 
-        // 6. Permitimos que la petición continúe su viaje hacia el Controlador
         filterChain.doFilter(request, response);
     }
 }
