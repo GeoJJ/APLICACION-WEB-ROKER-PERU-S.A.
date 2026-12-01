@@ -24,18 +24,21 @@ public class VendedorOrdenServicioController {
     private final OrdenServicioService ordenServicioService;
 
     // GET /vendedor/ordenes-servicio
+    /** Lista las órdenes de servicio para su gestión. */
     @GetMapping
     public ResponseEntity<List<OrdenServicioDTO.ResponseVendedor>> listarOrdenesServicioVendedor() {
         return ResponseEntity.ok(ordenServicioService.listarOrdenesServicioVendedor());
     }
 
     // GET /vendedor/ordenes-servicio/{idOrden}
+    /** Consulta una orden por su identificador. */
     @GetMapping("/{idOrden}")
     public ResponseEntity<OrdenServicioDTO.ResponseVendedor> buscarOrdenServicioVendedor(@PathVariable Long idOrden) {
         return ResponseEntity.ok(ordenServicioService.buscarOrdenServicioVendedor(idOrden));
     }
 
     // PUT /vendedor/ordenes-servicio/{idOrden}/confirmar?incidencia=...
+    /** Confirma la orden de servicio indicada. */
     @PutMapping("/{idOrden}/confirmar")
     public ResponseEntity<OrdenServicioDTO.ResponseVendedor> confirmarOrdenServicio(
             @PathVariable Long idOrden,
@@ -47,6 +50,7 @@ public class VendedorOrdenServicioController {
     }
 
     // PUT /vendedor/ordenes-servicio/{idOrden}/completar?incidencia=...
+    /** Marca como completada la orden indicada. */
     @PutMapping("/{idOrden}/completar")
     public ResponseEntity<OrdenServicioDTO.ResponseVendedor> completarOrdenServicio(
             @PathVariable Long idOrden,
@@ -57,6 +61,7 @@ public class VendedorOrdenServicioController {
     }
 
     // PUT /vendedor/ordenes-servicio/{idOrden}/cancelar?incidencia=...
+    /** Cancela la orden de servicio indicada. */
     @PutMapping("/{idOrden}/cancelar")
     public ResponseEntity<OrdenServicioDTO.ResponseVendedor> cancelarOrdenServicio(
             @PathVariable Long idOrden,
