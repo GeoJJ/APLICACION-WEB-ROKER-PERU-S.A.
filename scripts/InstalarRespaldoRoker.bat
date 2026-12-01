@@ -30,8 +30,11 @@ echo $PASS_FILE  = Join-Path $BACKUP_DIR "pg_pass.txt"
 echo $FECHA      = Get-Date -Format "yyyy-MM-dd_HHmm"
 echo.
 echo # Autodetectar pg_dump.exe en cualquier version de PostgreSQL
-echo $PG_DUMP = ^(Get-ChildItem "C:\Program Files\PostgreSQL\*\bin\pg_dump.exe" -ErrorAction SilentlyContinue ^| Sort-Object FullName -Descending ^| Select-Object -First 1^).FullName
-echo if ^(-not $PG_DUMP^) { Write-Error "No se encontro pg_dump.exe en C:\Program Files\PostgreSQL"; exit 1 }
+echo $svc = Get-CimInstance Win32_Service ^| Where-Object Name -like "postgresql*" ^| Select-Object -First 1
+echo if ^($svc^) { $PG_DUMP = Join-Path ^(Split-Path -Parent $svc.PathName.Split^([char]34^)[1]^) "pg_dump.exe" }
+echo if ^(-not $PG_DUMP -or -not ^(Test-Path $PG_DUMP^)^) { $PG_DUMP = ^(Get-Command pg_dump.exe -ErrorAction SilentlyContinue^).Source }
+echo if ^(-not $PG_DUMP^) { Write-Error "No se encontro pg_dump.exe"; exit 1 }
+
 echo.
 echo New-Item -ItemType Directory -Path $BACKUP_DIR -Force ^| Out-Null
 echo $sec = Get-Content $PASS_FILE ^| ConvertTo-SecureString
