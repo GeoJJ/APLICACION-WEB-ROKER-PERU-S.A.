@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Backend de Roker Perú</title></head>
+<body>
+<p>El frontend React llama a la API REST de Spring Boot. Los controladores
+reciben las solicitudes, los servicios aplican las reglas de negocio y los
+repositorios guardan o consultan los datos en PostgreSQL.</p>
+<h1>Flujos principales</h1>
+<ul>
+  <li><strong>Sesión.</strong> {@link RokerPeru.demo.controller.AuthController}
+  delega el inicio de sesión a {@link RokerPeru.demo.services.AuthService}.
+  En las siguientes solicitudes, {@link RokerPeru.demo.security.JwtAuthenticationFilter}
+  valida el token y {@link RokerPeru.demo.config.SecurityConfig} define los permisos por ruta.</li>
+  <li><strong>Pedido.</strong> {@link RokerPeru.demo.controller.ClientePedidoController}
+  recibe la compra. {@link RokerPeru.demo.services.PedidoService} registra el pedido
+  mediante {@link RokerPeru.demo.repository.PedidosRepository}. El vendedor confirma
+  y asigna el reparto desde {@link RokerPeru.demo.controller.VendedorPedidoController}.
+  El repartidor registra la entrega desde {@link RokerPeru.demo.controller.RepartidorPedidoController}
+  con el código de verificación.</li>
+  <li><strong>Servicios.</strong> {@link RokerPeru.demo.controller.ClienteOrdenServicioController}
+  recibe la solicitud. {@link RokerPeru.demo.services.OrdenServicioService} gestiona su
+  confirmación y finalización.</li>
+  <li><strong>Reportes.</strong> {@link RokerPeru.demo.controller.GerenteReporteController}
+  ofrece descargas de inventario en Excel y del registro de ventas en PDF.</li>
+</ul>
+</body>
+</html>
