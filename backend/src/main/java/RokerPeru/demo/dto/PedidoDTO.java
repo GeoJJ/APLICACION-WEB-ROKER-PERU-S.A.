@@ -11,11 +11,12 @@ import jakarta.validation.constraints.Pattern;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/** Agrupa las solicitudes y respuestas de compra, venta presencial y reparto. */
 public final class PedidoDTO {
     private PedidoDTO() {
     }
 
-    // Solo para que el CLIENTE cree el pedido
+    /** Datos que envía el cliente para registrar un pedido. */
     public record RequestCliente(
             @NotBlank(message = "El método de pago es obligatorio")
             String metodoPagoPedido,
@@ -23,16 +24,19 @@ public final class PedidoDTO {
             @Valid
             List<DetallePedidoDTO.Request> detalles
     ) {
+        /** Normaliza los datos de la solicitud de compra. */
         public RequestCliente {
             metodoPagoPedido = metodoPagoPedido != null ? metodoPagoPedido.trim().toUpperCase() : null;
         }
 
+        /** Crea la entidad de pedido asociada al cliente. */
         public Pedidos toEntity(Usuario cliente) {
             Pedidos pedido = new Pedidos();
             applyTo(pedido, cliente, null, null);
             return pedido;
         }
 
+        /** Aplica a la entidad de pedido los datos de esta solicitud. */
         public void applyTo(Pedidos pedido, Usuario cliente, Usuario vendedor, Usuario delivery) {
             pedido.setCliente(cliente);
             if (vendedor != null) pedido.setVendedor(vendedor);
@@ -42,7 +46,7 @@ public final class PedidoDTO {
         }
     }
 
-    // Venta PRESENCIAL en mostrador: solo se pide el DNI del cliente (no nombre ni dirección)
+    /** Datos para registrar una venta en mostrador e identificar al cliente por su DNI. */
     public record RequestPresencial(
             @NotBlank(message = "El DNI del cliente es obligatorio")
             @Pattern(regexp = "\\d{8}", message = "El DNI debe tener exactamente 8 dígitos")
@@ -53,13 +57,14 @@ public final class PedidoDTO {
             @Valid
             List<DetallePedidoDTO.Request> detalles
     ) {
+        /** Normaliza los datos de la venta presencial. */
         public RequestPresencial {
             dniCliente = dniCliente != null ? dniCliente.trim() : null;
             metodoPagoPedido = metodoPagoPedido != null ? metodoPagoPedido.trim().toUpperCase() : null;
         }
     }
 
-    // Para que el VENDEDOR asigne y complete datos
+    /** Datos que usa el vendedor para confirmar el pedido y asignar el reparto. */
     public record RequestAsignacionVendedor(
             @NotNull(message = "El ID del repartidor (delivery) es obligatorio")
             Long idDelivery,
@@ -68,6 +73,7 @@ public final class PedidoDTO {
             LocalDateTime fechaEntregaPedido
     ) {
         // Solo actualiza los campos que el vendedor tiene permiso de modificar
+        /** Aplica a la entidad de pedido los datos de esta solicitud. */
         public void applyTo(Pedidos pedido, Usuario delivery) {
             pedido.setDelivery(delivery);
             if (this.fechaSalidaPedido != null) {
@@ -80,12 +86,19 @@ public final class PedidoDTO {
     }
 
     // Para que el REPARTIDOR actualice estado e incidentes
+    /**
+     * Datos para actualizar un pedido asignado al repartidor.
+     * @param nuevoEstado estado solicitado
+     * @param incidentePedido observación sobre la entrega
+     * @param codigoEntrega código que se verifica al marcar el pedido como entregado
+     */
     public record RequestActualizacionRepartidor(
             @NotBlank(message = "El nuevo estado del pedido es obligatorio")
             String nuevoEstado,
             String incidentePedido,
             String codigoEntrega
     ) {
+        /** Normaliza los datos que envía el repartidor para actualizar el pedido. */
         public RequestActualizacionRepartidor {
             nuevoEstado = nuevoEstado != null
                     ? nuevoEstado.trim().toUpperCase()
@@ -98,6 +111,7 @@ public final class PedidoDTO {
                     : null;
         }
         // Solo actualiza estado e incidentes
+        /** Aplica a la entidad de pedido los datos de esta solicitud. */
         public void applyTo(Pedidos pedido) {
             pedido.setEstadoPedido(this.nuevoEstado);
             if (this.incidentePedido != null && !this.incidentePedido.isBlank()) {
@@ -106,7 +120,7 @@ public final class PedidoDTO {
         }
     }
 
-    // Lo que ve el CLIENTE
+    /** Información del pedido que se devuelve al cliente. */
     public record ResponseCliente(
             Long idPedido,
             String codigoPedido,
@@ -125,6 +139,7 @@ public final class PedidoDTO {
             String nombreDelivery,
             List<DetallePedidoDTO.Response> detalles
     ) {
+        /** Convierte una entidad de pedido en la respuesta correspondiente a este módulo. */
         public static ResponseCliente fromEntity(Pedidos p) {
             return new ResponseCliente(
                     p.getIdPedido(),
@@ -149,7 +164,7 @@ public final class PedidoDTO {
         }
     }
 
-    // Lo que ve el VENDEDOR (TODO)
+    /** Información del pedido para la gestión de ventas y reparto. */
     public record ResponseVendedor(
             Long idPedido,
             String codigoPedido,
@@ -168,6 +183,7 @@ public final class PedidoDTO {
             Long idDelivery, String nombreDelivery,
             List<DetallePedidoDTO.Response> detalles
     ) {
+        /** Convierte una entidad de pedido en la respuesta correspondiente a este módulo. */
         public static ResponseVendedor fromEntity(Pedidos p) {
             return new ResponseVendedor(
                     p.getIdPedido(),
@@ -208,7 +224,7 @@ public final class PedidoDTO {
         return null;
     }
 
-    // Lo que ve el REPARTIDOR (Solo lo esencial)
+    /** Información del pedido necesaria para gestionar la entrega. */
     public record ResponseRepartidor(
             Long idPedido,
             String codigoPedido,
@@ -219,6 +235,7 @@ public final class PedidoDTO {
             String incidentePedido,
             LocalDateTime fechaEntregaPedido
     ) {
+        /** Convierte una entidad de pedido en la respuesta correspondiente a este módulo. */
         public static ResponseRepartidor fromEntity(Pedidos p) {
             return new ResponseRepartidor(
                     p.getIdPedido(),
