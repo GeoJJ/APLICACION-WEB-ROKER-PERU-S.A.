@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
  * Cliente: crea sus pedidos y consulta solo los suyos.
  * TODO: cuando exista el login, idCliente debe salir del usuario autenticado y no de un parámetro.
  */
+/** Permite al cliente registrar pedidos y consultar los que le pertenecen. */
 @RestController
 @RequestMapping("/cliente/pedidos")
 @RequiredArgsConstructor
@@ -28,6 +29,7 @@ public class ClientePedidoController {
     private final PedidoService pedidoService;
 
     // POST /cliente/pedidos
+    /** Registra un pedido nuevo para el cliente. */
     @PostMapping
     public ResponseEntity<PedidoDTO.ResponseCliente> crearPedido(
             @Valid @RequestBody PedidoDTO.RequestCliente dto,
@@ -36,6 +38,7 @@ public class ClientePedidoController {
     }
 
     // GET /cliente/pedidos
+    /** Devuelve los pedidos del cliente autenticado. */
     @GetMapping
     public ResponseEntity<List<PedidoDTO.ResponseCliente>> listarMisPedidos(
             @AuthenticationPrincipal(expression = "idUsuario") Long idCliente) {
