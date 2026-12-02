@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"RokerPeru.demo.config"},{"l":"RokerPeru.demo.controller"},{"l":"RokerPeru.demo.dto"},{"l":"RokerPeru.demo.repository"},{"l":"RokerPeru.demo.security"},{"l":"RokerPeru.demo.services"}];updateSearchResults();

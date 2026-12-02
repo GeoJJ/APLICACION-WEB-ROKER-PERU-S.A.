@@ -84,10 +84,6 @@ En una restauración real: detener la aplicación, crear la base `roker_bd` y ca
 | `Respaldo cancelado: no existe el script` | La ruta de `RESPALDO_SCRIPT` está mal. Usar `/` y el nombre exacto. |
 | El respaldo falla solo desde el backend | El backend no corre con el mismo usuario de Windows que ejecutó el instalador. |
 
-## Qué NO subir a GitHub
-- `.env`
-- `RespaldoBDRoker/` (contiene `pg_pass.txt` y los respaldos)
-
 ## Limitaciones conocidas
 - Los respaldos se guardan en el mismo equipo. Se recomienda mantener una **copia externa** (USB, otro equipo o nube).
 - No hay depuración automática: eliminar a mano los respaldos antiguos para no llenar el disco.
