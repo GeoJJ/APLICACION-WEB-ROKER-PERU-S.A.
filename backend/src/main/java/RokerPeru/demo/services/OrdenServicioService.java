@@ -21,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/** Gestiona el ciclo de las órdenes de servicio solicitadas por los clientes. */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -31,8 +32,16 @@ public class OrdenServicioService {
     private final UsuarioRepository usuarioRepository;
     private final ComprobanteService comprobanteService;
     private final CodigoService codigoService;
+    private final EmailService emailService;
+    private final ComprobantePdfService comprobantePdfService;
 
     // Flujo del cliente para crear orden de servicio
+    /**
+     * Registra una solicitud de servicio en estado pendiente.
+     * @param dto datos de la solicitud
+     * @param idCliente identificador del cliente
+     * @return orden registrada
+     */
     @Transactional
     public OrdenServicioDTO.ResponseCliente crearOrdenServicio(OrdenServicioDTO.RequestCliente dto, Long idCliente) {
         Servicio servicio = servicioRepository.findById(dto.idServicio())
@@ -53,9 +62,15 @@ public class OrdenServicioService {
         return OrdenServicioDTO.ResponseCliente.fromEntity(guardado);
     }
 
+    /**
+     * Confirma una orden pendiente cuando cuenta con el personal requerido.
+     * @param idOrden identificador de la orden
+     * @param dto datos de gestión de la orden
+     * @param idVendedor identificador del vendedor
+     * @return orden confirmada
+     */
     @Transactional
     public OrdenServicioDTO.ResponseVendedor confirmarOrdenServicio(Long idOrden, OrdenServicioDTO.RequestGestionVendedor dto, Long idVendedor) {
-        // Traemos la orden CON sus asignaciones (gracias al EntityGraph del repositorio)
         OrdenesServicio orden = obtenerOrden(idOrden);
 
         String estadoActual = orden.getEstadoServicio();
@@ -89,11 +104,22 @@ public class OrdenServicioService {
         RegistroOperacion.infoConfirmada(log, "Vendedor confirmó la orden de servicio #{}. Personal asignado: {}/{}",
                 idOrden, personalAsignado, personalRequerido);
 
+        // Se toma al cliente dueño de la orden
+        Usuario cliente = actualizado.getCliente();
+        if (cliente != null) {
+            // Se envía al cliente el aviso de aprobación con su PDF adjunto
+            emailService.enviarComprobante(
+                    cliente.getCorreoUsuario(),
+                    cliente.getNombreUsuario(),
+                    "servicio",
+                    actualizado.getSerieComprobanteServicio() + "-" + actualizado.getNumeroComprobanteServicio(),
+                    comprobantePdfService.generarDeOrdenServicio(actualizado.getIdOrdenServicio()));
+        }
         return OrdenServicioDTO.ResponseVendedor.fromEntity(actualizado);
     }
 
-
     // Flujo del vendedor para cancelar orden
+    /** Cancela una orden que todavía no está completada ni cancelada. */
     @Transactional
     public OrdenServicioDTO.ResponseVendedor cancelarOrdenServicio(Long idOrden, OrdenServicioDTO.RequestGestionVendedor dto, Long idVendedor) {
         OrdenesServicio orden = obtenerOrden(idOrden);
@@ -118,6 +144,7 @@ public class OrdenServicioService {
         return OrdenServicioDTO.ResponseVendedor.fromEntity(actualizado);
     }
 
+    /** Consulta las órdenes de servicio del cliente. */
     @Transactional(readOnly = true)
     public List<OrdenServicioDTO.ResponseCliente> listarOrdenesServicioCliente(Long idCliente) {
         return ordenesRepository.findByCliente_IdUsuarioOrderByFechaOrdenServicioDesc(idCliente)
@@ -126,6 +153,7 @@ public class OrdenServicioService {
                 .toList();
     }
 
+    /** Consulta las órdenes de servicio para la gestión del vendedor. */
     @Transactional(readOnly = true)
     public List<OrdenServicioDTO.ResponseVendedor> listarOrdenesServicioVendedor() {
         return ordenesRepository.findAllByOrderByFechaOrdenServicioDesc()
@@ -134,6 +162,7 @@ public class OrdenServicioService {
                 .toList();
     }
 
+    /** Consulta las órdenes de servicio confirmadas o en proceso. */
     @Transactional(readOnly = true)
     public List<OrdenServicioDTO.ResponseVendedor> listarOrdenesServicioPersonal() {
         List<String> estadosActivos = List.of("CONFIRMADO", "EN_PROCESO");
@@ -143,12 +172,14 @@ public class OrdenServicioService {
                 .toList();
     }
 
+    /** Consulta una orden después de comprobar que pertenece al cliente. */
     @Transactional(readOnly = true)
     public OrdenServicioDTO.ResponseCliente buscarOrdenServicioCliente(Long idOrden, Long idCliente) {
         validarAccesoCliente(idOrden, idCliente);
         return OrdenServicioDTO.ResponseCliente.fromEntity(obtenerOrden(idOrden));
     }
 
+    /** Consulta el detalle de una orden para su gestión. */
     @Transactional(readOnly = true)
     public OrdenServicioDTO.ResponseVendedor buscarOrdenServicioVendedor(Long idOrden) {
         return OrdenServicioDTO.ResponseVendedor.fromEntity(obtenerOrden(idOrden));
@@ -183,6 +214,12 @@ public class OrdenServicioService {
         orden.setFechaEmisionComprobante(LocalDateTime.now());
     }
 
+    /**
+     * Registra la finalización de una orden confirmada.
+     * @param idOrden identificador de la orden
+     * @param dto datos de cierre
+     * @return orden completada
+     */
     @Transactional
     public OrdenServicioDTO.ResponseVendedor completarOrdenServicio(Long idOrden, OrdenServicioDTO.RequestGestionVendedor dto) {
         OrdenesServicio orden = obtenerOrden(idOrden);

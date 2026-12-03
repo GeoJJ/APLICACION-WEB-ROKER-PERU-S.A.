@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
  * Cliente: solicita servicios y consulta solo sus órdenes.
  * El idCliente sale siempre del usuario autenticado (token), nunca de un parámetro.
  */
+/** Expone las solicitudes y consultas de órdenes de servicio del cliente. */
 @RestController
 @RequestMapping("/cliente/ordenes-servicio")
 @RequiredArgsConstructor
@@ -28,6 +29,7 @@ public class ClienteOrdenServicioController {
     private final OrdenServicioService ordenServicioService;
 
     // POST /cliente/ordenes-servicio
+    /** Registra una solicitud de servicio para el cliente. */
     @PostMapping
     public ResponseEntity<OrdenServicioDTO.ResponseCliente> crearOrdenServicio(
             @Valid @RequestBody OrdenServicioDTO.RequestCliente dto,
@@ -36,6 +38,7 @@ public class ClienteOrdenServicioController {
     }
 
     // GET /cliente/ordenes-servicio
+    /** Consulta las órdenes de servicio del cliente. */
     @GetMapping
     public ResponseEntity<List<OrdenServicioDTO.ResponseCliente>> listarOrdenesServicioCliente(
             @AuthenticationPrincipal(expression = "idUsuario") Long idCliente) {
@@ -43,6 +46,7 @@ public class ClienteOrdenServicioController {
     }
 
     // GET /cliente/ordenes-servicio/{idOrden}
+    /** Consulta una orden después de comprobar que pertenece al cliente. */
     @GetMapping("/{idOrden}")
     public ResponseEntity<OrdenServicioDTO.ResponseCliente> buscarOrdenServicioCliente(
             @PathVariable Long idOrden,

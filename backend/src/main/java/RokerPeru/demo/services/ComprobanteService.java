@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Determina el tipo de comprobante y asigna su numeración. */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -24,13 +25,16 @@ public class ComprobanteService {
     private EntityManager entityManager;
 
     // Guarda serie y número por separado: "B001" y "00000001"
+    /** Contiene la serie y el número del comprobante. */
     public record NumeroComprobante(String serie, String numero) {
+        /** Devuelve la serie y el número unidos. */
         public String completo() {
             return serie + "-" + numero;
         }
     }
 
     // Empresa (JURIDICA) = Factura, persona (NATURAL) = Boleta
+    /** Determina el tipo de comprobante según el cliente y la operación. */
     public static TipoComprobanteEnum resolverTipo(Usuario cliente, boolean esServicio) {
         boolean esEmpresa = "JURIDICA".equalsIgnoreCase(cliente.getTipoPersonaUsuario());
         if (esServicio) {
@@ -50,6 +54,7 @@ public class ComprobanteService {
      *
      * Debe llamarse dentro de la transacción que guarda el comprobante (así lo hacen PedidoService y OrdenServicioService).
      */
+    /** Asigna un número de comprobante para el tipo indicado. */
     @Transactional
     public NumeroComprobante emitir(TipoComprobanteEnum tipo) {
         String serie = tipo.getSerie();

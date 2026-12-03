@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
  * Repartidor: ve solo sus pedidos asignados (cliente, dirección y teléfono) y registra la entrega o el incidente.
  * TODO: cuando exista el login, idRepartidor debe salir del usuario autenticado y no de un parámetro.
  */
+/** Permite consultar las entregas asignadas, registrar su estado y revisar el historial. */
 @RestController
 @RequestMapping("/repartidor/pedidos")
 @RequiredArgsConstructor
@@ -27,6 +28,7 @@ public class RepartidorPedidoController {
     private final PedidoService pedidoService;
 
     // GET /repartidor/pedidos
+    /** Consulta los pedidos activos asignados al repartidor. */
     @GetMapping
     public ResponseEntity<List<PedidoDTO.ResponseRepartidor>> listarPedidosAsignados(
             @AuthenticationPrincipal(expression = "idUsuario") Long idRepartidor) {
@@ -34,6 +36,7 @@ public class RepartidorPedidoController {
     }
 
     // PUT /repartidor/pedidos/{idPedido}/estado
+    /** Registra el cambio de estado solicitado por el repartidor asignado. */
     @PutMapping("/{idPedido}/estado")
     public ResponseEntity<PedidoDTO.ResponseRepartidor> actualizarEstadoRepartidor(
             @PathVariable Long idPedido,
@@ -43,6 +46,7 @@ public class RepartidorPedidoController {
     }
 
     // GET /repartidor/pedidos/historial
+    /** Consulta las entregas finalizadas del repartidor autenticado. */
     @GetMapping("/historial")
     public ResponseEntity<List<PedidoDTO.ResponseRepartidor>> listarHistorial(
             @AuthenticationPrincipal(expression = "idUsuario") Long idRepartidor) {

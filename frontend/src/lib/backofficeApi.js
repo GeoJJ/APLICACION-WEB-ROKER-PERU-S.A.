@@ -1,5 +1,11 @@
+
 import { ROLES } from "@/lib/auth";
 import { request } from "./api";
+import {
+  fetchActiveDeliveries,
+  fetchDeliveryHistory,
+} from "./deliveryApi";
+
 export const emptyPanel = () => ({
   workers: [],
   products: [],
@@ -14,6 +20,8 @@ export const emptyPanel = () => ({
   employees: [],
   alerts: [],
 });
+
+// Normalización de estados
 const state = (s) =>
   ["ENTREGADO", "COMPLETADO"].includes(s)
     ? "Completado"
@@ -22,6 +30,8 @@ const state = (s) =>
       : s === "CANCELADO"
         ? "Cancelado"
         : "Pendiente";
+
+// Productos
 const product = (p) => ({
   id: p.idProducto,
   codigo: p.codigoProducto,
@@ -33,6 +43,8 @@ const product = (p) => ({
   estado: p.estadoProducto === "INACTIVO" ? "Inactivo" : "Activo",
   idProveedor: p.idProveedor,
 });
+
+// Servicios
 const service = (s) => ({
   id: s.idServicio,
   codigo: s.codigoServicio,
@@ -45,6 +57,8 @@ const service = (s) => ({
   personal: s.cantidadPersonalServicio,
   estado: "Sin información",
 });
+
+// Proveedores
 const provider = (p) => ({
   id: p.idProveedor,
   nombre: p.nombreProveedor,
@@ -52,6 +66,8 @@ const provider = (p) => ({
   telefono: p.telefonoProveedor,
   email: p.correoProveedor,
 });
+
+// Trabajadores
 const worker = (u) => ({
   id: u.idUsuario,
   nombre: u.nombreUsuario,
@@ -63,15 +79,25 @@ const worker = (u) => ({
   idRol: u.idRol,
   nombreRol: u.nombreRol,
   rol: ROLES.find((r) => r.code === u.nombreRol)?.id || u.nombreRol,
+  activo: u.activo,
   estado: "Sin información",
 });
-const roleRecord = (r) => ({ id: r.idRol, nombre: r.nombreRol });
+
+// Roles
+const roleRecord = (r) => ({
+  id: r.idRol,
+  nombre: r.nombreRol,
+});
+
+// Empleados de servicio
 const employee = (e) => ({
   id: e.idEmpleadoServicio,
   nombre: e.nombreEmpleadoServicio,
   apellido: e.apellidoEmpleadoServicio,
   telefono: e.telefonoEmpleadoServicio,
 });
+
+// Alertas de stock
 const stockAlert = (a) => ({
   id: a.productoId,
   producto: a.nombreProducto,
@@ -79,6 +105,8 @@ const stockAlert = (a) => ({
   umbral: a.stockMinimo,
   nivel: a.nivelUrgencia,
 });
+
+// Movimientos de inventario
 const movement = (m) => ({
   id: m.idMovimiento,
   producto: m.nombreProducto,
@@ -88,6 +116,8 @@ const movement = (m) => ({
   proveedor: "No informado por la API",
   observaciones: m.mensaje,
 });
+
+// Pedidos
 const order = (o) => ({
   id: o.codigoPedido || "P-" + o.idPedido,
   cliente: o.nombreCliente,
@@ -100,9 +130,14 @@ const order = (o) => ({
   concepto: o.detalles
     ?.map((d) => d.nombreProducto + " × " + d.cantidadProducto)
     .join(", "),
-  cantidad: o.detalles?.reduce((n, d) => n + d.cantidadProducto, 0),
+  cantidad: o.detalles?.reduce(
+    (n, d) => n + d.cantidadProducto,
+    0,
+  ),
   idDelivery: o.idDelivery,
 });
+
+// Órdenes de servicio
 const serviceOrder = (o) => ({
   id: o.codigoOrdenServicio || "S-" + o.idOrdenServicio,
   cliente: o.nombreCliente,
@@ -117,29 +152,32 @@ const serviceOrder = (o) => ({
   observaciones: o.incidenciaServicio,
   detalleSolicitud: o.detalleSolicitudServicio,
 });
-const delivery = (d) => ({
-    idPedido: d.idPedido,
-    estadoReal: d.estadoPedido,
-    id: d.codigoPedido || "P-" + d.idPedido,
-    cliente: d.nombreCliente,
-    direccion: d.direccionEntregaCliente,
-    telefono: d.telefonoCliente || "",
-    estado: d.estadoPedido === "ENTREGADO" ? "Entregado" : state(d.estadoPedido),
-    fecha: d.fechaEntregaPedido?.slice(0, 10) || "",
-    fechaEntrega: d.fechaEntregaPedido?.slice(0, 10) || "",
-    observaciones: d.incidentePedido || "",
-    evidencia: "",
-    firma: "",
-});
-export async function loadPanel(role) {
-  const data = emptyPanel(),
-    notes = [];
+
+// Carga general del panel
+export async function loadPanel(role, actorId) {
+  const data = emptyPanel();
+  const notes = [];
   const jobs = [];
+
+  // Agrega consultas normales del panel
   function add(path, key, map) {
-    jobs.push({ path, key, map });
+    jobs.push({
+      path,
+      key,
+      map,
+    });
   }
-  if (role === "manager")
-    add("/gerente/inventario/movimientos", "movements", movement);
+
+  // GERENTE
+  if (role === "manager") {
+    add(
+      "/gerente/inventario/movimientos",
+      "movements",
+      movement,
+    );
+  }
+
+  // ADMINISTRADOR
   if (role === "admin") {
     add("/admin/usuarios", "workers", worker);
     add("/admin/productos", "products", product);
@@ -147,48 +185,107 @@ export async function loadPanel(role) {
     add("/admin/proveedores", "providers", provider);
     add("/admin/roles", "roles", roleRecord);
     add("/admin/empleados-servicio", "employees", employee);
-    add("/admin/inventario/movimientos", "movements", movement);
-    add("/admin/inventario/alertas", "alerts", stockAlert);
+    add(
+      "/admin/inventario/movimientos",
+      "movements",
+      movement,
+    );
+    add(
+      "/admin/inventario/alertas",
+      "alerts",
+      stockAlert,
+    );
   }
+
+  // ALMACENISTA
   if (role === "warehouse") {
     add("/almacenista/productos", "products", product);
     add("/almacenista/proveedores", "providers", provider);
-    add("/almacenista/inventario/movimientos", "movements", movement);
+    add(
+      "/almacenista/inventario/movimientos",
+      "movements",
+      movement,
+    );
   }
+
+  // VENDEDOR
   if (role === "seller") {
     add("/vendedor/productos", "products", product);
     add("/vendedor/servicios", "services", service);
     add("/vendedor/pedidos", "orders", order);
-    add("/vendedor/ordenes-servicio", "orders", serviceOrder);
+    add(
+      "/vendedor/ordenes-servicio",
+      "orders",
+      serviceOrder,
+    );
     add("/vendedor/repartidores", "team", (u) => ({
       id: u.idUsuario,
       nombre: u.nombreUsuario,
       rol: "delivery",
     }));
   }
+
+  // REPARTIDOR
+  // Las consultas y transformaciones están centralizadas en deliveryApi.js
   if (role === "delivery") {
-    add("/repartidor/pedidos", "deliveries", delivery);
-    add("/repartidor/pedidos/historial", "deliveries", delivery);
-    notes.push("La API no devuelve fecha del pedido, fotografía ni firma.");
-    }
-  if (role === "staff")
+    jobs.push({
+      key: "deliveries",
+      load: async () => {
+        const [active, history] = await Promise.all([
+          fetchActiveDeliveries(),
+          fetchDeliveryHistory(),
+        ]);
+
+        return [...active, ...history];
+      },
+    });
+  }
+
+  // PERSONAL DE SERVICIO
+  if (role === "staff") {
     notes.push(
       "El backend actual no dispone de una consulta de órdenes para personal de servicio.",
     );
+  }
+
+  // Ejecutar todas las consultas
   const results = await Promise.allSettled(
-    jobs.map(async (job) => ({ job, rows: await request(job.path) })),
+    jobs.map(async (job) => {
+      let rows;
+
+      if (job.load) {
+        rows = await job.load();
+      } else {
+        const response = await request(job.path);
+        rows = response.map(job.map);
+      }
+
+      return {
+        job,
+        rows,
+      };
+    }),
   );
-  results.forEach((result) => {
+
+  // Procesar respuestas
+  results.forEach((result, index) => {
     if (result.status === "fulfilled") {
       const { job, rows } = result.value;
-      data[job.key].push(...rows.map(job.map));
-    } else
+      data[job.key].push(...rows);
+    } else {
+      const job = jobs[index];
+
       notes.push(
         "No se pudo cargar " +
-          jobs[results.indexOf(result)].path +
+          (job.path || "las entregas") +
           ": " +
-          result.reason.message,
+          (result.reason?.message || "Error desconocido"),
       );
+    }
   });
-  return { data, notes };
+
+  return {
+    data,
+    notes,
+  };
 }

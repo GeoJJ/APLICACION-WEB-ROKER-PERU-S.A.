@@ -6,7 +6,7 @@
               value="%gray(%d{HH:mm:ss.SSS}) %highlight(%-5level) %cyan(%-40.40logger{39}) : %msg%n%ex{12}"/>
     <property name="PATRON_ARCHIVO"
               value="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %-40.40logger{39} : %msg%n%ex{30}"/>
-
+    <property name="LOG_DIR" value="${catalina.base:-.}/logs"/>
     <appender name="CONSOLA" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
             <charset>UTF-8</charset>
@@ -15,9 +15,9 @@
     </appender>
 
     <appender name="ARCHIVO" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>logs/roker-peru.log</file>
+        <file>${LOG_DIR}/roker-peru.log</file>
         <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
-            <fileNamePattern>logs/roker-peru-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <fileNamePattern>${LOG_DIR}/roker-peru-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
             <maxFileSize>10MB</maxFileSize>
             <maxHistory>30</maxHistory>
             <totalSizeCap>1GB</totalSizeCap>
@@ -28,8 +28,45 @@
         </encoder>
     </appender>
 
+    <!-- Bitácora de auditoría: solo eventos de negocio y rechazos (INFO o superior) -->
+    <appender name="AUDITORIA_ARCHIVO" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_DIR}/auditoria.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/auditoria-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>90</maxHistory>
+            <totalSizeCap>500MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} | %-5level | %logger{0} | %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Escritura en segundo plano; discardingThreshold=0 evita que se pierdan eventos -->
+    <appender name="AUDITORIA" class="ch.qos.logback.classic.AsyncAppender">
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>INFO</level>
+        </filter>
+        <queueSize>512</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <appender-ref ref="AUDITORIA_ARCHIVO"/>
+    </appender>
+
     <!-- Tu código: detallado -->
     <logger name="RokerPeru.demo" level="DEBUG"/>
+    <logger name="RokerPeru.demo.services">
+        <appender-ref ref="AUDITORIA"/>
+    </logger>
+    <logger name="RokerPeru.demo.config">
+        <appender-ref ref="AUDITORIA"/>
+    </logger>
+    <logger name="RokerPeru.demo.exception">
+        <appender-ref ref="AUDITORIA"/>
+    </logger>
+    <logger name="RokerPeru.demo.security">
+        <appender-ref ref="AUDITORIA"/>
+    </logger>
 
     <!-- SQL: se mantiene, pero se silencia el resto de Hibernate -->
     <logger name="org.hibernate" level="WARN"/>

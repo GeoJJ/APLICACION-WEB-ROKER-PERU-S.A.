@@ -19,6 +19,7 @@ import java.util.List;
 
 import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
 
+/** Gestiona el catálogo de productos y sus consultas. */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -28,6 +29,7 @@ public class ProductoService {
     private final ProveedoresRepository proveedoresRepository;
     private final CodigoService codigoService;
 
+    /** Registra un producto en el catálogo. */
     @Transactional
     public ProductoDTO.Response crearProducto(ProductoDTO.Request dto) {
         Producto producto = dto.toEntity(obtenerProveedor(dto.idProveedor()));
@@ -40,23 +42,31 @@ public class ProductoService {
         return ProductoDTO.Response.fromEntity(guardado);
     }
 
+    /** Consulta los productos registrados en el catálogo. */
     @Transactional(readOnly = true)
     public List<ProductoDTO.Response> listarProducto() {
         return productoRepository.findAll(Sort.by("nombreProducto"))
                 .stream().map(ProductoDTO.Response::fromEntity).toList();
     }
 
+    /** Consulta un producto por su identificador. */
     @Transactional(readOnly = true)
     public ProductoDTO.Response buscarPorIdProducto(Long id) {
         return ProductoDTO.Response.fromEntity(obtenerProducto(id));
     }
 
+    /**
+     * Busca productos que coinciden con el texto indicado.
+     * @param texto término de búsqueda
+     * @return productos encontrados
+     */
     @Transactional(readOnly = true)
     public List<ProductoDTO.Response> buscarProducto(String texto) {
         return productoRepository.buscarProducto(texto.trim())
                 .stream().map(ProductoDTO.Response::fromEntity).toList();
     }
 
+    /** Actualiza los datos de un producto existente. */
     @Transactional
     public ProductoDTO.Response actualizarProducto(Long id, ProductoDTO.Request dto) {
         Producto producto = obtenerProducto(id);
@@ -68,6 +78,7 @@ public class ProductoService {
         return ProductoDTO.Response.fromEntity(producto);
     }
 
+    /** Elimina del catálogo el producto identificado. */
     @Transactional
     public void eliminarProducto(Long id) {
         Producto producto = obtenerProducto(id);
@@ -75,6 +86,7 @@ public class ProductoService {
         RegistroOperacion.infoConfirmada(log, "Producto eliminado: id={}, codigo={}", id, producto.getCodigoProducto());
     }
 
+    /** Valida y actualiza el estado del producto indicado. */
     @Transactional
     public ProductoDTO.Response cambiarEstadoProducto(Long id, String estado) {
         String nuevoEstado = estado != null ? estado.trim().toUpperCase() : null;
@@ -90,12 +102,14 @@ public class ProductoService {
     }
 
     // Métodos específicos para la Vista del Cliente
+    /** Consulta los productos en el formato del catálogo público. */
     @Transactional(readOnly = true)
     public List<ProductoDTO.ClienteResponse> listarProductosCliente() {
         return productoRepository.findAll(Sort.by("nombreProducto"))
                 .stream().map(ProductoDTO.ClienteResponse::fromEntity).toList();
     }
 
+    /** Consulta un producto en el formato del catálogo público. */
     @Transactional(readOnly = true)
     public ProductoDTO.ClienteResponse obtenerProductoCliente(Long id) {
         return ProductoDTO.ClienteResponse.fromEntity(obtenerProducto(id));

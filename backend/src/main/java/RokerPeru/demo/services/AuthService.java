@@ -21,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Map;
 
+/** Autentica usuarios, registra clientes y gestiona el cierre de sesión. */
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -35,28 +36,38 @@ public class AuthService {
     // Rol que se asigna siempre a quien se registra desde la web pública
     private static final String ROL_CLIENTE = "CLIENTE";
 
+    /**
+     * Valida las credenciales y genera un token que identifica al usuario y su rol.
+     * @param request correo y contraseña del usuario
+     * @return respuesta con el token de sesión
+     */
     public AuthDTO.Response login(AuthDTO.LoginRequest request) {
         RegistroOperacion.infoConfirmada(log, "Intentando iniciar sesión para el usuario: {}", request.correoUsuario());
-        // 1. El AuthenticationManager verifica que el correo y password (desencriptado) coincidan en la BD.
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.correoUsuario(), request.passwordUsuario())
         );
 
-        // 2. Si pasamos la línea anterior, las credenciales son correctas. Buscamos al usuario.
         Usuario usuario = usuarioRepository.findByCorreoUsuario(request.correoUsuario()).orElseThrow();
 
-        // 3. Generamos el token con sus datos y su rol (gracias a UserDetails)
         String token = jwtService.generateToken(
                 Map.of("rol", usuario.getRol().getNombreRol(),
                         "nombre", usuario.getNombreUsuario(),
                         "idUsuario", usuario.getIdUsuario(),
                         "ver", usuario.getVersionSesion()),
                 usuario);
-        RegistroOperacion.infoConfirmada(log, "Inicio de sesión exitoso: idUsuario={}, rol={}", usuario.getIdUsuario(), usuario.getRol().getNombreRol());
-        // 4. Devolvemos el token envuelto en el DTO
+        RegistroOperacion.infoConfirmada(
+                log,
+                "Inicio de sesión exitoso: correo={}, rol={}",
+                usuario.getCorreoUsuario(),
+                usuario.getRol().getNombreRol()
+        );
         return new AuthDTO.Response(token);
     }
 
+    /**
+     * Registra una cuenta desde el portal público y le asigna el rol de cliente.
+     * @param request datos personales y credenciales
+     */
     @Transactional
     public void register(AuthDTO.RegisterRequest request) {
         RegistroOperacion.infoConfirmada(log, "Registrando nuevo cliente: {}", request.correoUsuario());
@@ -98,6 +109,7 @@ public class AuthService {
     // Cierra la sesión: sube la versión de sesión del usuario y todos sus tokens anteriores dejan de valer.
     // No se guarda ningún token. Importante: solo se acepta un token que SIGA vigente; así un token viejo
     // reenviado no puede cerrar la sesión nueva del mismo usuario.
+    /** Invalida la sesión asociada al token de autorización. */
     @Transactional
     public void logout(String authHeader) {
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {

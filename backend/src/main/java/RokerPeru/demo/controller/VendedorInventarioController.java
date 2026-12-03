@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.*;
 @CrossOrigin(origins = "http://localhost:5173") //Necesario para que permita recibir informacion del fronted por politica de seguridad
 @PreAuthorize("hasRole('VENDEDOR')")
 public class VendedorInventarioController {
-
     private final InventarioService inventarioService;
 
     // POST /vendedor/inventario/salida

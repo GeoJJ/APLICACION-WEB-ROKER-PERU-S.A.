@@ -23,9 +23,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.security.SecureRandom;
+
 import java.time.LocalDateTime;
 import java.util.List;
 
+/** Gestiona los pedidos de productos desde su registro hasta la entrega. */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -37,8 +40,17 @@ public class PedidoService {
     private final ComprobanteService comprobanteService;
     private final CodigoService codigoService;
     private final ClientePresencialRepository clientePresencialRepository;
+    private final EmailService emailService;
+    private final ComprobantePdfService comprobantePdfService;
 
     // Crear un nuevo pedido del cliente
+    /**
+     * Registra un pedido pendiente y comprueba la disponibilidad de los productos.
+     * @param dto datos de compra
+     * @param idCliente identificador del cliente
+     * @return pedido registrado
+     * @throws StockInsuficienteException si un producto no tiene unidades suficientes
+     */
     @Transactional
     public PedidoDTO.ResponseCliente crearPedido(PedidoDTO.RequestCliente dto, Long idCliente) {
         Usuario cliente = obtenerUsuario(idCliente);
@@ -83,6 +95,13 @@ public class PedidoService {
     }
 
     // Confirmar pedido, asignar repartidor y completar datos para el vendedor
+    /**
+     * Confirma un pedido pendiente, asigna el reparto y lo deja en ruta.
+     * @param idPedido identificador del pedido
+     * @param dto datos de reparto y fechas
+     * @param idVendedorLogueado identificador del vendedor
+     * @return pedido confirmado
+     */
     @Transactional
     public PedidoDTO.ResponseVendedor confirmarYAsignarPedido(Long idPedido, PedidoDTO.RequestAsignacionVendedor dto, Long idVendedorLogueado) {
         // Obtener el pedido
@@ -119,15 +138,48 @@ public class PedidoService {
             throw new ReglaNegocioException("La fecha de entrega no puede ser anterior a la fecha de salida");
         }        // Actualizar el estado a "EN_RUTA" (o "CONFIRMADO", según tu flujo de negocio)
         pedido.setEstadoPedido("EN_RUTA");
+        pedido.setCodigoEntregaPedido(generarCodigoEntrega());
+
+// Registrar la generación sin exponer el código de seguridad.
+        log.info(
+                "[ENTREGA] Código generado para pedido {}. Longitud: {}",
+                pedido.getIdPedido(),
+                pedido.getCodigoEntregaPedido().length()
+        );
         emitirComprobante(pedido);
         // Guardar y retornar la vista COMPLETA para el vendedor
         Pedidos pedidoActualizado = pedidosRepository.save(pedido);
         RegistroOperacion.infoConfirmada(log, "Vendedor {} confirmó el pedido #{} y lo asignó al repartidor {}", vendedor.getNombreUsuario(), idPedido, delivery.getNombreUsuario());
 
+        // Solo se envía correo si el pedido es de un usuario registrado
+        Usuario cliente = pedidoActualizado.getCliente();
+        if (cliente != null) {
+            // Se envía al cliente el aviso de aprobación con su PDF adjunto
+            emailService.enviarComprobante(
+                    cliente.getCorreoUsuario(),
+                    cliente.getNombreUsuario(),
+                    "pedido",
+                    pedidoActualizado.getSerieComprobantePedido()
+                            + "-"
+                            + pedidoActualizado.getNumeroComprobantePedido(),
+                    comprobantePdfService.generarDePedido(
+                            pedidoActualizado.getIdPedido()
+                    ),
+                    pedidoActualizado.getCodigoEntregaPedido()
+            );
+        }
+
         return PedidoDTO.ResponseVendedor.fromEntity(pedidoActualizado);
     }
 
     // Actualizar estado (Entregado/Cancelado) e incidentes para el repartidor
+    /**
+     * Actualiza un pedido en ruta asignado al repartidor. Para marcarlo como entregado, verifica el código de entrega.
+     * @param idPedido identificador del pedido
+     * @param idRepartidorLogueado identificador del repartidor
+     * @param dto nuevo estado y datos de la entrega
+     * @return pedido actualizado
+     */
     @Transactional
     public PedidoDTO.ResponseRepartidor actualizarEstadoRepartidor(Long idPedido, Long idRepartidorLogueado, PedidoDTO.RequestActualizacionRepartidor dto) {
         // Validar que el pedido esté asignado a ESTE repartidor
@@ -146,6 +198,54 @@ public class PedidoService {
         if (!List.of("ENTREGADO", "EN_RUTA").contains(dto.nuevoEstado())) {
             throw new ReglaNegocioException("Estado no permitido para el repartidor: " + dto.nuevoEstado());
         }
+        if ("ENTREGADO".equals(dto.nuevoEstado())) {
+            String esperado = pedido.getCodigoEntregaPedido();
+            String recibido = dto.codigoEntrega();
+
+            if (esperado == null || recibido == null || !esperado.equals(recibido)) {
+                throw new ReglaNegocioException("Código de verificación incorrecto");
+            }
+        }
+
+        if ("ENTREGADO".equals(dto.nuevoEstado())) {
+            String esperado = pedido.getCodigoEntregaPedido();
+            String recibido = dto.codigoEntrega();
+            // Registrar qué datos llegaron desde el frontend, sin mostrar los códigos.
+            log.info(
+                    "[ENTREGA] Validando código. Pedido: {}, Repartidor: {}, " +
+                            "Código almacenado presente: {}, Código recibido presente: {}, " +
+                            "Longitud recibida: {}",
+                    idPedido,
+                    idRepartidorLogueado,
+                    esperado != null,
+                    recibido != null,
+                    recibido != null ? recibido.length() : 0
+            );
+            boolean coincide = esperado != null
+                    && recibido != null
+                    && esperado.equals(recibido);
+            // Registrar el resultado de la comparación.
+            log.debug(
+                    "[ENTREGA] Resultado de validación. Pedido: {}, Coincide: {}",
+                    idPedido,
+                    coincide
+            );
+            if (!coincide) {
+                log.warn(
+                        "[ENTREGA] Código rechazado para el pedido {}. " +
+                                "Verificar recepción del DTO y código almacenado.",
+                        idPedido
+                );
+                throw new ReglaNegocioException(
+                        "Código de verificación incorrecto"
+                );
+            }
+            log.info(
+                    "[ENTREGA] Código validado correctamente para el pedido {}",
+                    idPedido
+            );
+        }
+
         // Delegar la actualización de estado e incidentes al DTO
         dto.applyTo(pedido);
 
@@ -162,6 +262,11 @@ public class PedidoService {
     }
 
     // Consultas segun rol
+    /**
+     * Consulta los pedidos asociados al cliente indicado.
+     * @param idCliente identificador del cliente
+     * @return pedidos del cliente en el formato de consulta del portal
+     */
     @Transactional(readOnly = true)
     public List<PedidoDTO.ResponseCliente> listarMisPedidos(Long idCliente) {
         return pedidosRepository.findByCliente_IdUsuarioOrderByFechaPedidoDesc(idCliente)
@@ -169,6 +274,8 @@ public class PedidoService {
                 .map(PedidoDTO.ResponseCliente::fromEntity)
                 .toList();
     }
+
+    /** Consulta el historial de pedidos finalizados del repartidor. */
     @Transactional(readOnly = true)
     public List<PedidoDTO.ResponseRepartidor> listarHistorialRepartidor(Long idRepartidor) {
         List<String> estadosFinales = List.of("ENTREGADO", "CANCELADO");
@@ -178,6 +285,7 @@ public class PedidoService {
                 .toList();
     }
 
+    /** Consulta los pedidos pendientes de gestión. */
     @Transactional(readOnly = true)
     public List<PedidoDTO.ResponseVendedor> listarPedidosParaGestionar() {
         // El vendedor ve todos los pedidos pendientes para procesarlos
@@ -187,6 +295,7 @@ public class PedidoService {
                 .toList();
     }
 
+    /** Consulta las ventas asociadas al vendedor indicado. */
     @Transactional(readOnly = true)
     public List<PedidoDTO.ResponseVendedor> listarVentasDelVendedor(Long idVendedor) {
         return pedidosRepository.findByVendedor_IdUsuarioOrderByFechaPedidoDesc(idVendedor)
@@ -195,6 +304,7 @@ public class PedidoService {
                 .toList();
     }
 
+    /** Consulta los pedidos activos asignados al repartidor. */
     @Transactional(readOnly = true)
     public List<PedidoDTO.ResponseRepartidor> listarPedidosAsignados(Long idRepartidor) {
         // El repartidor solo ve los pedidos que están en ruta o pendientes de entrega y que son suyos
@@ -205,6 +315,7 @@ public class PedidoService {
                 .toList();
     }
 
+    /** Consulta el registro de ventas y permite limitarlo a un vendedor. */
     @Transactional(readOnly = true)
     public List<PedidoDTO.ResponseVendedor> listarTodasLasVentas(Long idVendedor) {
         List<Pedidos> base = (idVendedor != null)
@@ -223,6 +334,7 @@ public class PedidoService {
                 .toList();
     }
 
+    /** Actualiza la asignación y la programación de un pedido existente. */
     @Transactional
     public PedidoDTO.ResponseVendedor editarPedidoConfirmado(
             Long idPedido,
@@ -263,6 +375,7 @@ public class PedidoService {
 
     // Registrar venta presencial en mostrador (sin repartidor, pasa directo a ENTREGADO con boleta).
     // El cliente NO es un usuario: solo se guarda su DNI en clientes_presenciales.
+    /** Registra una venta de mostrador como entregada. */
     @Transactional
     public PedidoDTO.ResponseVendedor registrarVentaPresencial(
             PedidoDTO.RequestPresencial dto,
@@ -345,5 +458,12 @@ public class PedidoService {
         pedido.setSerieComprobantePedido(numero.serie());
         pedido.setNumeroComprobantePedido(numero.numero());
         pedido.setFechaEmisionComprobante(LocalDateTime.now());
+    }
+
+    //Genera un codigo para veirficar que el cliente recibio su pedido.
+    private static final SecureRandom RANDOM = new SecureRandom();
+
+    private static String generarCodigoEntrega() {
+        return String.format("%06d", RANDOM.nextInt(1_000_000));
     }
 }

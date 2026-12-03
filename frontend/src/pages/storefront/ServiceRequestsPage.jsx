@@ -119,6 +119,16 @@ export default function ServiceRequestsPage() {
                                         <div className="text-right"><p className="text-xs text-gray-500">Total</p><p className="text-xl font-bold text-brand">{money(o.montoTotalPedido)}</p></div>
                                     </div>
                                     <DeliveryStatus estado={o.estadoPedido} refDate={o.fechaSalidaPedido || o.fechaPedido} endDate={o.fechaEntregaPedido} />
+                                    {o.codigoEntregaPedido && (
+                                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-xs text-indigo-800">
+                                            <span>
+                                                Código de entrega: dáselo al repartidor solo cuando recibas tu pedido.
+                                            </span>
+                                            <strong className="text-xl tracking-[0.3em]">
+                                                {o.codigoEntregaPedido}
+                                            </strong>
+                                        </div>
+                                    )}
                                     <div className="mt-4 divide-y divide-gray-100 rounded-xl border border-gray-100 px-4">
                                         {(o.detalles || []).map((d, i) => <div key={d.idDetallePedido ?? i} className="flex justify-between py-2.5 text-sm"><span className="text-gray-800"><strong>{d.cantidadProducto}x</strong> {d.nombreProducto}</span><span className="font-medium text-gray-700">{money(d.subtotal)}</span></div>)}
                                     </div>

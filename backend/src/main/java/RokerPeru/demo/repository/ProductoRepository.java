@@ -10,13 +10,16 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 import java.util.Optional;
 
+/** Persiste productos y ofrece consultas para catálogo e inventario. */
 public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
     // Productos que todavía no tienen código (solo se usa al arrancar, ver CodigosInicialesRunner)
+    /** Busca los productos que todavía no tienen código. */
     @Query("SELECT p FROM Producto p WHERE p.codigoProducto IS NULL OR TRIM(p.codigoProducto) = '' ORDER BY p.idProducto")
     List<Producto> findSinCodigo();
 
     // buscarProducto por nombre, código o categoría
+    /** Busca productos que coinciden con el texto indicado. */
     @Query("""
             SELECT p FROM Producto p
             WHERE LOWER(p.nombreProducto) LIKE LOWER(CONCAT('%', :texto, '%'))
@@ -26,15 +29,18 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
             """)
     List<Producto> buscarProducto(@Param("texto") String texto);
 
+    /** Obtiene el producto con un bloqueo de escritura para actualizar sus existencias. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT p FROM Producto p WHERE p.idProducto = :id")
     Optional<Producto> buscarParaActualizarStock(@Param("id") Long id);
 
     // consultarStock, trae solo la columna, no la entidad completa
+    /** Consulta la cantidad disponible de un producto por su identificador. */
     @Query("SELECT p.stockProducto FROM Producto p WHERE p.idProducto = :id")
     Optional<Integer> consultarStockPorId(@Param("id") Long id);
 
     // consultarAlertasStock, más escasos primero y sin productos dados de baja
+    /** Consulta los productos con existencias bajas. */
     @Query("""
             SELECT p FROM Producto p
             WHERE p.stockProducto <= p.stockMinimo
@@ -44,6 +50,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
     List<Producto> findProductosConBajoStock();
 
     // Registro de inventario (reporte Excel): TODOS los productos con su proveedor ya cargado (evita N+1 consultas)
+    /** Recupera los productos para elaborar el inventario. */
     @Query("""
             SELECT p FROM Producto p
             LEFT JOIN FETCH p.proveedor

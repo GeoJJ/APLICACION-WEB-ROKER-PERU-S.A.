@@ -31,6 +31,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/** Genera comprobantes PDF de pedidos y órdenes de servicio. */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -39,6 +40,7 @@ public class ComprobantePdfService {
     // Los precios del sistema se consideran CON IGV incluido (18%).
     private static final BigDecimal FACTOR_IGV = new BigDecimal("1.18");
 
+    /** Contiene el nombre y los bytes del comprobante PDF. */
     public record ComprobantePdf(String nombreArchivo, byte[] contenido) {
     }
 
@@ -58,12 +60,13 @@ public class ComprobantePdfService {
     private byte[] logoBytes;
 
     // PEDIDOS (productos)
+    /** Genera el comprobante PDF del pedido indicado. */
     @Transactional(readOnly = true)
     // El ADMIN y GERENTE entran directo. Si es VENDEDOR debe ser su idUsuario. Si es CLIENTE debe ser su idUsuario.
     @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'GERENTE_GENERAL') " +
             "|| (hasRole('VENDEDOR') && @pedidosRepository.findById(#idPedido).orElse(null)?.vendedor?.idUsuario == principal.idUsuario) " +
             "|| (hasRole('CLIENTE') && @pedidosRepository.findById(#idPedido).orElse(null)?.cliente?.idUsuario == principal.idUsuario)")
-    public ComprobantePdf generarDePedido(Long idPedido) { // <-- Ya no necesitas pasar el 'Usuario solicitante' como parámetro
+    public ComprobantePdf generarDePedido(Long idPedido) {
         Pedidos pedido = pedidosRepository.findById(idPedido)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Pedido", idPedido));
 
@@ -99,11 +102,12 @@ public class ComprobantePdfService {
     }
 
     // ÓRDENES DE SERVICIO
+    /** Genera el comprobante PDF de la orden indicada. */
     @Transactional(readOnly = true)
     // ADMIN, GERENTE y VENDEDOR entran directo. CLIENTE solo si es su orden.
     @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'GERENTE_GENERAL', 'VENDEDOR') " +
             "|| (hasRole('CLIENTE') && @ordenesServicioRepository.findById(#idOrden).orElse(null)?.cliente?.idUsuario == principal.idUsuario)")
-    public ComprobantePdf generarDeOrdenServicio(Long idOrden) { // <-- Tampoco necesitas el 'Usuario solicitante' aquí
+    public ComprobantePdf generarDeOrdenServicio(Long idOrden) {
         OrdenesServicio orden = ordenesRepository.findById(idOrden)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Orden de servicio", idOrden));
 

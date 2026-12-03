@@ -16,6 +16,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
+/** Emite y valida los tokens JWT de sesión. */
 @Service
 public class JwtService {
 
@@ -26,16 +27,19 @@ public class JwtService {
     private long jwtExpiration;
 
     // Extrae el correo (username) del token
+    /** Obtiene el nombre de usuario del token. */
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
     }
 
     // Genera el token solo con los datos del usuario
+    /** Emite un token para el usuario indicado. */
     public String generateToken(UserDetails userDetails) {
         return generateToken(new HashMap<>(), userDetails);
     }
 
     // Genera el token con "claims" extra (ej. el Rol del usuario para React)
+    /** Emite un token con los datos adicionales indicados. */
     public String generateToken(Map<String, Object> extraClaims, UserDetails userDetails) {
         return Jwts.builder()
                 .setClaims(extraClaims)
@@ -47,6 +51,7 @@ public class JwtService {
     }
 
     // Valida que el token pertenezca al usuario, no haya expirado y su sesión siga vigente
+    /** Comprueba la validez del token para la cuenta y su sesión vigente. */
     public boolean isTokenValid(String token, UserDetails userDetails) {
         final String username = extractUsername(token);
         return (username.equals(userDetails.getUsername()))
@@ -73,6 +78,7 @@ public class JwtService {
         return extractClaim(token, Claims::getExpiration);
     }
 
+    /** Extrae del token el dato seleccionado por la función recibida. */
     public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
         final Claims claims = extractAllClaims(token);
         return claimsResolver.apply(claims);

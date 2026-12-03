@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
  * - Inventario completo en Excel (Apache POI)
  * - Registro de ventas en PDF (JasperReports), por mes o por año, con vista previa
  */
+/** Ofrece al gerente la descarga del inventario en Excel y del registro de ventas en PDF. */
 @Slf4j
 @RestController
 @RequestMapping("/gerente/reportes")
@@ -31,6 +32,7 @@ public class GerenteReporteController {
     private final ReporteVentasService reporteVentasService;
 
     // GET /gerente/reportes/productos/excel
+    /** Devuelve el archivo Excel con las existencias del inventario. */
     @GetMapping("/productos/excel")
     public ResponseEntity<byte[]> descargarInventarioExcel() {
         log.info("AUDITORÍA: el gerente general solicitó el registro de inventario en Excel");
@@ -47,6 +49,7 @@ public class GerenteReporteController {
     //   - con mes  -> ventas de ese mes
     //   - sin mes  -> ventas de todo el año
     // Se responde "inline": el navegador lo muestra en la vista previa (igual que el comprobante).
+    /** Devuelve el registro de ventas en PDF para el periodo y alcance solicitados. */
     @GetMapping("/ventas/pdf")
     public ResponseEntity<byte[]> registroVentasPdf(
             @RequestParam int anio,
