@@ -1,6 +1,6 @@
 # =====================================================
-# .gitignore - APLICACION-WEB-ROKER-PERU-S.A.
-# Estructura: backend/ + frontend/
+# .gitignore - APLICACION-WEB-ROKER-PERU-SA
+# Estructura: backend/ + frontend/ + deployment/ + scripts/ + docs/
 # =====================================================
 
 # ----- SECRETOS Y CONFIGURACIÓN LOCAL -----
@@ -16,6 +16,16 @@ config.local.*
 secrets.*
 credentials.json
 service-account*.json
+# Variables de Tomcat con credenciales reales
+setenv.bat
+setenv.sh
+
+# ----- RESPALDOS (datos y credencial cifrada) -----
+RespaldoBDRoker/
+pg_pass.txt
+*.sha256
+# Script generado por el instalador (contiene rutas de cada equipo)
+scripts/respaldo_local.ps1
 
 # ----- NODE.JS / FRONTEND -----
 node_modules/
@@ -35,13 +45,9 @@ pnpm-debug.log*
 dist/
 build/
 out/
-.next/
-.nuxt/
-.angular/
 .vite/
-.svelte-kit/
-.parcel-cache/
 .cache/
+.parcel-cache/
 .turbo/
 storybook-static/
 
@@ -53,30 +59,14 @@ cypress/screenshots/
 playwright-report/
 test-results/
 
-
-
-# ----- JAVA / SPRING BOOT / MAVEN / GRADLE -----
+# ----- JAVA / SPRING BOOT / MAVEN -----
 target/
-dest/
-dist/
 *.class
 *.jar
 *.war
 *.ear
-.gradle/
 .mvn/wrapper/maven-wrapper.jar
 hs_err_pid*
-
-# ----- .NET 
-bin/
-obj/
-*.user
-*.suo
-.vs/
-[Dd]ebug/
-[Rr]elease/
-appsettings.Development.json
-appsettings.Local.json
 
 # ----- BASES DE DATOS Y ARCHIVOS SUBIDOS -----
 *.sqlite
@@ -88,7 +78,6 @@ appsettings.Local.json
 uploads/
 backend/uploads/
 backend/public/uploads/
-
 
 # ----- LOGS Y TEMPORALES -----
 *.log
@@ -117,8 +106,6 @@ pids/
 *.iml
 *.iws
 *.ipr
-*.sublime-project
-*.sublime-workspace
 *.swp
 *.swo
 *~
@@ -129,15 +116,9 @@ pids/
 .apt_generated
 .springBeans
 .sts4-cache
-.nb-gradle/
-nbproject/private/
-nbbuild/
-nbdist/
 
 # ----- SISTEMA OPERATIVO -----
 .DS_Store
-.AppleDouble
-.LSOverride
 ._*
 Thumbs.db
 ehthumbs.db
@@ -145,13 +126,14 @@ Desktop.ini
 $RECYCLE.BIN/
 
 # ----- ARCHIVOS COMPRIMIDOS Y PESADOS -----
+# (los paquetes se publican en GitHub Releases, no en el repositorio)
 *.zip
 *.rar
 *.7z
 *.tar
 *.tar.gz
 
-# ----- ARCHIVOS GENERADOS POR IDEs -----
+# ----- GENERADOS POR IDEs / LOCALES -----
 HELP.md
 # Estado local del cargador de datos
 .local/
