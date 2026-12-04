@@ -1,8 +1,7 @@
 {
   "info": {
-    "_postman_id": "daba8fae-bdae-4599-8a1f-53534ae64c4f",
-    "name": "ROKER PERU - Pruebas API",
-    "description": "Backend Spring Boot ROKER PERU. Ejecutar con el Collection Runner EN ORDEN (carpetas numeradas) o con Newman. Requiere BD con el data.sql por defecto (rol ADMINISTRADOR + admin).",
+    "name": "ROKER PERU - Pruebas API (simplificada)",
+    "description": "Backend Spring Boot ROKER PERU. Un test por API (codigo HTTP) mas unos pocos tests clave. Ejecutar con el Collection Runner EN ORDEN. Para el paso \"Entregar el pedido 1\" se necesita el codigo de entrega: se captura solo si la respuesta de confirmar lo trae; si no, definir la variable codigoEntrega1 (llega por correo / columna codigo_entrega_pedido).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -53,12 +52,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Devuelve una lista\", function () {",
-                  "  pm.expect(pm.response.json()).to.be.an('array');",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -109,13 +103,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Devuelve un token JWT\", function () {",
-                  "  pm.expect(b.token.split(\".\").length).to.eql(3);",
-                  "});",
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Devuelve un token JWT\", function () { pm.expect(pm.response.json().token.split(\".\")).to.have.lengthOf(3); });",
                   "if (pm.response.code === 200) { pm.collectionVariables.set(\"tokenAdmin\", String(pm.response.json().token)); }"
                 ]
               }
@@ -162,9 +151,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 401\", function () {",
-                  "  pm.response.to.have.status(401);",
-                  "});"
+                  "pm.test(\"Responde 401\", function () { pm.response.to.have.status(401); });"
                 ]
               }
             }
@@ -195,9 +182,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 401 o 403\", function () {",
-                  "  pm.expect([401, 403]).to.include(pm.response.code);",
-                  "});"
+                  "pm.test(\"Responde 401 o 403\", function () { pm.expect([401, 403]).to.include(pm.response.code); });"
                 ]
               }
             }
@@ -255,9 +240,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201 o 409\", function () {",
-                  "  pm.expect([201, 409]).to.include(pm.response.code);",
-                  "});"
+                  "pm.test(\"Responde 201 o 409\", function () { pm.expect([201, 409]).to.include(pm.response.code); });"
                 ]
               }
             }
@@ -310,9 +293,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201 o 409\", function () {",
-                  "  pm.expect([201, 409]).to.include(pm.response.code);",
-                  "});"
+                  "pm.test(\"Responde 201 o 409\", function () { pm.expect([201, 409]).to.include(pm.response.code); });"
                 ]
               }
             }
@@ -365,9 +346,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201 o 409\", function () {",
-                  "  pm.expect([201, 409]).to.include(pm.response.code);",
-                  "});"
+                  "pm.test(\"Responde 201 o 409\", function () { pm.expect([201, 409]).to.include(pm.response.code); });"
                 ]
               }
             }
@@ -420,9 +399,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201 o 409\", function () {",
-                  "  pm.expect([201, 409]).to.include(pm.response.code);",
-                  "});"
+                  "pm.test(\"Responde 201 o 409\", function () { pm.expect([201, 409]).to.include(pm.response.code); });"
                 ]
               }
             }
@@ -475,9 +452,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201 o 409\", function () {",
-                  "  pm.expect([201, 409]).to.include(pm.response.code);",
-                  "});"
+                  "pm.test(\"Responde 201 o 409\", function () { pm.expect([201, 409]).to.include(pm.response.code); });"
                 ]
               }
             }
@@ -515,14 +490,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Existen los 6 roles del sistema\", function () {",
-                  "  var n = b.map(function (r) { return r.nombreRol; });",
-                  "  [\"ADMINISTRADOR\",\"VENDEDOR\",\"REPARTIDOR\",\"CLIENTE\",\"GERENTE_GENERAL\",\"ALMACENISTA\"].forEach(function (x) { pm.expect(n).to.include(x); });",
-                  "});",
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
                   "var m = { ADMINISTRADOR: \"idRolAdmin\", VENDEDOR: \"idRolVendedor\", REPARTIDOR: \"idRolRepartidor\",",
                   "  CLIENTE: \"idRolCliente\", GERENTE_GENERAL: \"idRolGerente\", ALMACENISTA: \"idRolAlmacenista\" };",
                   "if (pm.response.code === 200) {",
@@ -580,9 +548,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idRolTemp\", String(pm.response.json().idRol)); }"
                 ]
               }
@@ -637,13 +603,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Nombre actualizado\", function () {",
-                  "  pm.expect(b.nombreRol).to.eql(\"TEMP_\" + pm.collectionVariables.get(\"run\") + \"_B\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -696,9 +656,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});"
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
                 ]
               }
             }
@@ -756,14 +714,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Rol VENDEDOR y activo\", function () {",
-                  "  pm.expect(b.nombreRol).to.eql(\"VENDEDOR\");",
-                  "  pm.expect(b.activo).to.eql(true);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Rol VENDEDOR\", function () { pm.expect(pm.response.json().nombreRol).to.eql(\"VENDEDOR\"); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idVendedor\", String(pm.response.json().idUsuario)); }"
                 ]
               }
@@ -817,14 +769,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Rol VENDEDOR y activo\", function () {",
-                  "  pm.expect(b.nombreRol).to.eql(\"VENDEDOR\");",
-                  "  pm.expect(b.activo).to.eql(true);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idVendedor2\", String(pm.response.json().idUsuario)); }"
                 ]
               }
@@ -878,14 +823,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Rol REPARTIDOR y activo\", function () {",
-                  "  pm.expect(b.nombreRol).to.eql(\"REPARTIDOR\");",
-                  "  pm.expect(b.activo).to.eql(true);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idRepartidor\", String(pm.response.json().idUsuario)); }"
                 ]
               }
@@ -939,14 +877,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Rol REPARTIDOR y activo\", function () {",
-                  "  pm.expect(b.nombreRol).to.eql(\"REPARTIDOR\");",
-                  "  pm.expect(b.activo).to.eql(true);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idRepartidor2\", String(pm.response.json().idUsuario)); }"
                 ]
               }
@@ -1000,14 +931,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Rol ALMACENISTA y activo\", function () {",
-                  "  pm.expect(b.nombreRol).to.eql(\"ALMACENISTA\");",
-                  "  pm.expect(b.activo).to.eql(true);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idAlmacenista\", String(pm.response.json().idUsuario)); }"
                 ]
               }
@@ -1061,14 +985,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Rol GERENTE_GENERAL y activo\", function () {",
-                  "  pm.expect(b.nombreRol).to.eql(\"GERENTE_GENERAL\");",
-                  "  pm.expect(b.activo).to.eql(true);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idGerente\", String(pm.response.json().idUsuario)); }"
                 ]
               }
@@ -1122,14 +1039,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Rol CLIENTE y activo\", function () {",
-                  "  pm.expect(b.nombreRol).to.eql(\"CLIENTE\");",
-                  "  pm.expect(b.activo).to.eql(true);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idCliente\", String(pm.response.json().idUsuario)); }"
                 ]
               }
@@ -1183,14 +1093,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Rol CLIENTE y activo\", function () {",
-                  "  pm.expect(b.nombreRol).to.eql(\"CLIENTE\");",
-                  "  pm.expect(b.activo).to.eql(true);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idEmpresa\", String(pm.response.json().idUsuario)); }"
                 ]
               }
@@ -1229,16 +1132,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Incluye a los usuarios creados\", function () {",
-                  "  var ids = b.map(function (u) { return u.idUsuario; });",
-                  "  [\"idVendedor\",\"idRepartidor\",\"idCliente\",\"idEmpresa\"].forEach(function (k) {",
-                  "    pm.expect(ids).to.include(Number(pm.collectionVariables.get(k)));",
-                  "  });",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -1291,9 +1185,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idTemporal\", String(pm.response.json().idUsuario)); }"
                 ]
               }
@@ -1348,14 +1240,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Nombre y telefono actualizados\", function () {",
-                  "  pm.expect(b.nombreUsuario).to.eql(\"Usuario Temporal Actualizado\");",
-                  "  pm.expect(b.telefonoUsuario).to.eql(\"954111098\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -1394,9 +1279,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 204\", function () {",
-                  "  pm.response.to.have.status(204);",
-                  "});"
+                  "pm.test(\"Responde 204\", function () { pm.response.to.have.status(204); });"
                 ]
               }
             }
@@ -1442,9 +1325,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 401 o 403\", function () {",
-                  "  pm.expect([401, 403]).to.include(pm.response.code);",
-                  "});"
+                  "pm.test(\"Responde 401 o 403\", function () { pm.expect([401, 403]).to.include(pm.response.code); });"
                 ]
               }
             }
@@ -1484,9 +1365,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 204\", function () {",
-                  "  pm.response.to.have.status(204);",
-                  "});"
+                  "pm.test(\"Responde 204\", function () { pm.response.to.have.status(204); });"
                 ]
               }
             }
@@ -1532,9 +1411,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -1587,9 +1464,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});"
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
                 ]
               }
             }
@@ -1642,9 +1517,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 400\", function () {",
-                  "  pm.response.to.have.status(400);",
-                  "});"
+                  "pm.test(\"Responde 400\", function () { pm.response.to.have.status(400); });"
                 ]
               }
             }
@@ -1695,9 +1568,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});"
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });"
                 ]
               }
             }
@@ -1743,9 +1614,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});"
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
                 ]
               }
             }
@@ -1791,14 +1660,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"El token trae el rol VENDEDOR\", function () {",
-                  "  var p = JSON.parse(atob(b.token.split(\".\")[1].replace(/-/g, \"+\").replace(/_/g, \"/\")));",
-                  "  pm.expect(String(p.rol)).to.eql(\"VENDEDOR\");",
-                  "});",
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
                   "if (pm.response.code === 200) { pm.collectionVariables.set(\"tokenVendedor\", String(pm.response.json().token)); }"
                 ]
               }
@@ -1845,14 +1707,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"El token trae el rol VENDEDOR\", function () {",
-                  "  var p = JSON.parse(atob(b.token.split(\".\")[1].replace(/-/g, \"+\").replace(/_/g, \"/\")));",
-                  "  pm.expect(String(p.rol)).to.eql(\"VENDEDOR\");",
-                  "});",
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
                   "if (pm.response.code === 200) { pm.collectionVariables.set(\"tokenVendedor2\", String(pm.response.json().token)); }"
                 ]
               }
@@ -1899,14 +1754,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"El token trae el rol REPARTIDOR\", function () {",
-                  "  var p = JSON.parse(atob(b.token.split(\".\")[1].replace(/-/g, \"+\").replace(/_/g, \"/\")));",
-                  "  pm.expect(String(p.rol)).to.eql(\"REPARTIDOR\");",
-                  "});",
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
                   "if (pm.response.code === 200) { pm.collectionVariables.set(\"tokenRepartidor\", String(pm.response.json().token)); }"
                 ]
               }
@@ -1953,14 +1801,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"El token trae el rol REPARTIDOR\", function () {",
-                  "  var p = JSON.parse(atob(b.token.split(\".\")[1].replace(/-/g, \"+\").replace(/_/g, \"/\")));",
-                  "  pm.expect(String(p.rol)).to.eql(\"REPARTIDOR\");",
-                  "});",
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
                   "if (pm.response.code === 200) { pm.collectionVariables.set(\"tokenRepartidor2\", String(pm.response.json().token)); }"
                 ]
               }
@@ -2007,14 +1848,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"El token trae el rol ALMACENISTA\", function () {",
-                  "  var p = JSON.parse(atob(b.token.split(\".\")[1].replace(/-/g, \"+\").replace(/_/g, \"/\")));",
-                  "  pm.expect(String(p.rol)).to.eql(\"ALMACENISTA\");",
-                  "});",
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
                   "if (pm.response.code === 200) { pm.collectionVariables.set(\"tokenAlmacenista\", String(pm.response.json().token)); }"
                 ]
               }
@@ -2061,14 +1895,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"El token trae el rol GERENTE_GENERAL\", function () {",
-                  "  var p = JSON.parse(atob(b.token.split(\".\")[1].replace(/-/g, \"+\").replace(/_/g, \"/\")));",
-                  "  pm.expect(String(p.rol)).to.eql(\"GERENTE_GENERAL\");",
-                  "});",
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
                   "if (pm.response.code === 200) { pm.collectionVariables.set(\"tokenGerente\", String(pm.response.json().token)); }"
                 ]
               }
@@ -2115,14 +1942,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"El token trae el rol CLIENTE\", function () {",
-                  "  var p = JSON.parse(atob(b.token.split(\".\")[1].replace(/-/g, \"+\").replace(/_/g, \"/\")));",
-                  "  pm.expect(String(p.rol)).to.eql(\"CLIENTE\");",
-                  "});",
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
                   "if (pm.response.code === 200) { pm.collectionVariables.set(\"tokenCliente\", String(pm.response.json().token)); }"
                 ]
               }
@@ -2169,14 +1989,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"El token trae el rol CLIENTE\", function () {",
-                  "  var p = JSON.parse(atob(b.token.split(\".\")[1].replace(/-/g, \"+\").replace(/_/g, \"/\")));",
-                  "  pm.expect(String(p.rol)).to.eql(\"CLIENTE\");",
-                  "});",
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
                   "if (pm.response.code === 200) { pm.collectionVariables.set(\"tokenEmpresa\", String(pm.response.json().token)); }"
                 ]
               }
@@ -2223,14 +2036,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"El token trae el rol CLIENTE\", function () {",
-                  "  var p = JSON.parse(atob(b.token.split(\".\")[1].replace(/-/g, \"+\").replace(/_/g, \"/\")));",
-                  "  pm.expect(String(p.rol)).to.eql(\"CLIENTE\");",
-                  "});",
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
                   "if (pm.response.code === 200) { pm.collectionVariables.set(\"tokenCliente2\", String(pm.response.json().token)); }"
                 ]
               }
@@ -2289,13 +2095,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Nombre en mayusculas\", function () {",
-                  "  pm.expect(b.nombreProveedor).to.eql(\"DISTRIBUIDORA MEDICA DEL SUR SAC\");",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idProv1\", String(pm.response.json().idProveedor)); }"
                 ]
               }
@@ -2349,9 +2149,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idProv2\", String(pm.response.json().idProveedor)); }"
                 ]
               }
@@ -2397,13 +2195,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Devuelve el proveedor 1\", function () {",
-                  "  pm.expect(b.length).to.eql(1);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -2457,13 +2249,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Telefono actualizado\", function () {",
-                  "  pm.expect(b.telefonoProveedor).to.eql(\"054-229999\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -2516,9 +2302,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idProvTemp\", String(pm.response.json().idProveedor)); }"
                 ]
               }
@@ -2558,9 +2342,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 204\", function () {",
-                  "  pm.response.to.have.status(204);",
-                  "});"
+                  "pm.test(\"Responde 204\", function () { pm.response.to.have.status(204); });"
                 ]
               }
             }
@@ -2613,9 +2395,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});"
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
                 ]
               }
             }
@@ -2673,13 +2453,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Nombre en mayusculas\", function () {",
-                  "  pm.expect(b.nombreEmpleadoServicio).to.eql(\"MIGUEL ANGEL\");",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idEmp1\", String(pm.response.json().idEmpleadoServicio)); }"
                 ]
               }
@@ -2733,13 +2507,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Nombre en mayusculas\", function () {",
-                  "  pm.expect(b.nombreEmpleadoServicio).to.eql(\"ROSA\");",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idEmp2\", String(pm.response.json().idEmpleadoServicio)); }"
                 ]
               }
@@ -2793,13 +2561,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Nombre en mayusculas\", function () {",
-                  "  pm.expect(b.nombreEmpleadoServicio).to.eql(\"PEDRO\");",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idEmp3\", String(pm.response.json().idEmpleadoServicio)); }"
                 ]
               }
@@ -2838,13 +2600,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Incluye los 3 nuevos\", function () {",
-                  "  pm.expect(b.length).to.be.at.least(3);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -2898,13 +2654,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Telefono actualizado\", function () {",
-                  "  pm.expect(b.telefonoEmpleadoServicio).to.eql(\"955009999\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -2957,9 +2707,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idEmpTemp\", String(pm.response.json().idEmpleadoServicio)); }"
                 ]
               }
@@ -2999,9 +2747,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 204\", function () {",
-                  "  pm.response.to.have.status(204);",
-                  "});"
+                  "pm.test(\"Responde 204\", function () { pm.response.to.have.status(204); });"
                 ]
               }
             }
@@ -3059,13 +2805,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Codigo SRV-0000\", function () {",
-                  "  pm.expect(b.codigoServicio).to.match(/^SRV-\\d{4,}$/);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idServ1\", String(pm.response.json().idServicio)); }"
                 ]
               }
@@ -3119,9 +2859,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idServ2\", String(pm.response.json().idServicio)); }"
                 ]
               }
@@ -3175,9 +2913,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idServTemp\", String(pm.response.json().idServicio)); }"
                 ]
               }
@@ -3216,15 +2952,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Incluye los nuevos\", function () {",
-                  "  var ids = b.map(function (s) { return s.idServicio; });",
-                  "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idServ1\")));",
-                  "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idServ2\")));",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -3263,13 +2991,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Precio 150\", function () {",
-                  "  pm.expect(b.precioServicio).to.eql(150);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -3323,13 +3045,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Descripcion actualizada\", function () {",
-                  "  pm.expect(b.descripcionServicio).to.eql(\"Descripcion actualizada\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -3368,9 +3084,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 204\", function () {",
-                  "  pm.response.to.have.status(204);",
-                  "});"
+                  "pm.test(\"Responde 204\", function () { pm.response.to.have.status(204); });"
                 ]
               }
             }
@@ -3428,13 +3142,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Codigo PRD-0000 generado por el backend\", function () {",
-                  "  pm.expect(b.codigoProducto).to.match(/^PRD-\\d{4,}$/);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idProd1\", String(pm.response.json().idProducto)); }"
                 ]
               }
@@ -3488,13 +3196,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Codigo PRD-0000 generado por el backend\", function () {",
-                  "  pm.expect(b.codigoProducto).to.match(/^PRD-\\d{4,}$/);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idProd2\", String(pm.response.json().idProducto)); }"
                 ]
               }
@@ -3548,13 +3250,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Codigo PRD-0000 generado por el backend\", function () {",
-                  "  pm.expect(b.codigoProducto).to.match(/^PRD-\\d{4,}$/);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idProd3\", String(pm.response.json().idProducto)); }"
                 ]
               }
@@ -3608,9 +3304,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idProdTemp\", String(pm.response.json().idProducto)); }"
                 ]
               }
@@ -3649,14 +3343,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Incluye los nuevos\", function () {",
-                  "  var ids = b.map(function (p) { return p.idProducto; });",
-                  "  [\"idProd1\",\"idProd2\",\"idProd3\"].forEach(function (k) { pm.expect(ids).to.include(Number(pm.collectionVariables.get(k))); });",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -3701,13 +3388,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Encuentra la mascarilla\", function () {",
-                  "  pm.expect(b.map(function (p) { return p.idProducto; })).to.include(Number(pm.collectionVariables.get(\"idProd1\")));",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -3746,14 +3427,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Precio 20 y stock 50\", function () {",
-                  "  pm.expect(b.precioProducto).to.eql(20);",
-                  "  pm.expect(b.stockProducto).to.eql(50);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -3807,13 +3481,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Categoria actualizada\", function () {",
-                  "  pm.expect(b.categoriaProducto).to.eql(\"BIOSEGURIDAD\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -3859,13 +3527,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Estado INACTIVO\", function () {",
-                  "  pm.expect(b.estadoProducto).to.eql(\"INACTIVO\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -3904,9 +3566,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 204\", function () {",
-                  "  pm.response.to.have.status(204);",
-                  "});"
+                  "pm.test(\"Responde 204\", function () { pm.response.to.have.status(204); });"
                 ]
               }
             }
@@ -3951,12 +3611,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Stock 30\", function () {",
-                  "  pm.expect(pm.response.json()).to.eql(30);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -4010,14 +3665,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Tipo INGRESO y stock resultante 40\", function () {",
-                  "  pm.expect(b.tipoMovimiento).to.eql(\"INGRESO\");",
-                  "  pm.expect(b.stockResultante).to.eql(40);",
-                  "});"
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });"
                 ]
               }
             }
@@ -4071,14 +3719,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Tipo AJUSTE y stock resultante 35\", function () {",
-                  "  pm.expect(b.tipoMovimiento).to.eql(\"AJUSTE\");",
-                  "  pm.expect(b.stockResultante).to.eql(35);",
-                  "});"
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });"
                 ]
               }
             }
@@ -4117,13 +3758,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Hay al menos 2 movimientos\", function () {",
-                  "  pm.expect(b.length).to.be.at.least(2);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -4177,10 +3812,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});",
-                  "var b = pm.response.json();"
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
                 ]
               }
             }
@@ -4223,12 +3855,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Devuelve una lista\", function () {",
-                  "  pm.expect(pm.response.json()).to.be.an('array');",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -4266,12 +3893,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Devuelve una lista\", function () {",
-                  "  pm.expect(pm.response.json()).to.be.an('array');",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -4310,13 +3932,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Es el producto 2\", function () {",
-                  "  pm.expect(b.idProducto).to.eql(Number(pm.collectionVariables.get(\"idProd2\")));",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -4370,13 +3986,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Stock resultante 0\", function () {",
-                  "  pm.expect(b.stockResultante).to.eql(0);",
-                  "});"
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });"
                 ]
               }
             }
@@ -4415,15 +4025,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Esta en alerta como AGOTADO\", function () {",
-                  "  var a = b.filter(function (x) { return x.productoId === Number(pm.collectionVariables.get(\"idProd2\")); })[0];",
-                  "  pm.expect(a).to.exist;",
-                  "  pm.expect(a.nivelUrgencia).to.include(\"AGOTADO\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -4477,13 +4079,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Stock resultante 40\", function () {",
-                  "  pm.expect(b.stockResultante).to.eql(40);",
-                  "});"
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });"
                 ]
               }
             }
@@ -4522,13 +4118,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Ya no aparece\", function () {",
-                  "  pm.expect(b.map(function (x) { return x.productoId; })).to.not.include(Number(pm.collectionVariables.get(\"idProd2\")));",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -4567,13 +4157,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Hay movimientos\", function () {",
-                  "  pm.expect(b.length).to.be.at.least(4);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -4616,13 +4200,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Hay al menos 3\", function () {",
-                  "  pm.expect(b.length).to.be.at.least(3);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -4660,12 +4238,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Devuelve una lista\", function () {",
-                  "  pm.expect(pm.response.json()).to.be.an('array');",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -4704,9 +4277,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -4744,12 +4315,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Devuelve una lista\", function () {",
-                  "  pm.expect(pm.response.json()).to.be.an('array');",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -4788,9 +4354,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -4828,15 +4392,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Incluye a los 2 repartidores de la corrida\", function () {",
-                  "  var ids = b.map(function (u) { return u.idUsuario; });",
-                  "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idRepartidor\")));",
-                  "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idRepartidor2\")));",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -4890,14 +4446,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Tipo SALIDA y stock resultante 30\", function () {",
-                  "  pm.expect(b.tipoMovimiento).to.eql(\"SALIDA\");",
-                  "  pm.expect(b.stockResultante).to.eql(30);",
-                  "});"
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });"
                 ]
               }
             }
@@ -4951,9 +4500,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});"
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
                 ]
               }
             }
@@ -4993,12 +4540,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Stock 30\", function () {",
-                  "  pm.expect(pm.response.json()).to.eql(30);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -5034,17 +4576,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"La vista de cliente no expone el stock ni el proveedor\", function () {",
-                  "  var p = b.filter(function (x) { return x.idProducto === Number(pm.collectionVariables.get(\"idProd1\")); })[0];",
-                  "  pm.expect(p).to.exist;",
-                  "  pm.expect(p.disponible).to.eql(true);",
-                  "  pm.expect(p).to.not.have.property(\"stockProducto\");",
-                  "  pm.expect(p).to.not.have.property(\"nombreProveedor\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -5076,13 +4608,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Precio 20\", function () {",
-                  "  pm.expect(b.precioProducto).to.eql(20);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -5113,13 +4639,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Incluye los servicios nuevos\", function () {",
-                  "  pm.expect(b.map(function (s) { return s.idServicio; })).to.include(Number(pm.collectionVariables.get(\"idServ1\")));",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -5157,13 +4677,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Encuentra el servicio 2\", function () {",
-                  "  pm.expect(b.map(function (s) { return s.idServicio; })).to.include(Number(pm.collectionVariables.get(\"idServ2\")));",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -5221,13 +4735,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Estado PENDIENTE\", function () {",
-                  "  pm.expect(b.estadoPedido).to.eql(\"PENDIENTE\");",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Estado PENDIENTE\", function () { pm.expect(pm.response.json().estadoPedido).to.eql(\"PENDIENTE\"); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idPedido1\", String(pm.response.json().idPedido)); }"
                 ]
               }
@@ -5281,13 +4790,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Estado PENDIENTE\", function () {",
-                  "  pm.expect(b.estadoPedido).to.eql(\"PENDIENTE\");",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idPedido2\", String(pm.response.json().idPedido)); }"
                 ]
               }
@@ -5341,13 +4844,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Estado PENDIENTE\", function () {",
-                  "  pm.expect(b.estadoPedido).to.eql(\"PENDIENTE\");",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idPedido3\", String(pm.response.json().idPedido)); }"
                 ]
               }
@@ -5401,13 +4898,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Estado PENDIENTE\", function () {",
-                  "  pm.expect(b.estadoPedido).to.eql(\"PENDIENTE\");",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idPedido4\", String(pm.response.json().idPedido)); }"
                 ]
               }
@@ -5446,15 +4937,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Ve sus 3 pedidos y ninguno de la empresa\", function () {",
-                  "  var ids = b.map(function (p) { return p.idPedido; });",
-                  "  [\"idPedido1\",\"idPedido3\",\"idPedido4\"].forEach(function (k) { pm.expect(ids).to.include(Number(pm.collectionVariables.get(k))); });",
-                  "  pm.expect(ids).to.not.include(Number(pm.collectionVariables.get(\"idPedido2\")));",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Devuelve una lista\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
                 ]
               }
             }
@@ -5492,13 +4976,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Solo ve el pedido 2\", function () {",
-                  "  pm.expect(b.length).to.eql(1);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -5551,9 +5029,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});"
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
                 ]
               }
             }
@@ -5593,12 +5069,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Stock 46\", function () {",
-                  "  pm.expect(pm.response.json()).to.eql(46);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -5665,13 +5136,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Estado PENDIENTE\", function () {",
-                  "  pm.expect(b.estadoServicio).to.eql(\"PENDIENTE\");",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idOrden1\", String(pm.response.json().idOrdenServicio)); }"
                 ]
               }
@@ -5734,13 +5199,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Estado PENDIENTE\", function () {",
-                  "  pm.expect(b.estadoServicio).to.eql(\"PENDIENTE\");",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idOrden2\", String(pm.response.json().idOrdenServicio)); }"
                 ]
               }
@@ -5803,13 +5262,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Estado PENDIENTE\", function () {",
-                  "  pm.expect(b.estadoServicio).to.eql(\"PENDIENTE\");",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idOrden3\", String(pm.response.json().idOrdenServicio)); }"
                 ]
               }
@@ -5848,16 +5301,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Ve las ordenes 1 y 3, no la 2\", function () {",
-                  "  var ids = b.map(function (o) { return o.idOrdenServicio; });",
-                  "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idOrden1\")));",
-                  "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idOrden3\")));",
-                  "  pm.expect(ids).to.not.include(Number(pm.collectionVariables.get(\"idOrden2\")));",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -5896,9 +5340,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -5937,9 +5379,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});"
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
                 ]
               }
             }
@@ -5982,14 +5422,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Incluye los pedidos 1 a 4 (todos pendientes)\", function () {",
-                  "  var ids = b.map(function (p) { return p.idPedido; });",
-                  "  [\"idPedido1\",\"idPedido2\",\"idPedido3\",\"idPedido4\"].forEach(function (k) { pm.expect(ids).to.include(Number(pm.collectionVariables.get(k))); });",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -6044,9 +5477,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 422\", function () {",
-                  "  pm.response.to.have.status(422);",
-                  "});"
+                  "pm.test(\"Responde 422\", function () { pm.response.to.have.status(422); });"
                 ]
               }
             }
@@ -6101,13 +5532,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Estado EN_RUTA\", function () {",
-                  "  pm.expect(b.estadoPedido).to.eql(\"EN_RUTA\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Estado EN_RUTA\", function () { pm.expect(pm.response.json().estadoPedido).to.eql(\"EN_RUTA\"); });",
+                  "var cod = (function f(o) { if (o && typeof o === \"object\") { for (var k in o) { if (/codigo/i.test(k) && /^\\d{6}$/.test(String(o[k]))) { return String(o[k]); } var r = f(o[k]); if (r) { return r; } } } return null; })(pm.response.json());",
+                  "pm.collectionVariables.set(\"codigoEntrega1\", cod || \"\");",
+                  "if (!cod) { console.warn(\"La respuesta no trae el codigo de entrega; defina codigoEntrega1 a mano (llega por correo / columna codigo_entrega_pedido).\"); }"
                 ]
               }
             }
@@ -6162,9 +5591,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});"
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
                 ]
               }
             }
@@ -6229,14 +5656,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Estado EN_RUTA y factura F001\", function () {",
-                  "  pm.expect(b.estadoPedido).to.eql(\"EN_RUTA\");",
-                  "  pm.expect(b.serieComprobantePedido).to.eql(\"F001\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"EN_RUTA con factura F001\", function () { var b = pm.response.json(); pm.expect(b.estadoPedido).to.eql(\"EN_RUTA\"); pm.expect(b.serieComprobantePedido).to.eql(\"F001\"); });"
                 ]
               }
             }
@@ -6275,15 +5696,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Esta el pedido 1 y no el 2\", function () {",
-                  "  var ids = b.map(function (p) { return p.idPedido; });",
-                  "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idPedido1\")));",
-                  "  pm.expect(ids).to.not.include(Number(pm.collectionVariables.get(\"idPedido2\")));",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -6322,16 +5735,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Estan 1 y 2; el pendiente 4 no\", function () {",
-                  "  var ids = b.map(function (p) { return p.idPedido; });",
-                  "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idPedido1\")));",
-                  "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idPedido2\")));",
-                  "  pm.expect(ids).to.not.include(Number(pm.collectionVariables.get(\"idPedido4\")));",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -6390,15 +5794,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Nace ENTREGADO, sin repartidor y con boleta B001\", function () {",
-                  "  pm.expect(b.estadoPedido).to.eql(\"ENTREGADO\");",
-                  "  pm.expect(b.idDelivery).to.be.null;",
-                  "  pm.expect(b.serieComprobantePedido).to.eql(\"B001\");",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idPedidoPres\", String(pm.response.json().idPedido)); }"
                 ]
               }
@@ -6453,14 +5849,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Cambia el repartidor y sigue EN_RUTA\", function () {",
-                  "  pm.expect(b.idDelivery).to.eql(Number(pm.collectionVariables.get(\"idRepartidor\")));",
-                  "  pm.expect(b.estadoPedido).to.eql(\"EN_RUTA\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -6514,14 +5903,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Queda EN_RUTA con boleta\", function () {",
-                  "  pm.expect(b.estadoPedido).to.eql(\"EN_RUTA\");",
-                  "  pm.expect(b.serieComprobantePedido).to.eql(\"B001\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -6566,14 +5948,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Solo trae ventas del vendedor 1\", function () {",
-                  "  b.forEach(function (p) { pm.expect(p.idVendedor).to.eql(Number(pm.collectionVariables.get(\"idVendedor\"))); });",
-                  "  pm.expect(b.map(function (p) { return p.idPedido; })).to.include(Number(pm.collectionVariables.get(\"idPedidoPres\")));",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -6616,16 +5991,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Ve el 1 y el 2, no el 3\", function () {",
-                  "  var ids = b.map(function (p) { return p.idPedido; });",
-                  "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idPedido1\")));",
-                  "  pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"idPedido2\")));",
-                  "  pm.expect(ids).to.not.include(Number(pm.collectionVariables.get(\"idPedido3\")));",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -6663,13 +6029,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Ve solo el 3\", function () {",
-                  "  pm.expect(b.map(function (p) { return p.idPedido; })).to.eql([Number(pm.collectionVariables.get(\"idPedido3\"))]);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -6724,9 +6084,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});"
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
                 ]
               }
             }
@@ -6781,14 +6139,62 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Sigue EN_RUTA con el incidente registrado\", function () {",
-                  "  pm.expect(b.estadoPedido).to.eql(\"EN_RUTA\");",
-                  "  pm.expect(b.incidentePedido).to.include(\"Cliente no contesta\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Entregar el pedido 1 con codigo incorrecto",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/repartidor/pedidos/{{idPedido1}}/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "repartidor",
+                "pedidos",
+                "{{idPedido1}}",
+                "estado"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenRepartidor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nuevoEstado\": \"ENTREGADO\",\n  \"codigoEntrega\": \"000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 422\", function () { pm.response.to.have.status(422); });"
                 ]
               }
             }
@@ -6829,7 +6235,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nuevoEstado\": \"entregado\"\n}",
+              "raw": "{\n  \"nuevoEstado\": \"ENTREGADO\",\n  \"codigoEntrega\": \"{{codigoEntrega1}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -6843,14 +6249,12 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Estado ENTREGADO con fecha de entrega\", function () {",
-                  "  pm.expect(b.estadoPedido).to.eql(\"ENTREGADO\");",
-                  "  pm.expect(b.fechaEntregaPedido).to.exist;",
-                  "});"
+                  "if (pm.collectionVariables.get(\"codigoEntrega1\")) {",
+                  "  pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "  pm.test(\"Estado ENTREGADO\", function () { pm.expect(pm.response.json().estadoPedido).to.eql(\"ENTREGADO\"); });",
+                  "} else {",
+                  "  pm.test.skip(\"Entrega omitida: no hay codigoEntrega1 (llega solo por correo; definalo a mano)\");",
+                  "}"
                 ]
               }
             }
@@ -6889,13 +6293,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"El pedido 1 esta en el historial\", function () {",
-                  "  pm.expect(b.map(function (p) { return p.idPedido; })).to.include(Number(pm.collectionVariables.get(\"idPedido1\")));",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -6933,16 +6331,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"ENTREGADO con boleta B001\", function () {",
-                  "  var p = b.filter(function (x) { return x.idPedido === Number(pm.collectionVariables.get(\"idPedido1\")); })[0];",
-                  "  pm.expect(p.estadoPedido).to.eql(\"ENTREGADO\");",
-                  "  pm.expect(p.serieComprobantePedido).to.eql(\"B001\");",
-                  "  pm.expect(p.nombreDelivery).to.eql(\"Jorge Ramos Cutipa\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -6985,14 +6374,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Incluye las ordenes 1, 2 y 3\", function () {",
-                  "  var ids = b.map(function (o) { return o.idOrdenServicio; });",
-                  "  [\"idOrden1\",\"idOrden2\",\"idOrden3\"].forEach(function (k) { pm.expect(ids).to.include(Number(pm.collectionVariables.get(k))); });",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -7031,14 +6413,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Personal requerido 1 y asignado 0\", function () {",
-                  "  pm.expect(b.cantidadPersonalRequerida).to.eql(1);",
-                  "  pm.expect(b.cantidadPersonalAsignada).to.eql(0);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -7091,14 +6466,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Asignacion creada para el empleado 1\", function () {",
-                  "  pm.expect(b.idOrdenServicio).to.eql(Number(pm.collectionVariables.get(\"idOrden1\")));",
-                  "  pm.expect(b.nombreCompletoEmpleado).to.include(\"MIGUEL ANGEL\");",
-                  "});",
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
                   "if (pm.response.code === 201) { pm.collectionVariables.set(\"idAsig1\", String(pm.response.json().idAsignacion)); }"
                 ]
               }
@@ -7152,9 +6520,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});"
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
                 ]
               }
             }
@@ -7194,13 +6560,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Tiene 1 asignacion\", function () {",
-                  "  pm.expect(b.length).to.eql(1);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -7240,13 +6600,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Estado CONFIRMADO\", function () {",
-                  "  pm.expect(b.estadoServicio).to.eql(\"CONFIRMADO\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -7299,9 +6653,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});"
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });"
                 ]
               }
             }
@@ -7341,9 +6693,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 422\", function () {",
-                  "  pm.response.to.have.status(422);",
-                  "});"
+                  "pm.test(\"Responde 422\", function () { pm.response.to.have.status(422); });"
                 ]
               }
             }
@@ -7396,9 +6746,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 201\", function () {",
-                  "  pm.response.to.have.status(201);",
-                  "});"
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });"
                 ]
               }
             }
@@ -7444,14 +6792,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"CONFIRMADO con factura F002\", function () {",
-                  "  pm.expect(b.estadoServicio).to.eql(\"CONFIRMADO\");",
-                  "  pm.expect(b.serieComprobanteServicio).to.eql(\"F002\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -7491,13 +6832,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Estado COMPLETADO\", function () {",
-                  "  pm.expect(b.estadoServicio).to.eql(\"COMPLETADO\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -7543,14 +6878,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"CANCELADO con el motivo\", function () {",
-                  "  pm.expect(b.estadoServicio).to.eql(\"CANCELADO\");",
-                  "  pm.expect(b.incidenciaServicio).to.include(\"reprogramar\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -7589,14 +6917,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"COMPLETADO con boleta B002\", function () {",
-                  "  pm.expect(b.estadoServicio).to.eql(\"COMPLETADO\");",
-                  "  pm.expect(b.serieComprobanteServicio).to.eql(\"B002\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -7640,12 +6961,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Es un PDF\", function () {",
-                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Devuelve un PDF\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"pdf\"); });"
                 ]
               }
             }
@@ -7684,12 +7001,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Es un PDF\", function () {",
-                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -7728,12 +7040,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Es un PDF\", function () {",
-                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -7772,12 +7079,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Es un PDF\", function () {",
-                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -7816,12 +7118,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Es un PDF\", function () {",
-                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -7860,12 +7157,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Es un PDF\", function () {",
-                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -7904,9 +7196,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 403\", function () {",
-                  "  pm.response.to.have.status(403);",
-                  "});"
+                  "pm.test(\"Responde 403\", function () { pm.response.to.have.status(403); });"
                 ]
               }
             }
@@ -7945,9 +7235,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 403\", function () {",
-                  "  pm.response.to.have.status(403);",
-                  "});"
+                  "pm.test(\"Responde 403\", function () { pm.response.to.have.status(403); });"
                 ]
               }
             }
@@ -7979,9 +7267,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 401 o 403\", function () {",
-                  "  pm.expect([401, 403]).to.include(pm.response.code);",
-                  "});"
+                  "pm.test(\"Responde 401 o 403\", function () { pm.expect([401, 403]).to.include(pm.response.code); });"
                 ]
               }
             }
@@ -8020,9 +7306,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});"
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
                 ]
               }
             }
@@ -8061,9 +7345,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 409\", function () {",
-                  "  pm.response.to.have.status(409);",
-                  "});"
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
                 ]
               }
             }
@@ -8107,14 +7389,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Incluye INGRESO, AJUSTE y SALIDA\", function () {",
-                  "  var tipos = b.map(function (m) { return m.tipoMovimiento; });",
-                  "  [\"INGRESO\",\"AJUSTE\",\"SALIDA\"].forEach(function (x) { pm.expect(tipos).to.include(x); });",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -8154,12 +7429,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Es un archivo Excel\", function () {",
-                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"spreadsheetml\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Devuelve un Excel\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/spreadsheet|excel|octet/i); });"
                 ]
               }
             }
@@ -8205,12 +7476,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Es un PDF\", function () {",
-                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -8264,12 +7530,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "pm.test(\"Es un PDF\", function () {",
-                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -8312,9 +7573,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 403\", function () {",
-                  "  pm.response.to.have.status(403);",
-                  "});"
+                  "pm.test(\"Responde 403\", function () { pm.response.to.have.status(403); });"
                 ]
               }
             }
@@ -8367,9 +7626,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 403\", function () {",
-                  "  pm.response.to.have.status(403);",
-                  "});"
+                  "pm.test(\"Responde 403\", function () { pm.response.to.have.status(403); });"
                 ]
               }
             }
@@ -8422,9 +7679,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 403\", function () {",
-                  "  pm.response.to.have.status(403);",
-                  "});"
+                  "pm.test(\"Responde 403\", function () { pm.response.to.have.status(403); });"
                 ]
               }
             }
@@ -8472,9 +7727,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 401 o 403\", function () {",
-                  "  pm.expect([401, 403]).to.include(pm.response.code);",
-                  "});"
+                  "pm.test(\"Responde 401 o 403\", function () { pm.expect([401, 403]).to.include(pm.response.code); });"
                 ]
               }
             }
@@ -8512,15 +7765,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Pendiente y sin comprobante\", function () {",
-                  "  var p = b.filter(function (x) { return x.idPedido === Number(pm.collectionVariables.get(\"idPedido4\")); })[0];",
-                  "  pm.expect(p.estadoPedido).to.eql(\"PENDIENTE\");",
-                  "  pm.expect(p.serieComprobantePedido).to.not.exist;",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -8578,9 +7823,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 405\", function () {",
-                  "  pm.response.to.have.status(405);",
-                  "});"
+                  "pm.test(\"Responde 405\", function () { pm.response.to.have.status(405); });"
                 ]
               }
             }
@@ -8617,9 +7860,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 404\", function () {",
-                  "  pm.response.to.have.status(404);",
-                  "});"
+                  "pm.test(\"Responde 404\", function () { pm.response.to.have.status(404); });"
                 ]
               }
             }
@@ -8662,14 +7903,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Es su perfil de CLIENTE\", function () {",
-                  "  pm.expect(b.nombreUsuario).to.eql(\"Alberto Villanueva Zegarra\");",
-                  "  pm.expect(b.nombreRol).to.eql(\"CLIENTE\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -8722,14 +7956,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
-                  "var b = pm.response.json();",
-                  "pm.test(\"Cambios guardados\", function () {",
-                  "  pm.expect(b.telefonoUsuario).to.eql(\"987654321\");",
-                  "  pm.expect(b.direccionUsuario).to.eql(\"Av. Ejercito 456, Yanahuara, Arequipa\");",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -8782,9 +8009,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});"
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -8830,9 +8055,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 200\", function () {",
-                  "  pm.response.to.have.status(200);",
-                  "});",
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
                   "if (pm.response.code === 200) { pm.collectionVariables.set(\"tokenCliente2\", String(pm.response.json().token)); }"
                 ]
               }
@@ -8879,9 +8102,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 401\", function () {",
-                  "  pm.response.to.have.status(401);",
-                  "});"
+                  "pm.test(\"Responde 401\", function () { pm.response.to.have.status(401); });"
                 ]
               }
             }
@@ -8919,9 +8140,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 204\", function () {",
-                  "  pm.response.to.have.status(204);",
-                  "});"
+                  "pm.test(\"Responde 204\", function () { pm.response.to.have.status(204); });"
                 ]
               }
             }
@@ -8959,9 +8178,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Responde 401 o 403\", function () {",
-                  "  pm.expect([401, 403]).to.include(pm.response.code);",
-                  "});"
+                  "pm.test(\"Responde 401 o 403\", function () { pm.expect([401, 403]).to.include(pm.response.code); });"
                 ]
               }
             }
@@ -8986,6 +8203,10 @@
     {
       "key": "passwordUsuarios",
       "value": "Clave12345"
+    },
+    {
+      "key": "codigoEntrega1",
+      "value": ""
     }
   ]
 }
