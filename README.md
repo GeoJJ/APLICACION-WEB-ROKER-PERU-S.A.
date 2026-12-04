@@ -43,6 +43,8 @@ Base `roker_bd` en PostgreSQL, con 12 tablas:
 | `servicios`, `ordenes_servicio` | Catálogo de servicios y solicitudes de servicio |
 | `empleados_servicio`, `asignaciones` | Personal de servicio y su asignación a las órdenes |
 
+![Modelo de la base de datos](docs/img/modelo-bd.png)
+
 ## Desarrollo desde el código fuente
 Requisitos: JDK 25, Node.js (`^20.19.0` o `>=22.12.0`), PostgreSQL en el puerto 5432 y Git.
 
