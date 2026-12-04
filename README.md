@@ -43,14 +43,59 @@ Base `roker_bd` en PostgreSQL, con 12 tablas:
 | `servicios`, `ordenes_servicio` | Catálogo de servicios y solicitudes de servicio |
 | `empleados_servicio`, `asignaciones` | Personal de servicio y su asignación a las órdenes |
 
-## Ejecución local (resumen)
+## Desarrollo desde el código fuente
 Requisitos: JDK 25, Node.js (`^20.19.0` o `>=22.12.0`), PostgreSQL en el puerto 5432 y Git.
 
-1. Crear la base: `CREATE DATABASE roker_bd;`
-2. En `backend`, copiar `.env.example` a `.env` y completar `ROKER_DB_PASSWORD`, `JWT_SECRET` y `RESPALDO_SCRIPT` según las indicaciones de despliegue.
-3. Backend (desde `backend`): `.\mvnw.cmd -Dspring-boot.run.profiles=local spring-boot:run`
-4. Frontend (desde `frontend`): `npm ci` y luego `npm run dev -- --host 127.0.0.1`
-5. Abrir `http://127.0.0.1:5173`
+Para trabajar con el código, ejecuta el backend y el frontend en dos terminales de PowerShell abiertas en la raíz del repositorio.
+
+1. **Prepara PostgreSQL.** Inicia el servicio y crea la base si todavía no existe. En pgAdmin puedes ejecutar este SQL desde la base `postgres`:
+
+   ```sql
+   CREATE DATABASE roker_bd;
+   ```
+
+2. **Configura el backend.** En la primera terminal, crea el archivo de configuración si aún no existe y ábrelo:
+
+   ```powershell
+   Set-Location .\backend
+   if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+   notepad .env
+   ```
+
+   Completa `ROKER_DB_PASSWORD` con la contraseña de PostgreSQL y `JWT_SECRET` con una clave en Base64. Para obtener una clave nueva que puedas pegar en el archivo:
+
+   ```powershell
+   $bytes = New-Object byte[] 32
+   $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+   $rng.GetBytes($bytes)
+   $rng.Dispose()
+   [Convert]::ToBase64String($bytes)
+   ```
+
+   Conserva la entrada `RESPALDO_SCRIPT=`. Si habilitaste el respaldo, completa su ruta absoluta según la sección de monitoreo y respaldo.
+
+3. **Inicia Spring Boot.** En la misma terminal, desde `backend/`:
+
+   ```powershell
+   .\mvnw.cmd "-Dspring-boot.run.profiles=local" spring-boot:run
+   ```
+
+4. **Inicia React.** En la segunda terminal, desde la raíz del repositorio:
+
+   ```powershell
+   Set-Location .\frontend
+   npm ci
+   npm run dev -- --host 127.0.0.1
+   ```
+
+5. **Verifica la aplicación.** Mantén las dos terminales abiertas y ejecuta en otra ventana:
+
+   ```powershell
+   Invoke-RestMethod 'http://localhost:8080/roker-backend/actuator/health'
+   Start-Process 'http://127.0.0.1:5173/'
+   ```
+
+   Vite atiende el portal en el puerto 5173 y redirige las llamadas a la API al backend del puerto 8080. Para detener cada proceso, pulsa `Ctrl+C` en su terminal.
 
 ## Seguridad
 - Autenticación con JWT y contraseñas con BCrypt.
@@ -73,6 +118,15 @@ Requisitos: JDK 25, Node.js (`^20.19.0` o `>=22.12.0`), PostgreSQL en el puerto 
 
 Descomprime el paquete de despliegue para obtener `api.war` y `ROOT/`. Para ejecutarlos se requiere JDK 25, Apache Tomcat 11 y PostgreSQL.
 
+Si vienes del modo de desarrollo, detén Spring Boot antes de arrancar Tomcat para liberar el puerto 8080. En PowerShell, ajusta estas rutas a tu equipo:
+
+```powershell
+$tomcat = 'C:\Tomcat11'
+$zip = 'C:\Descargas\Roker_Peru_Entrega.zip'
+$paquete = 'C:\Despliegue\Roker'
+Expand-Archive -LiteralPath $zip -DestinationPath $paquete
+```
+
 1. **Prepara PostgreSQL.** Inicia el servicio en `localhost:5432`. Desde la base `postgres`, ejecuta `CREATE DATABASE roker_bd;` si todavía no existe. Usa el usuario `postgres` configurado en el backend. Al arrancar, Hibernate prepara el esquema y Spring carga los datos iniciales.
 2. **Configura el backend.** Crea `bin/setenv.bat` dentro de Tomcat. Sustituye las rutas y valores de ejemplo. El secreto JWT debe estar en Base64 y representar al menos 32 bytes aleatorios. Completa las variables de correo si vas a activar el envío de comprobantes.
 
@@ -85,5 +139,28 @@ Descomprime el paquete de despliegue para obtener `api.war` y `ROOT/`. Para ejec
    set "MAIL_PASSWORD="
    ```
 
-3. **Despliega el WAR y el frontend.** Detén Tomcat si está abierto. Retira el `ROOT` predeterminado o las copias anteriores de Roker de `webapps/` y coloca allí `api.war` y la carpeta `ROOT/`. Comprueba que el archivo principal quede en `webapps/ROOT/index.html`.
-4. **Inicia y verifica.** Ejecuta `catalina.bat run` desde `bin/` y mantén la consola abierta. Abre [el portal](http://localhost:8080/) y comprueba [la salud del backend](http://localhost:8080/api/actuator/health). Si falla el inicio, revisa la consola, las variables y la conexión con PostgreSQL.
+3. **Despliega el WAR y el frontend.** Detén Tomcat y mueve fuera de `webapps/` el `ROOT` predeterminado o las copias anteriores de Roker, incluidos el WAR y la carpeta `api/` que Tomcat haya expandido. Copia los artefactos preparados:
+
+   ```powershell
+   $webapps = Join-Path $tomcat 'webapps'
+   Copy-Item -LiteralPath (Join-Path $paquete 'api.war') -Destination $webapps
+   Copy-Item -LiteralPath (Join-Path $paquete 'ROOT') -Destination $webapps -Recurse
+   Test-Path (Join-Path $webapps 'api.war')
+   Test-Path (Join-Path $webapps 'ROOT/index.html')
+   ```
+
+4. **Inicia Tomcat.** Desde PowerShell, con la variable `$tomcat` que definiste:
+
+   ```powershell
+   Set-Location (Join-Path $tomcat 'bin')
+   .\catalina.bat run
+   ```
+
+5. **Verifica el despliegue.** Mantén la consola de Tomcat abierta. Desde otra terminal, verifica que la salud devuelva `UP` y abre el portal:
+
+   ```powershell
+   Invoke-RestMethod 'http://localhost:8080/api/actuator/health'
+   Start-Process 'http://localhost:8080/'
+   ```
+
+   Si falla el inicio, revisa la consola, el archivo `setenv.bat` y la conexión con PostgreSQL. Para detener Tomcat en modo consola, pulsa `Ctrl+C`.
