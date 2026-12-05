@@ -93,3 +93,4 @@ newman run ROKER_PERU_API.postman_collection.json -e ROKER_PERU_Local.postman_en
 | Números distintos a los esperados (stock, montos) | La colección no se corrió completa o en orden, o se modificó el catálogo a mano durante la corrida |
 
 Para volver a empezar limpio, puedes borrar los datos de prueba de la base o simplemente volver a ejecutar: cada corrida usa datos nuevos.
+
