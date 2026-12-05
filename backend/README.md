@@ -73,7 +73,7 @@ Los roles definidos en `data.sql` son: `ADMINISTRADOR`, `VENDEDOR`, `REPARTIDOR`
 
 ## Ejecución local
 
-Requisitos: **JDK 25**, **PostgreSQL** en el puerto 5432 y la base `roker_bd` creada.
+Requisitos: **JDK 24**, **PostgreSQL** en el puerto 5432 y la base `roker_bd` creada.
 
 1. Crear la base de datos:
    ```sql
@@ -117,7 +117,7 @@ Ejecutar desde esta carpeta, con una base PostgreSQL **separada** configurada me
 .\mvnw.cmd test
 ```
 
-El `pom.xml` declara Java 25.
+Si el JDK instalado es anterior a 24, se puede ajustar la versión con `-Djava.version=22`; el `pom.xml` mantiene Java 24.
 
 La suite incluye pruebas unitarias de los servicios, pruebas MVC de los controladores, el arranque completo de la aplicación, CORS y protección de rutas. Las pruebas MVC con filtros desactivados validan contratos, pero **no sustituyen** la verificación de autorización contra el servidor real. Más detalles en [`src/test/README.md`](src/test/README.md).
 
