@@ -36,14 +36,12 @@ deployment/
 Antes de iniciar la instalación, verificar que el equipo tenga:
 
 - Windows de 64 bits.
-- JDK 25.
+- JDK 24 o superior (probado con JDK 25.0.4).
 - Apache Tomcat 11, distribución ZIP de 64 bits.
 - PostgreSQL instalado y la base de datos `roker_bd` creada.
 - Puerto 8080 disponible.
 - Cuenta Gmail con verificación en dos pasos y contraseña de aplicación, si se utilizará el envío de correos.
 - Herramientas de PostgreSQL, incluyendo `pg_dump`, para los respaldos.
-- En el repositorio, el frontend compilado está en `deployment/ROOT/` y los scripts de respaldo en `scripts/` en la raíz.
-- Para armar el paquete, ejecutar `.\mvnw.cmd clean package` desde `backend/`. Copiar el WAR generado en `backend/target/` como `api.war` al directorio de despliegue y reunir allí `ROOT/` y los scripts de respaldo.
 
 ## 4. Configuración del servidor
 
