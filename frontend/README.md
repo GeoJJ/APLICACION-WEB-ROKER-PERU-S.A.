@@ -121,3 +121,9 @@ Con `npm run build` se genera `dist/`. La versión compilada ya incluida en el r
 
 - El formulario de Contacto es simulado y no envía correos.
 - Los pagos se registran como información del pedido; no hay cobros en línea.
+
+
+## Alcance actual
+
+- El formulario de Contacto es simulado y no envía correos.
+- Los pagos se registran como información del pedido; no hay cobros en línea.
